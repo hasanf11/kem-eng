@@ -9,8 +9,10 @@ import { whatsappUrl } from '@/lib/site'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { Logo } from './Logo'
 import { HeaderActions } from './HeaderActions'
+import { SearchPalette } from '@/components/search/SearchPalette'
+import type { SearchItem } from '@/lib/content/searchIndex'
 
-export function Header() {
+export function Header({ searchIndex }: { searchIndex: SearchItem[] }) {
   const t = useTranslations()
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
@@ -63,13 +65,16 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
+          <SearchPalette shortcut items={searchIndex} triggerClassName="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-mist transition hover:border-teal-bright hover:text-white" />
           <LanguageSwitcher />
           <HeaderActions />
         </div>
 
+        <div className="flex items-center gap-2 lg:hidden">
+        <SearchPalette items={searchIndex} triggerClassName="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-mist" />
         <button
           type="button"
-          className="relative flex h-11 w-11 items-center justify-center rounded-full border border-white/10 lg:hidden"
+          className="relative flex h-11 w-11 items-center justify-center rounded-full border border-white/10"
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
@@ -79,6 +84,7 @@ export function Header() {
           <span className={cn('absolute h-0.5 w-5 bg-white transition-opacity', open && 'opacity-0')} />
           <span className={cn('absolute h-0.5 w-5 bg-white transition-transform', open ? '-rotate-45' : 'translate-y-1.5')} />
         </button>
+        </div>
       </div>
 
       <div

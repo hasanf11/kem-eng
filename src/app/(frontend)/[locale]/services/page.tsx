@@ -10,6 +10,8 @@ import { resolveLocale, type LocaleParams } from '@/i18n/params'
 import type { Locale } from '@/i18n/routing'
 import { getDisciplines, getSystems } from '@/lib/content/services'
 import { pageMetadata } from '@/lib/metadata'
+import { SearchPalette } from '@/components/search/SearchPalette'
+import { buildSearchIndex } from '@/lib/content/searchIndex'
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   const locale = (await params).locale as Locale
@@ -24,7 +26,13 @@ export default async function ServicesPage({ params }: LocaleParams) {
 
   return (
     <>
-      <PageHero eyebrow={t('services.eyebrow')} title={t('services.title')} lead={t('services.lead')} />
+      <PageHero eyebrow={t('services.eyebrow')} title={t('services.title')} lead={t('services.lead')}>
+        <SearchPalette
+          items={buildSearchIndex(locale, [])}
+          label={t('services.searchLabel')}
+          triggerClassName="flex w-full max-w-xl items-center gap-3 rounded-2xl border border-white/15 bg-ink/70 px-5 py-4 text-start text-sm text-mist backdrop-blur transition hover:border-teal-bright"
+        />
+      </PageHero>
       <section className="container-kem">
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {disciplines.map((d) => {

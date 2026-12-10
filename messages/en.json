@@ -489,6 +489,18 @@
     "disciplineCta": "Need {name} design or a second opinion?",
     "moreDisciplines": "More disciplines",
     "ctaTitle": "Not sure which disciplines you need?",
-    "ctaText": "Tell us about the building. KEM will propose the right scope."
+    "ctaText": "Tell us about the building. KEM will propose the right scope.",
+    "systemDesignTitle": "What KEM designs",
+    "applicationsTitle": "Typical applications",
+    "systemCta": "Need {name} on your project?",
+    "otherSystems": "Other {name} systems",
+    "searchLabel": "Search 49 systems, codes and standards"
+  },
+  "search": {
+    "open": "Search the site",
+    "placeholder": "Search systems, codes, standards… e.g. HV-02, chiller, NFPA 13",
+    "disciplines": "Disciplines",
+    "empty": "Nothing found for “{q}”.",
+    "hint": "Tip: press / or Ctrl K to search from any page."
   }
 }

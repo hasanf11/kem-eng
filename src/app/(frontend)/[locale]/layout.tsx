@@ -8,6 +8,7 @@ import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
 import { SmoothScroll } from '@/components/providers/SmoothScroll'
 import { isRtl, routing, type Locale } from '@/i18n/routing'
+import { buildSearchIndex } from '@/lib/content/searchIndex'
 import { site } from '@/lib/site'
 import '../globals.css'
 
@@ -51,6 +52,14 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'common' })
+  const tn = await getTranslations({ locale, namespace: 'nav' })
+  const searchIndex = buildSearchIndex(locale, [
+    { title: tn('services'), href: '/services' },
+    { title: tn('about'), href: '/about' },
+    { title: tn('startProject'), href: '/start-project' },
+    { title: tn('careers'), href: '/careers' },
+    { title: tn('contact'), href: '/contact' },
+  ])
 
   return (
     <html lang={locale} dir={isRtl(locale) ? 'rtl' : 'ltr'} className={`${inter.variable} ${display.variable} ${arabic.variable}`}>
@@ -60,7 +69,7 @@ export default async function LocaleLayout({
         </a>
         <NextIntlClientProvider>
           <SmoothScroll />
-          <Header />
+          <Header searchIndex={searchIndex} />
           <main id="main">{children}</main>
           <Footer />
         </NextIntlClientProvider>
