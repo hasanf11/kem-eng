@@ -23,7 +23,8 @@
     "startProject": "Start a project",
     "clientPortal": "Client portal",
     "careers": "Careers",
-    "startProjectPage": "Start a project"
+    "startProjectPage": "Start a project",
+    "services": "Services"
   },
   "footer": {
     "tagline": "MEP engineering for buildings that work: designed, coordinated and commissioned by one team.",
@@ -470,5 +471,24 @@
     "submit": "Send application",
     "fullTime": "Full-time",
     "location": "Beirut"
+  },
+  "services": {
+    "meta": {
+      "title": "MEP engineering services",
+      "description": "8 MEP disciplines and 49 systems designed by KEM Engineering: HVAC, plumbing, firefighting, electrical, low current, BMS, special systems and engineering services."
+    },
+    "eyebrow": "Services",
+    "title": "8 disciplines. 49 systems. One coordinated design.",
+    "lead": "Every system in KEM's MEP Systems Schedule has a code, a design method and an engineer responsible for it. Choose a discipline to see what we design.",
+    "systemsCount": "{count, plural, one {# system} other {# systems}}",
+    "breadcrumb": "Breadcrumb",
+    "systemsTitle": "Systems we design",
+    "scopeTitle": "What KEM covers",
+    "deliverablesTitle": "Typical deliverables",
+    "standardsTitle": "Standards and codes",
+    "disciplineCta": "Need {name} design or a second opinion?",
+    "moreDisciplines": "More disciplines",
+    "ctaTitle": "Not sure which disciplines you need?",
+    "ctaText": "Tell us about the building. KEM will propose the right scope."
   }
 }

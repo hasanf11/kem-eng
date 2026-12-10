@@ -1,4 +1,6 @@
-import { getTranslations } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
+import { disciplines } from '@/content/disciplines'
+import { tr } from '@/content/types'
 import { Link } from '@/i18n/navigation'
 import { footerNav } from '@/lib/nav'
 import { site, whatsappUrl } from '@/lib/site'
@@ -7,6 +9,7 @@ import { Logo } from './Logo'
 
 export async function Footer() {
   const t = await getTranslations()
+  const locale = await getLocale()
   const year = new Date().getFullYear()
 
   return (
@@ -23,13 +26,22 @@ export async function Footer() {
           <nav key={group.group} aria-label={t(`footer.${group.group}`)} className="md:col-span-2">
             <h2 className="text-sm font-semibold text-white">{t(`footer.${group.group}`)}</h2>
             <ul className="mt-4 space-y-2.5">
-              {group.items.map((item) => (
-                <li key={item.key}>
-                  <Link href={item.href} className="text-sm text-mist transition hover:text-white">
-                    {t(`nav.${item.key}`)}
-                  </Link>
-                </li>
-              ))}
+              {group.group === 'services'
+                ? disciplines.map((d) => (
+                    <li key={d.code}>
+                      <Link href={`/services/${d.slug}`} className="flex items-center gap-2 text-sm text-mist transition hover:text-white">
+                        <span className="h-1.5 w-1.5 rounded-full" style={{ background: d.color }} />
+                        {tr(d.name, locale)}
+                      </Link>
+                    </li>
+                  ))
+                : group.items.map((item) => (
+                    <li key={item.key}>
+                      <Link href={item.href} className="text-sm text-mist transition hover:text-white">
+                        {t(`nav.${item.key}`)}
+                      </Link>
+                    </li>
+                  ))}
             </ul>
           </nav>
         ))}

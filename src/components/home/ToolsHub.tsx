@@ -28,12 +28,14 @@ export async function ToolsHub() {
             <p className="lead mt-5">{t('hub.lead')}</p>
             <ul className="mt-8 flex flex-wrap gap-2">
               {disciplines.map((d) => (
-                <li key={d.code} className="flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-xs text-paper/90">
-                  <span className="h-2 w-2 rounded-full" style={{ background: d.color }} />
-                  <span className="font-mono font-bold" style={{ color: d.color }} dir="ltr">
-                    {d.code}
-                  </span>
-                  {tr(d.name, locale)}
+                <li key={d.code}>
+                  <Link href={`/services/${d.slug}`} className="flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-xs text-paper/90 transition hover:border-white/30 hover:text-white">
+                    <span className="h-2 w-2 rounded-full" style={{ background: d.color }} />
+                    <span className="font-mono font-bold" style={{ color: d.color }} dir="ltr">
+                      {d.code}
+                    </span>
+                    {tr(d.name, locale)}
+                  </Link>
                 </li>
               ))}
             </ul>
