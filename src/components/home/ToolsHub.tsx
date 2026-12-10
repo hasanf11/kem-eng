@@ -33,7 +33,7 @@ export async function ToolsHub() {
                 <li key={d.code}>
                   <Link href={`/services/${d.slug}`} className="flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-xs text-paper/90 transition hover:border-white/30 hover:text-white">
                     <span className="h-2 w-2 rounded-full" style={{ background: d.color }} />
-                    <span className="font-mono font-bold" style={{ color: d.color }} dir="ltr">
+                    <span className="disc-text font-mono font-bold" style={{ color: d.color }} dir="ltr">
                       {d.code}
                     </span>
                     {tr(d.name, locale)}
@@ -70,7 +70,7 @@ export async function ToolsHub() {
             {requestServices.map((s) => {
               const content = (
                 <>
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal/15 text-teal-bright transition group-hover:bg-teal group-hover:text-white">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal/15 text-teal-bright transition group-hover:bg-teal group-hover:text-on-teal">
                     <Icon name={s.icon} />
                   </span>
                   <span className="mt-6 block font-display text-lg font-semibold text-white">{t(`hub.services.${s.key}.title`)}</span>
@@ -113,7 +113,7 @@ export async function ToolsHub() {
             </div>
           </div>
           <div className="flex shrink-0 flex-wrap gap-2">
-            <Link href="/portal/login" className="rounded-full bg-teal px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-bright">
+            <Link href="/portal/login" className="rounded-full bg-teal px-5 py-2.5 text-sm font-semibold text-on-teal transition hover:bg-teal-bright">
               {t('hub.portal.signIn')}
             </Link>
             <a href={`mailto:${site.email}?subject=${encodeURIComponent(t('hub.portal.title'))}`} className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-teal-bright">

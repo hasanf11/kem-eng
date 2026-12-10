@@ -26,7 +26,7 @@ export async function ServicePage({ service }: { service: ServiceKey }) {
       <PageHero
         eyebrow={
           <>
-            <span className="me-3 rounded-full bg-teal px-2.5 py-1 font-mono text-[11px] text-white" dir="ltr">
+            <span className="me-3 rounded-full bg-teal px-2.5 py-1 font-mono text-[11px] text-on-teal" dir="ltr">
               {entry.code}
             </span>
             {t(page('eyebrow'))}
@@ -35,7 +35,7 @@ export async function ServicePage({ service }: { service: ServiceKey }) {
         title={t(page('title'))}
         lead={t(page('lead'))}
       >
-        <a href="#request" className="inline-flex items-center gap-2 rounded-full bg-teal px-6 py-3 text-sm font-semibold text-white shadow-[0_0_40px_-10px_#1fa3b3] hover:bg-teal-bright">
+        <a href="#request" className="inline-flex items-center gap-2 rounded-full bg-teal px-6 py-3 text-sm font-semibold text-on-teal shadow-[0_0_40px_-10px_#1fa3b3] hover:bg-teal-bright">
           {t('servicePages.common.formTitle')} <Icon name="arrow" className="h-4 w-4 rtl:rotate-180" />
         </a>
       </PageHero>
@@ -85,7 +85,7 @@ export async function ServicePage({ service }: { service: ServiceKey }) {
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {reviewCodes.map((c) => (
               <li key={c} className="card flex gap-4 p-6" style={{ borderColor: `${reviewCodeColors[c]}55` }}>
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl font-display text-2xl font-bold text-night" style={{ background: reviewCodeColors[c] }}>
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl font-display text-2xl font-bold text-on-color" style={{ background: reviewCodeColors[c] }}>
                   {c}
                 </span>
                 <div>
@@ -111,7 +111,7 @@ export async function ServicePage({ service }: { service: ServiceKey }) {
             href={whatsappUrl(t(page('eyebrow')), site.whatsapp)}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3 rounded-[var(--radius-card)] bg-[#128c4a] p-6 font-display text-lg font-semibold text-white hover:bg-[#0f7a40]"
+            className="flex items-center gap-3 rounded-[var(--radius-card)] bg-[#0f7a40] p-6 font-display text-lg font-semibold text-on-teal hover:bg-[#0b6634]"
           >
             <Icon name="whatsapp" className="h-6 w-6" /> {t('servicePages.common.questions')}
           </a>

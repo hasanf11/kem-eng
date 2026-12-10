@@ -132,7 +132,7 @@ export function Assistant() {
         aria-controls="kem-assistant"
         aria-label={open ? t('close') : t('openLabel')}
         className={cn(
-          'fixed bottom-4 end-4 z-[60] flex items-center gap-2 rounded-full bg-teal px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-black/40 transition hover:bg-teal-bright sm:bottom-6 sm:end-6',
+          'fixed bottom-4 end-4 z-[60] flex items-center gap-2 rounded-full bg-teal px-4 py-3 text-sm font-semibold text-on-teal shadow-lg shadow-black/40 transition hover:bg-teal-bright sm:bottom-6 sm:end-6',
           open && 'max-sm:hidden',
         )}
       >
@@ -195,7 +195,7 @@ export function Assistant() {
                 <p>{t(`errors.${problem}`)}</p>
                 <p className="mt-2">{t('fallback')}</p>
                 <div className="mt-2 flex flex-wrap gap-2">
-                  <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-[#25d366] px-3 py-1.5 text-xs font-semibold text-night">
+                  <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full bg-[#25d366] px-3 py-1.5 text-xs font-semibold text-on-color">
                     <Icon name="whatsapp" className="h-4 w-4" /> {t('whatsapp')}
                   </a>
                   <Link href="/contact" onClick={() => setOpen(false)} className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3 py-1.5 text-xs font-semibold text-white">
@@ -225,7 +225,7 @@ export function Assistant() {
                 placeholder={t('placeholder')}
                 className="max-h-32 min-h-11 flex-1 resize-none rounded-xl border border-white/10 bg-night px-3 py-2.5 text-sm text-white placeholder:text-mist/70 focus:border-teal-bright focus:outline-none"
               />
-              <button type="submit" disabled={busy || !input.trim()} aria-label={t('send')} className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-teal text-white hover:bg-teal-bright disabled:opacity-40">
+              <button type="submit" disabled={busy || !input.trim()} aria-label={t('send')} className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-teal text-on-teal hover:bg-teal-bright disabled:opacity-40">
                 <Icon name="arrow" className="h-5 w-5 rtl:-scale-x-100" />
               </button>
             </div>
@@ -246,7 +246,7 @@ function Bubble({ role, children }: { role: 'user' | 'assistant'; children: Reac
       <div
         className={cn(
           'max-w-[88%] space-y-2 rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed break-words',
-          role === 'user' ? 'whitespace-pre-wrap rounded-ee-md bg-teal text-white' : 'rounded-es-md bg-white/[0.06] text-white/90',
+          role === 'user' ? 'whitespace-pre-wrap rounded-ee-md bg-teal text-on-teal' : 'rounded-es-md bg-white/[0.06] text-white/90',
         )}
       >
         {children}

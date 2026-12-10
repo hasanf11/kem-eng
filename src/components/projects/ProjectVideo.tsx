@@ -35,7 +35,7 @@ export function ProjectVideo({ url, title }: { url: string; title: string }) {
         )
       ) : (
         <button type="button" onClick={() => setPlay(true)} className="group absolute inset-0 flex flex-col items-center justify-center gap-3 text-white">
-          <span className="rounded-full bg-teal p-5 transition group-hover:scale-110">
+          <span className="rounded-full bg-teal p-5 text-on-teal transition group-hover:scale-110">
             <Icon name="play" className="h-7 w-7" />
           </span>
           <span className="text-sm text-mist">{t('playVideo')}</span>

@@ -96,7 +96,7 @@ export function HomeExperience({ fallback, finale }: Props) {
   if (ready === 'none') return <>{fallback}</>
 
   return (
-    <section ref={section} aria-label={t('label')} className="relative" style={{ height: `${lite ? SCROLL_LENGTH_VH * 0.75 : SCROLL_LENGTH_VH}vh` }}>
+    <section ref={section} aria-label={t('label')} data-theme="dark" data-stage="dark" className="relative bg-night text-paper" style={{ height: `${lite ? SCROLL_LENGTH_VH * 0.75 : SCROLL_LENGTH_VH}vh` }}>
       <div className="sticky top-0 h-dvh w-full overflow-hidden">
         <ExperienceContext.Provider value={stateRef}>
           {ready === 'webgl' && <ExperienceCanvas target={target} dpr={dpr} setDpr={setDpr} lite={lite} visible={visible} />}
@@ -221,7 +221,7 @@ export function HomeExperience({ fallback, finale }: Props) {
               <span className={cn('text-xs font-medium transition-opacity', chapter === c.id ? 'text-white opacity-100' : 'text-mist opacity-0 group-hover:opacity-100')}>
                 {t(`chapters.${c.id}.short`)}
               </span>
-              <span className={cn('flex h-7 w-7 items-center justify-center rounded-full border text-[10px] font-semibold transition-all', chapter === c.id ? 'border-teal-bright bg-teal text-white' : 'border-white/20 text-mist group-hover:border-white/50')}>
+              <span className={cn('flex h-7 w-7 items-center justify-center rounded-full border text-[10px] font-semibold transition-all', chapter === c.id ? 'border-teal-bright bg-teal text-on-teal' : 'border-white/20 text-mist group-hover:border-white/50')}>
                 {String(i + 1).padStart(2, '0')}
               </span>
             </button>

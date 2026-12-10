@@ -11,7 +11,7 @@ export function InsightsList({ insights }: { insights: InsightSummary[] }) {
   const [category, setCategory] = useState('')
   const used = insightCategories.filter((c) => insights.some((a) => a.category === c))
   const shown = useMemo(() => insights.filter((a) => !category || a.category === category), [insights, category])
-  const chip = (on: boolean) => cn('rounded-full border px-3.5 py-1.5 text-sm transition', on ? 'border-teal bg-teal text-white' : 'border-line text-mist hover:border-white/30 hover:text-white')
+  const chip = (on: boolean) => cn('rounded-full border px-3.5 py-1.5 text-sm transition', on ? 'border-teal bg-teal text-on-teal' : 'border-line text-mist hover:border-white/30 hover:text-white')
   return (
     <div>
       {used.length > 1 && (

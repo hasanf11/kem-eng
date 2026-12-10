@@ -82,7 +82,7 @@ export async function Footer() {
         </div>
       </div>
       <div className="border-t border-white/5">
-        <div className="container-kem flex flex-col items-start gap-3 py-6 text-xs text-mist/70 [[data-assistant]_&]:pb-24">
+        <div className="container-kem flex flex-col items-start gap-3 py-6 text-xs text-mist [[data-assistant]_&]:pb-24">
           <p>{t('footer.rights', { year })}</p>
           <nav aria-label={t('legal.nav')} className="flex flex-wrap gap-x-4 gap-y-1">
             {legalNav.map((item) => (

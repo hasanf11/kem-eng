@@ -61,7 +61,7 @@ export default async function SystemPage({ params }: Props) {
               {s.code}
             </span>
           </nav>
-          <p className="mt-8 inline-flex rounded-full px-3 py-1 font-mono text-sm font-bold text-night" style={{ background: c }} dir="ltr">
+          <p className="mt-8 inline-flex rounded-full px-3 py-1 font-mono text-sm font-bold text-on-color" style={{ background: c }} dir="ltr">
             {s.code}
           </p>
           <h1 className="heading-xl mt-5 max-w-4xl text-white">{tr(s.name, locale)}</h1>
@@ -124,7 +124,7 @@ export default async function SystemPage({ params }: Props) {
                 className={cn('flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition', x.code === s.code ? 'text-white' : 'border-line text-mist hover:text-white')}
                 style={x.code === s.code ? { borderColor: c, background: `${c}22` } : undefined}
               >
-                <span className="font-mono text-[11px] font-bold" style={{ color: c }} dir="ltr">
+                <span className="disc-text font-mono text-[11px] font-bold" style={{ color: c }} dir="ltr">
                   {x.code}
                 </span>
                 {tr(x.name, locale)}

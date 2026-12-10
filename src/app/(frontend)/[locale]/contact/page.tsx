@@ -36,7 +36,7 @@ export default async function ContactPage({ params }: LocaleParams) {
             href={whatsappUrl(undefined, site.whatsapp)}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-between gap-4 rounded-[var(--radius-card)] bg-[#128c4a] p-6 text-white transition hover:bg-[#0f7a40]"
+            className="flex items-center justify-between gap-4 rounded-[var(--radius-card)] bg-[#0f7a40] p-6 text-on-teal transition hover:bg-[#0b6634]"
           >
             <span className="flex items-center gap-3 font-display text-lg font-semibold">
               <Icon name="whatsapp" className="h-6 w-6" /> {t('contact.whatsappCta')}

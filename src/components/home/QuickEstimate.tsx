@@ -115,7 +115,7 @@ export function QuickEstimate({ rates, fullCalcLinks }: { rates: Rates; fullCalc
           )}
         </div>
         {fullCalcLinks?.[tab]}
-        <p className="text-xs leading-relaxed text-mist/80">{t('calc.disclaimer')}</p>
+        <p className="text-xs leading-relaxed text-mist">{t('calc.disclaimer')}</p>
       </div>
     </div>
   )

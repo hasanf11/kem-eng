@@ -68,7 +68,7 @@ export function ProjectsGallery({ projects }: { projects: Project[] }) {
               type="button"
               aria-pressed={f.region === r}
               onClick={() => setF({ ...f, region: r })}
-              className={cn('rounded-full px-3.5 py-1.5 text-sm transition', f.region === r ? 'bg-teal text-white' : 'text-mist hover:text-white')}
+              className={cn('rounded-full px-3.5 py-1.5 text-sm transition', f.region === r ? 'bg-teal text-on-teal' : 'text-mist hover:text-white')}
             >
               {r ? t(`calc.locations.${r}`) : t('projects.allRegions')}
             </button>

@@ -16,7 +16,7 @@ export function ProjectCard({ project, href }: { project: Project; href?: string
   const locale = useLocale()
   const body = (
     <>
-      <div className="relative aspect-[16/10] overflow-hidden">
+      <div data-theme="dark" className="relative aspect-[16/10] overflow-hidden bg-night">
         {project.cover ? (
           <Image src={project.cover.url} alt={project.cover.alt || tr(project.title, locale)} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
         ) : (
@@ -27,7 +27,7 @@ export function ProjectCard({ project, href }: { project: Project; href?: string
           {project.sample && <span className="sample-badge backdrop-blur">{t('common.sample')}</span>}
         </div>
         {caseStudyLive(project.caseStudy) && (
-          <span className="absolute bottom-3 end-3 rounded-full bg-teal px-2.5 py-1 text-[11px] font-semibold text-white">{t('projects.has3d')}</span>
+          <span className="absolute bottom-3 end-3 rounded-full bg-teal px-2.5 py-1 text-[11px] font-semibold text-on-teal">{t('projects.has3d')}</span>
         )}
       </div>
       <div className="flex flex-1 flex-col p-5">
@@ -38,7 +38,7 @@ export function ProjectCard({ project, href }: { project: Project; href?: string
         <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-mist">{tr(project.summary, locale)}</p>
         <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={t('calc.disciplines')}>
           {project.disciplines.map((c) => (
-            <li key={c} className="rounded px-1.5 py-0.5 font-mono text-[10px] font-bold" style={{ color: disciplineByCode[c].color, background: `${disciplineByCode[c].color}1f` }} dir="ltr">
+            <li key={c} className="disc-text rounded px-1.5 py-0.5 font-mono text-[10px] font-bold" style={{ color: disciplineByCode[c].color, background: `${disciplineByCode[c].color}1f` }} dir="ltr">
               {c}
             </li>
           ))}

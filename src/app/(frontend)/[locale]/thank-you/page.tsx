@@ -22,7 +22,7 @@ export default async function ThankYouPage({
     <section className="grid-bg relative flex min-h-[85dvh] items-center pt-28">
       <TrackLead type={variant ?? 'request'} reference={ref && /^[\w-]{1,40}$/.test(ref) ? ref : undefined} />
       <div className="container-kem max-w-3xl">
-        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-teal text-white shadow-[0_0_50px_-8px_#1fa3b3]">
+        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-teal text-on-teal shadow-[0_0_50px_-8px_#1fa3b3]">
           <Icon name="check" className="h-7 w-7" />
         </span>
         <p className="eyebrow mt-8">{t('eyebrow')}</p>

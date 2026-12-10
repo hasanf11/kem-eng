@@ -130,6 +130,12 @@ The site is built in English, Arabic (right to left) and French. Interface text 
 
 **Speed.** The 3D scenes load only on the pages that show them, so the rest of the site stays light, and the homepage falls back to a static hero on devices without WebGL or with reduced motion.
 
+## Light and dark theme
+
+The site opens in the light theme. Visitors can switch to the dark theme with the sun and moon button in the header (or in the mobile menu); the choice is saved in the browser (`kem-theme` in local storage) and applied before the page is drawn, so there is no flash. The 3D city on the home page, the 3D case study viewer and the project covers always stay dark.
+
+Colours are set in `src/app/(frontend)/globals.css`: the `[data-theme='light']` and `[data-theme='dark']` blocks hold the two palettes. Text on solid teal uses `text-on-teal`, and text on bright discipline colours uses `text-on-color`, so both stay readable in either theme. Mark any new always-dark area with `data-theme="dark"`.
+
 ## Legal pages and cookies
 
 The Terms of Use, Privacy Policy, Cookie Policy, Calculator and AI Disclaimer and Upload Confidentiality Terms live at `/legal/<page>` and are linked at the bottom of every page and from the forms. The site ships with template text in English, Arabic and French, marked "Template text, to be reviewed by KEM". KEM should have it reviewed by its legal adviser, then publish its own wording in the admin under Content › Legal pages (one entry per page, translated with the language switcher at the top of the entry); a published entry replaces the template. The contact email in the templates comes from the site settings.

@@ -74,7 +74,7 @@ export default async function StartProjectPage({ params, searchParams }: Props) 
             href={whatsappUrl(t('startProject.title'), site.whatsapp)}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-3 rounded-[var(--radius-card)] bg-[#128c4a] p-6 font-display text-lg font-semibold text-white hover:bg-[#0f7a40]"
+            className="flex items-center gap-3 rounded-[var(--radius-card)] bg-[#0f7a40] p-6 font-display text-lg font-semibold text-on-teal hover:bg-[#0b6634]"
           >
             <Icon name="whatsapp" className="h-6 w-6" /> {t('contact.whatsappCta')}
           </a>

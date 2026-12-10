@@ -25,7 +25,7 @@ export function FaqList({ faqs }: { faqs: Faq[] }) {
   }, [faqs, query, category])
   const groups = faqCategories.map((c) => ({ c, items: shown.filter((f) => f.category === c) })).filter((g) => g.items.length)
   const used = faqCategories.filter((c) => faqs.some((f) => f.category === c))
-  const chip = (on: boolean) => cn('rounded-full border px-3.5 py-1.5 text-sm transition', on ? 'border-teal bg-teal text-white' : 'border-line text-mist hover:border-white/30 hover:text-white')
+  const chip = (on: boolean) => cn('rounded-full border px-3.5 py-1.5 text-sm transition', on ? 'border-teal bg-teal text-on-teal' : 'border-line text-mist hover:border-white/30 hover:text-white')
 
   return (
     <div>

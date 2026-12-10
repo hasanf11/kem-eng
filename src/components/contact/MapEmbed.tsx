@@ -17,7 +17,7 @@ export function MapEmbed() {
         <iframe
           title={t('title')}
           src={`https://www.google.com/maps?q=${q}&output=embed`}
-          className="h-full w-full grayscale invert-[0.9] hue-rotate-180"
+          className="h-full w-full grayscale-[0.6] dark:grayscale dark:invert-[0.9] dark:hue-rotate-180"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
         />
@@ -31,7 +31,7 @@ export function MapEmbed() {
           </p>
           <p className="max-w-xs text-xs text-mist">{t('notice')}</p>
           <div className="flex flex-wrap justify-center gap-2">
-            <button type="button" onClick={() => setShow(true)} className="rounded-full bg-teal px-4 py-2 text-xs font-semibold text-white hover:bg-teal-bright">
+            <button type="button" onClick={() => setShow(true)} className="rounded-full bg-teal px-4 py-2 text-xs font-semibold text-on-teal hover:bg-teal-bright">
               {t('load')}
             </button>
             <a

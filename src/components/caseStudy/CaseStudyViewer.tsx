@@ -77,7 +77,7 @@ export function CaseStudyViewer({ id, title, backHref }: { id: CaseStudyId; titl
 
   return (
     <div className="lg:grid lg:h-[calc(100dvh-5rem)] lg:grid-cols-[minmax(0,1fr)_420px]">
-      <div ref={viewer} className="relative scroll-mt-20 bg-night lg:h-full lg:overflow-hidden">
+      <div ref={viewer} data-theme="dark" data-stage="dark" className="relative scroll-mt-20 bg-night text-paper lg:h-full lg:overflow-hidden">
       <div className="relative h-[52svh] min-h-[340px] overflow-hidden lg:absolute lg:inset-0 lg:h-auto">
         {gl === 'yes' ? (
           <CaseStudyCanvas
@@ -205,7 +205,7 @@ export function CaseStudyViewer({ id, title, backHref }: { id: CaseStudyId; titl
 
           <section className="mt-6 rounded-2xl border border-line bg-night/60 p-5" aria-live="polite">
             {current.d && (
-              <p className="flex items-center gap-2 text-xs font-semibold" style={{ color: disciplineByCode[current.d].color }}>
+              <p className="disc-text flex items-center gap-2 text-xs font-semibold" style={{ color: disciplineByCode[current.d].color }}>
                 <span className="h-2 w-2 rounded-full" style={{ background: disciplineByCode[current.d].color }} aria-hidden="true" />
                 {tr(disciplineByCode[current.d].name, locale)}
               </p>
@@ -227,7 +227,7 @@ export function CaseStudyViewer({ id, title, backHref }: { id: CaseStudyId; titl
                 {t('prev')}
               </button>
               <span className="text-xs text-mist">{t('stepOf', { n: stop + 1, total: spec.stops.length })}</span>
-              <button type="button" onClick={() => go(stop + 1)} disabled={stop === spec.stops.length - 1} className="rounded-full bg-teal px-4 py-2 text-sm font-semibold text-white hover:bg-teal-bright disabled:opacity-30">
+              <button type="button" onClick={() => go(stop + 1)} disabled={stop === spec.stops.length - 1} className="rounded-full bg-teal px-4 py-2 text-sm font-semibold text-on-teal hover:bg-teal-bright disabled:opacity-30">
                 {t('next')}
               </button>
             </div>
@@ -235,7 +235,7 @@ export function CaseStudyViewer({ id, title, backHref }: { id: CaseStudyId; titl
 
           <div className="mt-6 rounded-2xl border border-teal/30 bg-teal/10 p-5">
             <p className="text-sm text-white">{t('cta.text')}</p>
-            <Link href="/start-project" className="mt-3 inline-flex rounded-full bg-teal px-4 py-2 text-sm font-semibold text-white hover:bg-teal-bright">
+            <Link href="/start-project" className="mt-3 inline-flex rounded-full bg-teal px-4 py-2 text-sm font-semibold text-on-teal hover:bg-teal-bright">
               {tn('nav.startProject')}
             </Link>
           </div>

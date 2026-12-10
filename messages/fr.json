@@ -1345,5 +1345,10 @@
     "lead": "Cette page n’a pas pu être chargée. Merci de réessayer ; si le problème persiste, contactez-nous et nous le corrigerons.",
     "retry": "Réessayer",
     "home": "Retour à l’accueil"
+  },
+  "theme": {
+    "toggle": "Changer de thème",
+    "toDark": "Thème sombre",
+    "toLight": "Thème clair"
   }
 }

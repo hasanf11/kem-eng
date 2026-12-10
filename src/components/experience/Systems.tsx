@@ -232,7 +232,7 @@ function Labels() {
               dir="ltr"
             >
               <div className="flex -translate-x-1/2 -translate-y-full items-center gap-2 rounded-full border bg-night/80 py-1 ps-1 pe-3 text-[11px] font-medium text-white shadow-lg backdrop-blur" style={{ borderColor: `${color}80` }}>
-                <span className="rounded-full px-2 py-0.5 font-mono text-[10px] font-bold text-night" style={{ background: color }}>
+                <span className="rounded-full px-2 py-0.5 font-mono text-[10px] font-bold text-on-color" style={{ background: color }}>
                   {l.system}
                 </span>
                 {tr(systemByCode[l.system].name, locale)}

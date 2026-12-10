@@ -33,7 +33,7 @@ export default async function AcademyPage({ params }: LocaleParams) {
             <h2 className="font-display text-xl font-semibold text-white">{t('follow.title')}</h2>
             <p className="mt-1 text-sm text-mist">{t('follow.text')}</p>
           </div>
-          <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" className="rounded-full bg-teal px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-bright">
+          <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" className="rounded-full bg-teal px-5 py-2.5 text-sm font-semibold text-on-teal hover:bg-teal-bright">
             {t('follow.cta')}
           </a>
         </div>

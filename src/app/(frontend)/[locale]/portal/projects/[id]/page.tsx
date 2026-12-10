@@ -90,7 +90,7 @@ export default async function PortalProjectPage({ params }: Props) {
                   <li key={d.code}>
                     <p className="mb-1.5 flex justify-between text-sm">
                       <span className="text-paper">
-                        <span className="me-2 font-mono text-[11px] font-bold" style={{ color: disc.color }} dir="ltr">
+                        <span className="disc-text me-2 font-mono text-[11px] font-bold" style={{ color: disc.color }} dir="ltr">
                           {d.code}
                         </span>
                         {tr(disc.name, locale)}

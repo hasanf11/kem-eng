@@ -19,7 +19,7 @@ export function AcademyLibrary({ reels }: { reels: Reel[] }) {
   const shown = useMemo(() => reels.filter((r) => (!discipline || r.discipline === discipline) && (!topic || r.topic === topic)), [reels, discipline, topic])
   const usedDisciplines = disciplines.filter((d) => reels.some((r) => r.discipline === d.code))
   const usedTopics = academyTopics.filter((k) => reels.some((r) => r.topic === k))
-  const chip = (on: boolean) => cn('rounded-full border px-3.5 py-1.5 text-sm transition', on ? 'border-teal bg-teal text-white' : 'border-line text-mist hover:border-white/30 hover:text-white')
+  const chip = (on: boolean) => cn('rounded-full border px-3.5 py-1.5 text-sm transition', on ? 'border-teal bg-teal text-on-teal' : 'border-line text-mist hover:border-white/30 hover:text-white')
 
   return (
     <div>
@@ -77,14 +77,14 @@ function ReelCard({ reel, onPlay }: { reel: Reel; onPlay: () => void }) {
         onClick={onPlay}
         disabled={reel.sample}
         aria-label={reel.sample ? t('comingSoon') : t('play', { title: reel.title })}
-        className="relative block aspect-[4/5] w-full overflow-hidden bg-night text-start disabled:cursor-default"
+        data-theme="dark" className="relative block aspect-[4/5] w-full overflow-hidden bg-night text-start disabled:cursor-default"
       >
         {reel.cover ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={reel.cover.url} alt={reel.cover.alt} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
         ) : (
           <div className="absolute inset-0" style={{ background: `radial-gradient(120% 80% at 30% 20%, ${d?.color ?? '#1fa3b3'}55, transparent 60%), linear-gradient(160deg, #141e2a, #070a0f)` }}>
-            <span className="absolute bottom-4 start-4 font-display text-5xl font-bold text-white/10">{reel.discipline}</span>
+            <span aria-hidden className="absolute bottom-4 start-4 font-display text-5xl font-bold text-white/10">{reel.discipline}</span>
           </div>
         )}
         <span className="absolute inset-0 grid place-items-center">
@@ -102,7 +102,7 @@ function ReelCard({ reel, onPlay }: { reel: Reel; onPlay: () => void }) {
         <h3 className="mt-2 font-display text-lg font-semibold leading-snug text-white">{reel.title}</h3>
         {reel.summary && <p className="mt-2 text-sm text-mist">{reel.summary}</p>}
         {reel.sample ? (
-          <p className="mt-auto pt-4 text-xs text-mist/80">{t('comingSoon')}</p>
+          <p className="mt-auto pt-4 text-xs text-mist">{t('comingSoon')}</p>
         ) : (
           <a href={reelPageUrl(reel)} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-semibold text-teal-soft hover:text-white">
             <Icon name="instagram" className="h-4 w-4" /> {t('openInstagram')}
@@ -138,7 +138,7 @@ function Player({ reel, onClose }: { reel: Reel; onClose: () => void }) {
           </button>
         </div>
         {allowed ? (
-          <div className="min-h-0 flex-1 overflow-hidden rounded-2xl bg-white">
+          <div className="min-h-0 flex-1 overflow-hidden rounded-2xl bg-[#fff]">
             <iframe
               src={reelEmbedUrl(reel)}
               title={reel.title}
@@ -154,7 +154,7 @@ function Player({ reel, onClose }: { reel: Reel; onClose: () => void }) {
             <p className="text-sm leading-relaxed text-mist">{t('mediaConsent')}</p>
             <button
               type="button"
-              className="rounded-full bg-teal px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-bright"
+              className="rounded-full bg-teal px-5 py-2.5 text-sm font-semibold text-on-teal hover:bg-teal-bright"
               onClick={() => setConsent({ analytics: consent?.analytics ?? false, media: true })}
             >
               {t('allowPlay')}

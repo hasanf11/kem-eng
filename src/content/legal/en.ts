@@ -89,6 +89,7 @@ export const legalEn: LegalSet = {
       { type: 'ul', items: [
         'kem_consent: remembers your cookie choices (six months).',
         'NEXT_LOCALE: remembers the language you chose (until you close your browser).',
+        'kem-theme (local storage): remembers whether you chose the light or dark theme, until you clear your browser data.',
         'Client portal and admin sign-in cookies: keep you signed in securely (until you sign out).',
         'Cloudflare Turnstile: checks that forms are sent by a person and not a bot.',
         'AI assistant: keeps your conversation in your browser tab (session storage) until you close it.',

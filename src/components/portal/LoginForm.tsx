@@ -71,7 +71,7 @@ export function LoginForm() {
             role="tab"
             aria-selected={mode === m || (m === 'password' && mode === 'reset')}
             onClick={() => (setMode(m), setMessage(null))}
-            className={`rounded-full px-4 py-2 font-semibold transition ${mode === m || (m === 'password' && mode === 'reset') ? 'bg-teal text-white' : 'text-mist hover:text-white'}`}
+            className={`rounded-full px-4 py-2 font-semibold transition ${mode === m || (m === 'password' && mode === 'reset') ? 'bg-teal text-on-teal' : 'text-mist hover:text-white'}`}
           >
             {t(`modes.${m}`)}
           </button>

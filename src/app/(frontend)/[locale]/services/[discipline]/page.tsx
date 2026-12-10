@@ -55,13 +55,13 @@ export default async function DisciplinePage({ params }: Props) {
             <span className="text-white">{tr(d.name, locale)}</span>
           </nav>
           <p className="mt-8 flex items-center gap-3">
-            <span className="rounded-full bg-[var(--c)] px-3 py-1 font-mono text-sm font-bold text-night" dir="ltr">
+            <span className="rounded-full bg-[var(--c)] px-3 py-1 font-mono text-sm font-bold text-on-color" dir="ltr">
               {d.code}
             </span>
             <span className="text-sm text-mist">{t('services.systemsCount', { count: d.systems.length })}</span>
           </p>
           <h1 className="heading-xl mt-5 max-w-4xl text-white">{tr(d.name, locale)}</h1>
-          <p className="mt-5 max-w-2xl font-display text-2xl text-[var(--c)]">{tr(d.detail.tagline, locale)}</p>
+          <p className="mt-5 disc-text max-w-2xl font-display text-2xl text-[var(--c)]">{tr(d.detail.tagline, locale)}</p>
           <p className="lead mt-6 max-w-3xl">{tr(d.detail.intro, locale)}</p>
         </div>
       </section>

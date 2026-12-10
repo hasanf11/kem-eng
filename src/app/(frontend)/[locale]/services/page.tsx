@@ -47,7 +47,7 @@ export default async function ServicesPage({ params }: LocaleParams) {
                   <span className="absolute inset-x-0 top-0 h-0.5 bg-[var(--c)]" />
                   <span className="pointer-events-none absolute -end-16 -top-16 h-40 w-40 rounded-full bg-[var(--c)] opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-30" />
                   <span className="flex items-center justify-between">
-                    <span className="font-mono text-sm font-bold text-[var(--c)]" dir="ltr">
+                    <span className="disc-text font-mono text-sm font-bold text-[var(--c)]" dir="ltr">
                       {d.code}
                     </span>
                     <span className="text-xs text-mist">{t('services.systemsCount', { count })}</span>

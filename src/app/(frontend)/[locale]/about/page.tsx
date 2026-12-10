@@ -46,7 +46,7 @@ export default async function AboutPage({ params }: LocaleParams) {
           {disciplines.map((d) => (
             <li key={d.code} className="card relative overflow-hidden p-5">
               <span className="absolute inset-x-0 top-0 h-0.5" style={{ background: d.color }} />
-              <span className="font-mono text-xs font-bold" style={{ color: d.color }} dir="ltr">
+              <span className="disc-text font-mono text-xs font-bold" style={{ color: d.color }} dir="ltr">
                 {d.code}
               </span>
               <p className="mt-2 font-display font-semibold text-white">{tr(d.name, locale)}</p>

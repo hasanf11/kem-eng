@@ -89,6 +89,7 @@ export const legalFr: LegalSet = {
       { type: 'ul', items: [
         'kem_consent : mémorise vos choix de cookies (six mois).',
         'NEXT_LOCALE : mémorise la langue choisie (jusqu’à la fermeture du navigateur).',
+        'kem-theme (stockage local) : mémorise votre choix de thème clair ou sombre, jusqu’à ce que vous effaciez les données du navigateur.',
         'Cookies de connexion à l’espace client et à l’administration : vous gardent connecté en toute sécurité (jusqu’à la déconnexion).',
         'Cloudflare Turnstile : vérifie que les formulaires sont envoyés par une personne et non par un robot.',
         'Assistant IA : conserve votre conversation dans l’onglet du navigateur (stockage de session) jusqu’à sa fermeture.',

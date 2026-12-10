@@ -20,7 +20,7 @@ export async function SubmittalsTable({ submittals, locale }: { submittals: Subm
       <ul className="flex flex-wrap gap-2" aria-label={t('code')}>
         {counts.map(({ c, n }) => (
           <li key={c} className="flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-sm">
-            <span className="flex h-5 w-5 items-center justify-center rounded font-bold text-night" style={{ background: reviewCodeColors[c] }}>
+            <span className="flex h-5 w-5 items-center justify-center rounded font-bold text-on-color" style={{ background: reviewCodeColors[c] }}>
               {c}
             </span>
             <span className="text-mist">{t(`codes.${c}`)}</span>
@@ -44,7 +44,7 @@ export async function SubmittalsTable({ submittals, locale }: { submittals: Subm
               <details className="group">
                 <summary className="grid cursor-pointer list-none grid-cols-[auto_1fr_auto] items-center gap-4 px-4 py-3 transition hover:bg-white/[0.03] [&::-webkit-details-marker]:hidden">
                   <span
-                    className={cn('flex h-9 w-9 items-center justify-center rounded-lg font-display text-base font-bold', code ? 'text-night' : 'border border-line text-mist')}
+                    className={cn('flex h-9 w-9 items-center justify-center rounded-lg font-display text-base font-bold', code ? 'text-on-color' : 'border border-line text-mist')}
                     style={code ? { background: reviewCodeColors[code] } : undefined}
                     title={code ? t(`codes.${code}`) : t(`statuses.${s.status}`)}
                   >

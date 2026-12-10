@@ -181,7 +181,7 @@ export function Breakdown({ rows }: { rows: { key: string; label: ReactNode; col
         <li key={r.key} className="grid gap-1.5">
           <div className="flex items-baseline justify-between gap-3 text-sm">
             <span className="flex items-center gap-2 text-paper">
-              <span className="font-mono text-[11px] font-bold" style={{ color: r.color }} dir="ltr">
+              <span className="disc-text font-mono text-[11px] font-bold" style={{ color: r.color }} dir="ltr">
                 {r.key}
               </span>
               {r.label}

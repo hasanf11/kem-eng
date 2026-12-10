@@ -26,7 +26,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
           onClick={() => startTransition(() => router.replace(pathname, { locale: code }))}
           className={cn(
             'rounded-full px-2.5 py-1 text-xs font-semibold transition-colors',
-            code === locale ? 'bg-teal text-white' : 'text-mist hover:text-white',
+            code === locale ? 'bg-teal text-on-teal' : 'text-mist hover:text-white',
           )}
         >
           {code === 'ar' ? 'ع' : code.toUpperCase()}

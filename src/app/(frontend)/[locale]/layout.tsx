@@ -19,6 +19,7 @@ import { assistantShown } from '@/lib/assistant/budget'
 import { getSite } from '@/lib/server/siteSettings'
 import { isIndexable } from '@/lib/seo'
 import { site } from '@/lib/site'
+import { themeBootScript, themeColors } from '@/lib/themeConfig'
 import '../globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
@@ -38,8 +39,8 @@ export function generateStaticParams() {
 export const revalidate = 3600
 
 export const viewport: Viewport = {
-  themeColor: '#070a0f',
-  colorScheme: 'dark',
+  themeColor: themeColors.light,
+  colorScheme: 'light dark',
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -88,9 +89,12 @@ export default async function LocaleLayout({
   ])
 
   return (
-    <html lang={locale} dir={isRtl(locale) ? 'rtl' : 'ltr'} className={`${inter.variable} ${display.variable} ${arabic.variable}`}>
+    <html lang={locale} dir={isRtl(locale) ? 'rtl' : 'ltr'} data-theme="light" suppressHydrationWarning className={`${inter.variable} ${display.variable} ${arabic.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
+      </head>
       <body className="min-h-dvh">
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-teal focus:px-4 focus:py-2">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-teal focus:text-on-teal focus:px-4 focus:py-2">
           {t('skipToContent')}
         </a>
         <NextIntlClientProvider>

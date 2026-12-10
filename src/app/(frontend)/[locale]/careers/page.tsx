@@ -52,7 +52,7 @@ export default async function CareersPage({ params }: LocaleParams) {
                 <li key={j.slug} className="card flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full px-2 py-0.5 font-mono text-[10px] font-bold text-night" style={{ background: d.color }} dir="ltr">
+                      <span className="rounded-full px-2 py-0.5 font-mono text-[10px] font-bold text-on-color" style={{ background: d.color }} dir="ltr">
                         {d.code}
                       </span>
                       <span className="text-xs text-mist">

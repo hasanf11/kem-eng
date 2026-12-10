@@ -124,7 +124,7 @@ export default async function ProjectPage({ params }: Props) {
                 return (
                   <li key={c}>
                     <Link href={`/services/${d.slug}`} className="flex items-center gap-3 rounded-lg px-2 py-1.5 text-sm text-white transition hover:bg-white/5">
-                      <span className="w-9 rounded px-1.5 py-0.5 text-center font-mono text-[11px] font-bold" style={{ color: d.color, background: `${d.color}1f` }} dir="ltr">
+                      <span className="disc-text w-9 rounded px-1.5 py-0.5 text-center font-mono text-[11px] font-bold" style={{ color: d.color, background: `${d.color}1f` }} dir="ltr">
                         {c}
                       </span>
                       {tr(d.name, locale)}

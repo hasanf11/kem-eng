@@ -9,6 +9,7 @@ import { useWhatsapp } from '@/components/providers/SiteProvider'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { Logo } from './Logo'
 import { HeaderActions } from './HeaderActions'
+import { ThemeToggle } from '@/components/theme/ThemeToggle'
 import { SearchPalette } from '@/components/search/SearchPalette'
 import type { SearchItem } from '@/lib/content/searchIndex'
 
@@ -18,13 +19,29 @@ export function Header({ searchIndex }: { searchIndex: SearchItem[] }) {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [overStage, setOverStage] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
+    // Sections marked data-stage="dark" (the 3D city) stay dark in both themes,
+    // so the header switches to its dark colours while it sits over one.
+    const onScroll = () => {
+      setScrolled(window.scrollY > 12)
+      const y = 36
+      let over = false
+      document.querySelectorAll('[data-stage="dark"]').forEach((el) => {
+        const r = el.getBoundingClientRect()
+        if (r.top <= y && r.bottom > y) over = true
+      })
+      setOverStage(over)
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [pathname])
 
   useEffect(() => setOpen(false), [pathname])
 
@@ -39,12 +56,13 @@ export function Header({ searchIndex }: { searchIndex: SearchItem[] }) {
 
   return (
     <header
+      data-theme={overStage && !open ? 'dark' : undefined}
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-all duration-500',
-        scrolled || open ? 'border-b border-white/5 bg-night/75 backdrop-blur-xl' : 'bg-transparent',
+        open ? 'border-b border-white/5 bg-night' : scrolled ? 'border-b border-white/5 bg-night/75 backdrop-blur-xl' : 'bg-transparent',
       )}
     >
-      <div className="container-kem flex h-16 items-center justify-between gap-4 lg:h-20 xl:gap-6">
+      <div className="container-kem flex h-16 items-center justify-between gap-3 lg:h-20 xl:gap-6">
         <Link href="/" aria-label="KEM Engineering" className="shrink-0">
           <Logo />
         </Link>
@@ -65,8 +83,9 @@ export function Header({ searchIndex }: { searchIndex: SearchItem[] }) {
           ))}
         </nav>
 
-        <div className="hidden shrink-0 items-center gap-2 lg:flex xl:gap-3">
-          <SearchPalette shortcut items={searchIndex} triggerClassName="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-mist transition hover:border-teal-bright hover:text-white" />
+        <div className="hidden shrink-0 items-center gap-1.5 lg:flex xl:gap-3">
+          <SearchPalette shortcut items={searchIndex} triggerClassName="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 xl:h-10 xl:w-10 text-mist transition hover:border-teal-bright hover:text-white" />
+          <ThemeToggle className="border-white/10 xl:h-10 xl:w-10" />
           <LanguageSwitcher />
           <HeaderActions />
         </div>
@@ -109,7 +128,10 @@ export function Header({ searchIndex }: { searchIndex: SearchItem[] }) {
               {t('common.whatsapp')}
             </a>
           </div>
-          <LanguageSwitcher className="mt-6 self-start" />
+          <div className="mt-6 flex items-center justify-between gap-3">
+            <LanguageSwitcher />
+            <ThemeToggle withLabel />
+          </div>
         </nav>
       </div>
     </header>

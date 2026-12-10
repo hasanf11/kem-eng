@@ -1345,5 +1345,10 @@
     "lead": "This page could not be loaded. Please try again; if it keeps happening, contact us and we will look into it.",
     "retry": "Try again",
     "home": "Back to the homepage"
+  },
+  "theme": {
+    "toggle": "Switch theme",
+    "toDark": "Dark theme",
+    "toLight": "Light theme"
   }
 }

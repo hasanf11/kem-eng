@@ -86,7 +86,7 @@ export function CookieBanner() {
       )}
 
       <div className="mt-4 flex flex-wrap gap-2">
-        <button type="button" className={cn(btn, 'bg-teal text-white hover:bg-teal-bright')} onClick={() => choose({ analytics: true, media: true })}>
+        <button type="button" className={cn(btn, 'bg-teal text-on-teal hover:bg-teal-bright')} onClick={() => choose({ analytics: true, media: true })}>
           {t('acceptAll')}
         </button>
         <button type="button" className={cn(btn, 'border border-white/15 text-white hover:border-teal-bright')} onClick={() => choose({ analytics: false, media: false })}>

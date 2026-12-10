@@ -45,7 +45,7 @@ export default async function FaqPage({ params }: LocaleParams) {
             <h2 className="font-display text-xl font-semibold text-white">{t('more.title')}</h2>
             <p className="mt-1 text-sm text-mist">{t('more.text')}</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a href={whatsappUrl(t('more.whatsappText'), site.whatsapp)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-teal px-6 py-3 text-sm font-semibold text-white hover:bg-teal-bright">
+              <a href={whatsappUrl(t('more.whatsappText'), site.whatsapp)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-teal px-6 py-3 text-sm font-semibold text-on-teal hover:bg-teal-bright">
                 <Icon name="whatsapp" className="h-4 w-4" />
                 {t('more.whatsapp')}
               </a>

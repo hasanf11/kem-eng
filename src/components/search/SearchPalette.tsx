@@ -128,7 +128,7 @@ export function SearchPalette({
                       className={cn('flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-start', i === active ? 'bg-white/[0.06]' : '')}
                     >
                       {it.code ? (
-                        <span className="w-14 shrink-0 rounded-md py-0.5 text-center font-mono text-[11px] font-bold" style={{ background: `${it.color}22`, color: it.color }} dir="ltr">
+                        <span className="disc-text w-14 shrink-0 rounded-md py-0.5 text-center font-mono text-[11px] font-bold" style={{ background: `${it.color}22`, color: it.color }} dir="ltr">
                           {it.code}
                         </span>
                       ) : (
