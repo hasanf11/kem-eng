@@ -11,7 +11,7 @@ export const requestServices: { key: ServiceKey; form: ServiceFormKey; code: str
   { key: 'checkDesign', form: 'check-design', code: 'C3', href: '/tools/check-my-design', icon: 'upload' },
   { key: 'tender', form: 'tender', code: 'C4', href: '/tools/tender-evaluation', icon: 'file' },
   { key: 'report', form: 'report', code: 'C5', href: '/tools/independent-engineering-report', icon: 'sparkle' },
-  { key: 'submittals', form: 'submittals', code: 'C6', href: null, icon: 'check' },
+  { key: 'submittals', form: 'submittals', code: 'C6', href: '/tools/submittals-approval', icon: 'check' },
 ]
 
 /** A service request form accepts submissions once its page is live. */

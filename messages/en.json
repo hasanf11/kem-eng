@@ -30,7 +30,8 @@
     "costCalculator": "Construction cost calculator",
     "checkDesign": "Check My Design",
     "tenderEvaluation": "Tender evaluation",
-    "engineeringReport": "Independent engineering report"
+    "engineeringReport": "Independent engineering report",
+    "submittalsApproval": "Submittals & approval"
   },
   "footer": {
     "tagline": "MEP engineering for buildings that work: designed, coordinated and commissioned by one team.",
@@ -380,6 +381,10 @@
       "report": {
         "title": "Thank you. Your report request is with KEM.",
         "lead": "A senior KEM engineer will review your request and reply within one working day with the scope, fee and delivery date."
+      },
+      "submittals": {
+        "title": "Thank you. Your submittal request is with KEM.",
+        "lead": "A KEM engineer will review the package and reply within one working day with the fee and the resubmission date."
       }
     }
   },
@@ -909,6 +914,60 @@
         "Photos and observations from the site visit",
         "Clear recommendations and next steps"
       ]
+    },
+    "submittals": {
+      "meta": {
+        "title": "MEP submittals and approval service",
+        "description": "Stuck at code C or D? KEM prepares MEP material submittals, shop drawings and calculations, answers consultant comments and follows up until approval."
+      },
+      "eyebrow": "Submittals & approval",
+      "title": "From code C to code A, without losing weeks on site.",
+      "lead": "Contractors and suppliers: KEM prepares your MEP submittals the way consultants expect them, answers every comment and follows up until the package is approved.",
+      "steps": [
+        {
+          "title": "Send the package",
+          "text": "Upload the specification, the consultant’s comments and what you have prepared so far."
+        },
+        {
+          "title": "Fixed quote",
+          "text": "KEM confirms the fee per package and the resubmission date."
+        },
+        {
+          "title": "Prepare and correct",
+          "text": "Data sheets, compliance statements, calculations and shop drawings, done to the specification."
+        },
+        {
+          "title": "Follow up to approval",
+          "text": "KEM answers each comment and follows up with the consultant until the item is approved."
+        }
+      ],
+      "deliverables": [
+        "Complete submittal package with compliance statement",
+        "Point-by-point reply to consultant comments",
+        "Calculations and shop drawings where needed",
+        "A tracking log of every item and its status",
+        "Follow-up until code A or B"
+      ],
+      "codesTitle": "Consultant review codes",
+      "codesLead": "Every submittal comes back with one of four codes. KEM’s job is to get yours to A or B the first time, or the next.",
+      "codes": {
+        "A": {
+          "name": "Approved",
+          "text": "Proceed with ordering or installation."
+        },
+        "B": {
+          "name": "Approved as noted",
+          "text": "Proceed, incorporating the consultant’s notes."
+        },
+        "C": {
+          "name": "Revise and resubmit",
+          "text": "Correct the comments and submit again before proceeding."
+        },
+        "D": {
+          "name": "Rejected",
+          "text": "Not accepted: a new proposal is needed."
+        }
+      }
     }
   }
 }

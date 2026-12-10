@@ -6,6 +6,7 @@ import { Link } from '@/i18n/navigation'
 import type { ServiceFormKey } from '@/lib/forms/serviceForms'
 import { storageConfigured } from '@/lib/server/storage'
 import { requestServices, type ServiceKey } from '@/lib/services'
+import { reviewCodeColors, reviewCodes } from '@/lib/submittals/codes'
 import { site, whatsappUrl } from '@/lib/site'
 
 /** Shared layout of the client service pages (C3 to C6): how it works, what you get, confidentiality and the request form. */
@@ -74,6 +75,26 @@ export async function ServicePage({ service }: { service: ServiceKey }) {
           </ul>
         </div>
       </section>
+
+      {service === 'submittals' && (
+        <section className="container-kem mt-16">
+          <h2 className="heading-md">{t('servicePages.submittals.codesTitle')}</h2>
+          <p className="mt-3 max-w-2xl text-mist">{t('servicePages.submittals.codesLead')}</p>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {reviewCodes.map((c) => (
+              <li key={c} className="card flex gap-4 p-6" style={{ borderColor: `${reviewCodeColors[c]}55` }}>
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl font-display text-2xl font-bold text-night" style={{ background: reviewCodeColors[c] }}>
+                  {c}
+                </span>
+                <div>
+                  <h3 className="font-semibold text-white">{t(`servicePages.submittals.codes.${c}.name`)}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-mist">{t(`servicePages.submittals.codes.${c}.text`)}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section id="request" className="container-kem mt-20 grid scroll-mt-24 gap-10 lg:grid-cols-12">
         <div className="card p-6 sm:p-10 lg:col-span-8">
