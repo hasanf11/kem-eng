@@ -76,6 +76,8 @@ export const ClientProjects: CollectionConfig = {
         { name: 'text', type: 'textarea', required: true },
       ],
     },
+    { name: 'submittals', type: 'join', collection: 'submittals', on: 'project', admin: { defaultColumns: ['number', 'title', 'status', 'code'] } },
+    { name: 'documents', type: 'join', collection: 'client-files', on: 'project', admin: { defaultColumns: ['title', 'category', 'visibleToClient'] } },
     {
       type: 'collapsible',
       label: 'KEM contact for this project',

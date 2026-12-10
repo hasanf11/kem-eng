@@ -23,6 +23,9 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     meta: { titleSuffix: ' · KEM Admin' },
+    // Built-in avatar: no request to Gravatar.
+    avatar: 'default',
+    components: { beforeDashboard: ['/payload/admin/Dashboard#Dashboard'] },
     importMap: { baseDir: path.resolve(dirname) },
   },
   collections: [Requests, Clients, ClientProjects, Submittals, ClientFiles, Portfolio, Users, Media],

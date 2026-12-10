@@ -16,8 +16,9 @@ export const Requests: CollectionConfig = {
   admin: {
     group: 'Requests',
     useAsTitle: 'summary',
-    defaultColumns: ['summary', 'type', 'name', 'status', 'createdAt'],
+    defaultColumns: ['summary', 'type', 'status', 'assignedTo', 'createdAt'],
     listSearchableFields: ['name', 'email', 'company', 'summary'],
+    description: 'Everything sent through the website forms. New requests are also emailed to KEM.',
   },
   access: {
     create: () => false,
@@ -47,26 +48,45 @@ export const Requests: CollectionConfig = {
         },
       ],
     },
-    { name: 'summary', type: 'text', required: true },
+    { name: 'summary', type: 'text', required: true, admin: { readOnly: true } },
     {
       type: 'row',
       fields: [
-        { name: 'name', type: 'text', admin: { width: '33%' } },
-        { name: 'email', type: 'email', admin: { width: '33%' } },
-        { name: 'phone', type: 'text', admin: { width: '33%' } },
+        { name: 'assignedTo', type: 'relationship', relationTo: 'users', admin: { width: '50%', description: 'KEM staff member following up.' } },
+        { name: 'client', type: 'relationship', relationTo: 'clients', admin: { width: '50%', description: 'Set when the request becomes a client project.' } },
       ],
     },
-    { name: 'company', type: 'text' },
-    { name: 'message', type: 'textarea' },
-    { name: 'details', type: 'json', admin: { description: 'All fields as submitted.' } },
     {
-      name: 'files',
-      type: 'array',
-      admin: { description: 'Files uploaded to private storage.' },
+      name: 'overview',
+      type: 'ui',
+      admin: { components: { Field: '/payload/admin/RequestOverview#RequestOverview' } },
+    },
+    {
+      type: 'collapsible',
+      label: 'Submitted data',
+      admin: { initCollapsed: true },
       fields: [
-        { name: 'name', type: 'text' },
-        { name: 'path', type: 'text' },
-        { name: 'size', type: 'number' },
+        {
+          type: 'row',
+          fields: [
+            { name: 'name', type: 'text', admin: { width: '33%', readOnly: true } },
+            { name: 'email', type: 'email', admin: { width: '33%', readOnly: true } },
+            { name: 'phone', type: 'text', admin: { width: '33%', readOnly: true } },
+          ],
+        },
+        { name: 'company', type: 'text', admin: { readOnly: true } },
+        { name: 'message', type: 'textarea', admin: { readOnly: true } },
+        { name: 'details', type: 'json', admin: { hidden: true } },
+        {
+          name: 'files',
+          type: 'array',
+          admin: { readOnly: true, description: 'Files uploaded to private storage.' },
+          fields: [
+            { name: 'name', type: 'text' },
+            { name: 'path', type: 'text' },
+            { name: 'size', type: 'number' },
+          ],
+        },
       ],
     },
     {

@@ -80,7 +80,15 @@ export interface Config {
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
-  collectionsJoins: {};
+  collectionsJoins: {
+    clients: {
+      projects: 'client-projects';
+    };
+    'client-projects': {
+      submittals: 'submittals';
+      documents: 'client-files';
+    };
+  };
   collectionsSelect: {
     requests: RequestsSelect<false> | RequestsSelect<true>;
     clients: ClientsSelect<false> | ClientsSelect<true>;
@@ -130,6 +138,8 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Everything sent through the website forms. New requests are also emailed to KEM.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "requests".
  */
@@ -138,6 +148,14 @@ export interface Request {
   type: 'contact' | 'start-project' | 'careers' | 'check-design' | 'tender' | 'report' | 'submittals';
   status: 'new' | 'review' | 'quoted' | 'progress' | 'done' | 'closed';
   summary: string;
+  /**
+   * KEM staff member following up.
+   */
+  assignedTo?: (number | null) | User;
+  /**
+   * Set when the request becomes a client project.
+   */
+  client?: (number | null) | Client;
   name?: string | null;
   email?: string | null;
   phone?: string | null;
@@ -176,6 +194,34 @@ export interface Request {
   createdAt: string;
 }
 /**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users".
+ */
+export interface User {
+  id: number;
+  name?: string | null;
+  role: 'admin';
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'users';
+}
+/**
  * A person signs in to the portal with an email listed here. Create their sign-in from the Supabase dashboard (Authentication › Invite user).
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -198,6 +244,11 @@ export interface Client {
    */
   language?: ('en' | 'ar' | 'fr') | null;
   notifications?: boolean | null;
+  projects?: {
+    docs?: (number | ClientProject)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   /**
    * Internal, never shown to the client.
    */
@@ -253,6 +304,16 @@ export interface ClientProject {
         id?: string | null;
       }[]
     | null;
+  submittals?: {
+    docs?: (number | Submittal)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  documents?: {
+    docs?: (number | ClientFile)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   managerName?: string | null;
   managerEmail?: string | null;
   managerPhone?: string | null;
@@ -430,34 +491,6 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users".
- */
-export interface User {
-  id: number;
-  name?: string | null;
-  role: 'admin';
-  updatedAt: string;
-  createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  resetPasswordRequestedAt?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
-    | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
-      }[]
-    | null;
-  password?: string | null;
-  collection: 'users';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -562,6 +595,8 @@ export interface RequestsSelect<T extends boolean = true> {
   type?: T;
   status?: T;
   summary?: T;
+  assignedTo?: T;
+  client?: T;
   name?: T;
   email?: T;
   phone?: T;
@@ -599,6 +634,7 @@ export interface ClientsSelect<T extends boolean = true> {
       };
   language?: T;
   notifications?: T;
+  projects?: T;
   notes?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -638,6 +674,8 @@ export interface ClientProjectsSelect<T extends boolean = true> {
         text?: T;
         id?: T;
       };
+  submittals?: T;
+  documents?: T;
   managerName?: T;
   managerEmail?: T;
   managerPhone?: T;

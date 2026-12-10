@@ -62,6 +62,12 @@ export const Clients: CollectionConfig = {
         { name: 'notifications', type: 'checkbox', defaultValue: true, label: 'Email portal users about new submittal results and documents', admin: { width: '50%' } },
       ],
     },
+    {
+      name: 'invite',
+      type: 'ui',
+      admin: { components: { Field: '/payload/admin/PortalInvite#PortalInvite' } },
+    },
+    { name: 'projects', type: 'join', collection: 'client-projects', on: 'client', admin: { defaultColumns: ['title', 'currentPhase', 'status'] } },
     { name: 'notes', type: 'textarea', admin: { description: 'Internal, never shown to the client.' } },
   ],
 }
