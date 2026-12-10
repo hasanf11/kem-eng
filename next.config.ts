@@ -15,6 +15,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // The calculator PDF reads its Arabic font from disk.
+  outputFileTracingIncludes: { '/api/calculators/pdf': ['./src/lib/pdf/fonts/*.ttf'] },
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [

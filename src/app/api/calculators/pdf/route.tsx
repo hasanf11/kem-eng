@@ -2,6 +2,7 @@ import { renderToBuffer } from '@react-pdf/renderer'
 import { getTranslations } from 'next-intl/server'
 import { NextResponse } from 'next/server'
 import { disciplineByCode } from '@/content/disciplines'
+import '@/content/i18n'
 import { tr } from '@/content/types'
 import { hasLocale } from 'next-intl'
 import { routing } from '@/i18n/routing'
@@ -23,8 +24,7 @@ export async function GET(req: Request) {
   const q = new URL(req.url).searchParams
   const kind = q.get('kind')
   const requested = q.get('locale') ?? 'en'
-  // The built-in PDF fonts have no Arabic glyphs, so Arabic requests get the English document.
-  const locale = hasLocale(routing.locales, requested) && requested !== 'ar' ? requested : 'en'
+  const locale = hasLocale(routing.locales, requested) ? requested : 'en'
   const t = await getTranslations({ locale, namespace: 'calc' })
   const { rates, sample } = await getRates()
   const money = (v: number) => formatMoney(v, rates.currency, locale)
@@ -36,6 +36,7 @@ export async function GET(req: Request) {
     breakdownTitle: t('byDiscipline'),
     disclaimer: t('disclaimer'),
     sample: sample ? t('sampleRates') : undefined,
+    rtl: locale === 'ar',
   }
 
   let doc: EstimatePdfProps

@@ -96,6 +96,10 @@ Pages refresh straight away after either is saved.
 
 - **Academy** (Content group): paste the public link of a KEM Instagram reel or post (Share → Copy link), give it a title, discipline and topic, and publish. Videos play through Instagram's public embed only when a visitor presses play; no Instagram login or token is used. Until the first reel is published, the Academy shows sample topics marked as samples.
 
+## Languages
+
+The site is built in English, Arabic (right to left) and French. Interface text lives in `messages/<language>.json`; a missing key falls back to English. Site content in `src/content` (disciplines, systems, sample projects, case studies, samples) is translated in `src/content/i18n/<language>.ts`, keyed by the English text: when an English sentence changes, update its entry there, otherwise the English is shown. Content written in the admin is translated in the admin itself, with the language switcher at the top of each entry. A language appears in the site's language switcher once it is listed in `publishedLocales` in `src/i18n/routing.ts`. Calculator PDFs use IBM Plex Sans Arabic (SIL Open Font License) for Arabic.
+
 ## Insights and FAQ
 
 Articles are written in the admin under Content › Insights (rich text, cover image, category and disciplines) and questions under Content › FAQ. Both have drafts: only published entries appear on `/insights` and `/faq`. Until the first article or question is published, the site shows clearly marked sample content. Managers and editors can write both.

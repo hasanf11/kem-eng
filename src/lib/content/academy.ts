@@ -1,6 +1,8 @@
 import 'server-only'
+import '@/content/i18n'
 import { sampleReels } from '@/content/academy'
 import type { DisciplineCode } from '@/content/disciplines'
+import { tr } from '@/content/types'
 import type { Locale } from '@/i18n/routing'
 import { type AcademyTopic, parseInstagramUrl, type Reel } from '@/lib/academy/reels'
 import { getPayloadClient } from '@/lib/server/payload'
@@ -29,5 +31,6 @@ export async function getReels(locale: Locale): Promise<Reel[]> {
   } catch (e) {
     console.error('[content] academy unavailable, showing samples', e instanceof Error ? e.message : e)
   }
-  return sampleReels
+  if (locale === 'en') return sampleReels
+  return sampleReels.map((r) => ({ ...r, title: tr({ en: r.title }, locale), summary: tr({ en: r.summary }, locale) }))
 }

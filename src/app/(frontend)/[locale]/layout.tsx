@@ -7,8 +7,10 @@ import type { ReactNode } from 'react'
 import { Assistant } from '@/components/assistant/Assistant'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
+import { ContentDictionary } from '@/components/providers/ContentDictionary'
 import { SiteProvider } from '@/components/providers/SiteProvider'
 import { SmoothScroll } from '@/components/providers/SmoothScroll'
+import { contentDictionary } from '@/content/i18n'
 import { isRtl, routing, type Locale } from '@/i18n/routing'
 import { buildSearchIndex } from '@/lib/content/searchIndex'
 import { assistantShown } from '@/lib/assistant/budget'
@@ -62,6 +64,7 @@ export default async function LocaleLayout({
   const t = await getTranslations({ locale, namespace: 'common' })
   const [details, showAssistant] = await Promise.all([getSite(), assistantShown()])
   const tn = await getTranslations({ locale, namespace: 'nav' })
+  const dict = contentDictionary(locale)
   const searchIndex = buildSearchIndex(locale, [
     { title: tn('services'), href: '/services' },
     { title: tn('projects'), href: '/projects' },
@@ -87,6 +90,7 @@ export default async function LocaleLayout({
           {t('skipToContent')}
         </a>
         <NextIntlClientProvider>
+          {dict && <ContentDictionary locale={locale} dict={dict} />}
           <SiteProvider value={details}>
           <SmoothScroll />
           <Header searchIndex={searchIndex} />

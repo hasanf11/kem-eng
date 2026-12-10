@@ -1,6 +1,8 @@
 import 'server-only'
+import '@/content/i18n'
 import { cache } from 'react'
 import type { DisciplineCode } from '@/content/disciplines'
+import { tr } from '@/content/types'
 import { sampleFaqs, sampleInsights } from '@/content/insights'
 import type { Locale } from '@/i18n/routing'
 import { countWords, type Faq, type FaqCategory, type Insight, type InsightCategory, type InsightSummary, lexicalText, readingMinutes } from '@/lib/insights/types'
@@ -42,8 +44,21 @@ export const getInsights = cache(async (locale: Locale): Promise<Insight[]> => {
   } catch (e) {
     console.error('[content] insights unavailable, showing samples', e instanceof Error ? e.message : e)
   }
-  return sampleInsights
+  return sampleInsights.map((a) => localizeSample(a, locale))
 })
+
+/** Sample text in the page language, when a translation exists. */
+const local = (text: string, locale: Locale) => tr({ en: text }, locale)
+
+function localizeSample(a: Insight, locale: Locale): Insight {
+  if (locale === 'en' || a.body.kind !== 'blocks') return a
+  return {
+    ...a,
+    title: local(a.title, locale),
+    excerpt: local(a.excerpt, locale),
+    body: { kind: 'blocks', value: a.body.value.map((b) => (b.type === 'ul' ? { ...b, items: b.items.map((i) => local(i, locale)) } : { ...b, text: local(b.text, locale) })) },
+  }
+}
 
 export const summarize = ({ body: _body, ...rest }: Insight): InsightSummary => rest
 
@@ -69,5 +84,5 @@ export const getFaqs = cache(async (locale: Locale): Promise<Faq[]> => {
   } catch (e) {
     console.error('[content] faq unavailable, showing samples', e instanceof Error ? e.message : e)
   }
-  return sampleFaqs
+  return sampleFaqs.map((f) => (locale === 'en' ? f : { ...f, question: local(f.question, locale), answer: local(f.answer, locale) }))
 })
