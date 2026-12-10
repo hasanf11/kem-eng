@@ -10,6 +10,8 @@ import { getSite } from '@/lib/server/siteSettings'
 import { QuickEstimate } from './QuickEstimate'
 import { StatsBand } from './StatsBand'
 import { TrustStrip } from './TrustStrip'
+import SpotlightCard from '@/components/reactbits/SpotlightCard'
+import { RevealHeading } from '@/components/motion/RevealHeading'
 
 export async function ToolsHub() {
   const site = await getSite()
@@ -26,7 +28,7 @@ export async function ToolsHub() {
         <div className="mt-24 grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="eyebrow">{t('hub.eyebrow')}</p>
-            <h2 className="heading-lg mt-4">{t('hub.title')}</h2>
+            <RevealHeading text={t('hub.title')} className="heading-lg mt-4" />
             <p className="lead mt-5">{t('hub.lead')}</p>
             <ul className="mt-8 flex flex-wrap gap-2">
               {disciplines.map((d) => (
@@ -65,7 +67,7 @@ export async function ToolsHub() {
         </div>
 
         <div className="mt-24">
-          <h3 className="heading-md">{t('hub.services.title')}</h3>
+          <RevealHeading as="h3" text={t('hub.services.title')} className="heading-md" />
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {requestServices.map((s) => {
               const content = (
@@ -80,9 +82,10 @@ export async function ToolsHub() {
                   </span>
                 </>
               )
-              const cls = 'card group block h-full p-6 transition hover:-translate-y-1 hover:border-teal-bright/50'
+              const cls = 'relative block h-full p-6'
               return (
                 <li key={s.key}>
+                  <SpotlightCard className="group h-full transition duration-300 hover:-translate-y-1">
                   {s.href ? (
                     <Link href={s.href} className={cls}>
                       {content}
@@ -92,6 +95,7 @@ export async function ToolsHub() {
                       {content}
                     </a>
                   )}
+                  </SpotlightCard>
                 </li>
               )
             })}

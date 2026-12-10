@@ -1,12 +1,13 @@
 import { getTranslations } from 'next-intl/server'
 import { getSite } from '@/lib/server/siteSettings'
+import { StatValue } from '@/components/motion/StatValue'
 
 export async function StatsBand() {
   const site = await getSite()
   const t = await getTranslations('home.stats')
   const stats = [
-    { value: `${site.yearsExperience}+`, label: t('years') },
-    { value: `${site.projectsCount}+`, label: t('projects') },
+    { value: site.yearsExperience, suffix: '+', label: t('years') },
+    { value: site.projectsCount, suffix: '+', label: t('projects') },
     { value: site.disciplinesCount, label: t('disciplines') },
     { value: site.systemsCount, label: t('systems') },
   ]
@@ -15,7 +16,11 @@ export async function StatsBand() {
       {stats.map((s) => (
         <div key={s.label} className="bg-night/90 p-6 sm:p-8">
           <dt className="text-xs uppercase tracking-[0.18em] text-mist">{s.label}</dt>
-          <dd className="mt-3 font-display text-4xl font-semibold text-white sm:text-5xl">{s.value}</dd>
+          <dd className="mt-3 font-display text-4xl font-semibold text-white sm:text-5xl">
+            <span dir="ltr" className="inline-block">
+              <StatValue value={Number(s.value)} suffix={s.suffix} />
+            </span>
+          </dd>
         </div>
       ))}
     </dl>

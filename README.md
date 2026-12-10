@@ -136,6 +136,17 @@ The site opens in the light theme. Visitors can switch to the dark theme with th
 
 Colours are set in `src/app/(frontend)/globals.css`: the `[data-theme='light']` and `[data-theme='dark']` blocks hold the two palettes. Text on solid teal uses `text-on-teal`, and text on bright discipline colours uses `text-on-color`, so both stay readable in either theme. Mark any new always-dark area with `data-theme="dark"`.
 
+## Interface components (React Bits)
+
+A few components come from [React Bits](https://reactbits.dev) (MIT + Commons Clause licence) and live in `src/components/reactbits/`:
+
+- **CountUp**: the headline figures (years, projects, disciplines, systems) roll up like a counter when they scroll into view.
+- **SpotlightCard**: service, discipline and process cards light up softly under the cursor or keyboard focus, in the discipline's colour.
+- **BlurText**: section headings on the home and About pages come into focus word by word (whole words, so Arabic stays joined).
+- **LogoLoop**: the technology partners and standards scroll slowly; the strip pauses on hover.
+
+They were adapted to use the site's theme colours and to add as little weight as possible (no extra animation library). Everything respects the visitor's "reduce motion" setting: counters show the final number, headings appear at once and the strips stand still.
+
 ## Legal pages and cookies
 
 The Terms of Use, Privacy Policy, Cookie Policy, Calculator and AI Disclaimer and Upload Confidentiality Terms live at `/legal/<page>` and are linked at the bottom of every page and from the forms. The site ships with template text in English, Arabic and French, marked "Template text, to be reviewed by KEM". KEM should have it reviewed by its legal adviser, then publish its own wording in the admin under Content › Legal pages (one entry per page, translated with the language switcher at the top of the entry); a published entry replaces the template. The contact email in the templates comes from the site settings.

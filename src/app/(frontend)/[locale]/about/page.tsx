@@ -9,6 +9,8 @@ import { tr } from '@/content/types'
 import { resolveLocale, type LocaleParams } from '@/i18n/params'
 import type { Locale } from '@/i18n/routing'
 import { pageMetadata } from '@/lib/metadata'
+import SpotlightCard from '@/components/reactbits/SpotlightCard'
+import { RevealHeading } from '@/components/motion/RevealHeading'
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   const locale = (await params).locale as Locale
@@ -33,7 +35,7 @@ export default async function AboutPage({ params }: LocaleParams) {
       </section>
 
       <section className="container-kem mt-28 grid gap-12 lg:grid-cols-12">
-        <h2 className="heading-lg lg:col-span-4">{t('story.title')}</h2>
+        <RevealHeading text={t('story.title')} className="heading-lg lg:col-span-4" />
         <div className="space-y-6 text-lg leading-relaxed text-paper/85 lg:col-span-7 lg:col-start-6">
           <p>{t('story.p1')}</p>
           <p>{t('story.p2')}</p>
@@ -57,20 +59,22 @@ export default async function AboutPage({ params }: LocaleParams) {
       </section>
 
       <section className="container-kem mt-28">
-        <h2 className="heading-lg">{t('approach.title')}</h2>
+        <RevealHeading text={t('approach.title')} className="heading-lg" />
         <ol className="mt-12 grid gap-4 md:grid-cols-5">
           {steps.map((s, i) => (
-            <li key={s} className="card relative p-6">
-              <span className="font-display text-4xl font-semibold text-teal-bright/30">{String(i + 1).padStart(2, '0')}</span>
-              <h3 className="mt-4 font-display text-lg font-semibold text-white">{t(`approach.steps.${s}.title`)}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-mist">{t(`approach.steps.${s}.text`)}</p>
+            <li key={s}>
+              <SpotlightCard className="h-full p-6">
+                <span aria-hidden className="font-display text-4xl font-semibold text-teal-bright/30">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="mt-4 font-display text-lg font-semibold text-white">{t(`approach.steps.${s}.title`)}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-mist">{t(`approach.steps.${s}.text`)}</p>
+              </SpotlightCard>
             </li>
           ))}
         </ol>
       </section>
 
       <section className="container-kem mt-28 grid gap-6 md:grid-cols-3">
-        <h2 className="heading-lg md:col-span-3">{t('regions.title')}</h2>
+        <RevealHeading text={t('regions.title')} className="heading-lg md:col-span-3" />
         {regions.map((r) => (
           <div key={r} className="card p-8">
             <h3 className="font-display text-2xl font-semibold text-white">{t(`regions.${r}`)}</h3>
@@ -80,7 +84,7 @@ export default async function AboutPage({ params }: LocaleParams) {
       </section>
 
       <section className="container-kem mt-28">
-        <h2 className="heading-lg">{t('values.title')}</h2>
+        <RevealHeading text={t('values.title')} className="heading-lg" />
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {values.map((v) => (
             <div key={v} className="border-s-2 border-teal-bright/60 ps-6">

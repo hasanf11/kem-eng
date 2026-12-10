@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 import { ButtonLink } from '@/components/ui/Button'
+import SpotlightCard from '@/components/reactbits/SpotlightCard'
 import { Icon } from '@/components/ui/Icon'
 import { PageHero } from '@/components/ui/PageHero'
 import { disciplineDetails } from '@/content/disciplineDetails'
@@ -39,13 +40,13 @@ export default async function ServicesPage({ params }: LocaleParams) {
             const count = systems.filter((s) => s.discipline === d.code).length
             return (
               <li key={d.code}>
+                <SpotlightCard spotlightColor={d.color} className="group h-full transition duration-300 hover:-translate-y-1">
                 <Link
                   href={`/services/${d.slug}`}
-                  className="card group relative flex h-full flex-col overflow-hidden p-6 transition duration-300 hover:-translate-y-1"
+                  className="relative flex h-full flex-col p-6"
                   style={{ ['--c' as string]: d.color }}
                 >
                   <span className="absolute inset-x-0 top-0 h-0.5 bg-[var(--c)]" />
-                  <span className="pointer-events-none absolute -end-16 -top-16 h-40 w-40 rounded-full bg-[var(--c)] opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-30" />
                   <span className="flex items-center justify-between">
                     <span className="disc-text font-mono text-sm font-bold text-[var(--c)]" dir="ltr">
                       {d.code}
@@ -58,6 +59,7 @@ export default async function ServicesPage({ params }: LocaleParams) {
                     {t('common.learnMore')} <Icon name="arrow" className="h-4 w-4 transition group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
                   </span>
                 </Link>
+                </SpotlightCard>
               </li>
             )
           })}
