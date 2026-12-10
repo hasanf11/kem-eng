@@ -11,7 +11,7 @@ import { locations, projectTypes } from '@/lib/calculators/rates'
 import { contactMethods, formSchemas } from '@/lib/forms/schemas'
 import { type ServiceField, serviceDefaults, type ServiceFormKey, serviceForms } from '@/lib/forms/serviceForms'
 import { legalPagesLive } from '@/lib/nav'
-import { site } from '@/lib/site'
+import { useSite } from '@/components/providers/SiteProvider'
 import { ChoiceChips } from './ChoiceChips'
 import { Checkbox, SelectField, TextArea, TextField } from './fields'
 import { FileDrop } from './FileDrop'
@@ -23,6 +23,7 @@ type Err = { message?: string } | undefined
 /** Request form for one of KEM's client services, built from its definition in serviceForms. */
 export function ServiceRequestForm({ service, uploadsEnabled }: { service: ServiceFormKey; uploadsEnabled: boolean }) {
   const t = useTranslations()
+  const site = useSite()
   const locale = useLocale()
   const def = serviceForms[service]
   const [uploading, setUploading] = useState(false)

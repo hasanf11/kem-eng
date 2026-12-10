@@ -27,9 +27,31 @@ export const site = {
     instagram: 'https://www.instagram.com/',
     linkedin: 'https://www.linkedin.com/',
   },
-} as const
+} as const satisfies SiteDetails
 
-export function whatsappUrl(text?: string) {
-  const number = site.whatsapp.replace(/[^0-9]/g, '')
+/** Company details the admin can edit in Site settings; every page reads them through getSite or useSite. */
+export type SiteDetails = {
+  name: string
+  shortName: string
+  url: string
+  yearsExperience: number
+  projectsCount: number
+  disciplinesCount: number
+  systemsCount: number
+  contactPerson: string
+  email: string
+  phone: string
+  whatsapp: string
+  address: { line1: string; country: string }
+  mapQuery: string
+  regions: readonly string[]
+  standards: readonly string[]
+  partners: readonly string[]
+  social: { instagram: string; linkedin: string }
+}
+
+/** WhatsApp chat link, optionally with a first message. */
+export function whatsappUrl(text?: string, whatsapp: string = site.whatsapp) {
+  const number = whatsapp.replace(/[^0-9]/g, '')
   return `https://wa.me/${number}${text ? `?text=${encodeURIComponent(text)}` : ''}`
 }

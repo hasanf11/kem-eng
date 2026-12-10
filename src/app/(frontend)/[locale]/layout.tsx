@@ -6,9 +6,11 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import type { ReactNode } from 'react'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
+import { SiteProvider } from '@/components/providers/SiteProvider'
 import { SmoothScroll } from '@/components/providers/SmoothScroll'
 import { isRtl, routing, type Locale } from '@/i18n/routing'
 import { buildSearchIndex } from '@/lib/content/searchIndex'
+import { getSite } from '@/lib/server/siteSettings'
 import { site } from '@/lib/site'
 import '../globals.css'
 
@@ -25,6 +27,9 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
 }
 
+// Pages are rebuilt at least hourly, and straight away when site settings or rates change in the admin.
+export const revalidate = 3600
+
 export const viewport: Viewport = {
   themeColor: '#070a0f',
   colorScheme: 'dark',
@@ -38,6 +43,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: { default: t('title'), template: `%s · ${site.name}` },
     description: t('description'),
     openGraph: { siteName: site.name, type: 'website', locale },
+    icons: { icon: { url: '/icon.svg', type: 'image/svg+xml' } },
   }
 }
 
@@ -52,6 +58,7 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'common' })
+  const details = await getSite()
   const tn = await getTranslations({ locale, namespace: 'nav' })
   const searchIndex = buildSearchIndex(locale, [
     { title: tn('services'), href: '/services' },
@@ -75,10 +82,12 @@ export default async function LocaleLayout({
           {t('skipToContent')}
         </a>
         <NextIntlClientProvider>
+          <SiteProvider value={details}>
           <SmoothScroll />
           <Header searchIndex={searchIndex} />
           <main id="main">{children}</main>
           <Footer />
+          </SiteProvider>
         </NextIntlClientProvider>
       </body>
     </html>

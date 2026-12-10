@@ -6,7 +6,7 @@ import { resolveLocale, type LocaleParams } from '@/i18n/params'
 import type { Locale } from '@/i18n/routing'
 import { getProjects } from '@/lib/content/projects'
 import { pageMetadata } from '@/lib/metadata'
-import { site } from '@/lib/site'
+import { getSite } from '@/lib/server/siteSettings'
 
 export const dynamic = 'force-dynamic'
 
@@ -17,6 +17,7 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
 }
 
 export default async function ProjectsPage({ params }: LocaleParams) {
+  const site = await getSite()
   const locale = await resolveLocale(params)
   const t = await getTranslations('projects')
   const projects = await getProjects(locale)

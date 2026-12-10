@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { crud } from '../access'
 import { disciplines } from '@/content/disciplines'
 import { adminOptions, submittalKinds, submittalStatuses } from '@/lib/portal/constants'
 import { reviewCodes } from '@/lib/submittals/codes'
@@ -14,12 +15,8 @@ export const Submittals: CollectionConfig = {
     defaultColumns: ['number', 'title', 'project', 'status', 'code', 'updatedAt'],
     listSearchableFields: ['number', 'title'],
   },
-  access: {
-    read: ({ req }) => Boolean(req.user),
-    create: ({ req }) => Boolean(req.user),
-    update: ({ req }) => Boolean(req.user),
-    delete: ({ req }) => Boolean(req.user),
-  },
+  access: crud(['manager', 'engineer']),
+
   hooks: {
     beforeChange: [
       ({ data, originalDoc, operation }) => {

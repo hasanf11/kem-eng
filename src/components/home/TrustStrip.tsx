@@ -1,7 +1,8 @@
 import { getTranslations } from 'next-intl/server'
-import { site } from '@/lib/site'
+import { getSite } from '@/lib/server/siteSettings'
 
 export async function TrustStrip() {
+  const site = await getSite()
   const t = await getTranslations('hub.trust')
   return (
     <div className="grid gap-8 border-y border-line py-10 md:grid-cols-2">

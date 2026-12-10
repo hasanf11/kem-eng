@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { crud } from '../access'
 
 /** Client companies, and the people who may sign in to the client portal for them. */
 export const Clients: CollectionConfig = {
@@ -9,12 +10,8 @@ export const Clients: CollectionConfig = {
     defaultColumns: ['name', 'contactName', 'updatedAt'],
     description: 'A person signs in to the portal with an email listed here. Create their sign-in from the Supabase dashboard (Authentication › Invite user).',
   },
-  access: {
-    read: ({ req }) => Boolean(req.user),
-    create: ({ req }) => Boolean(req.user),
-    update: ({ req }) => Boolean(req.user),
-    delete: ({ req }) => Boolean(req.user),
-  },
+  access: crud(['manager'], ['engineer']),
+
   fields: [
     { name: 'name', label: 'Company', type: 'text', required: true },
     {

@@ -6,7 +6,8 @@ import { Link } from '@/i18n/navigation'
 import { resolveLocale, type LocaleParams } from '@/i18n/params'
 import { countAwaitingSubmittals, getPortalProjects, overallProgress } from '@/lib/portal/server'
 import { requirePortalUser } from '@/lib/portal/session'
-import { site, whatsappUrl } from '@/lib/site'
+import { whatsappUrl } from '@/lib/site'
+import { getSite } from '@/lib/server/siteSettings'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'Client portal' }
@@ -14,6 +15,7 @@ export const metadata: Metadata = { title: 'Client portal' }
 const statusStyle = { active: 'bg-teal/20 text-teal-soft', onHold: 'bg-amber-400/15 text-amber-200', completed: 'bg-emerald-500/15 text-emerald-300' } as const
 
 export default async function PortalDashboard({ params }: LocaleParams) {
+  const site = await getSite()
   const locale = await resolveLocale(params)
   const { user, clients } = await requirePortalUser(locale)
   const t = await getTranslations('portal')
@@ -27,7 +29,7 @@ export default async function PortalDashboard({ params }: LocaleParams) {
         <div className="card mt-8 max-w-2xl p-8">
           <h2 className="font-display text-xl font-semibold text-white">{t('dashboard.notLinkedTitle')}</h2>
           <p className="mt-3 text-mist">{t('dashboard.notLinked', { email: site.email })}</p>
-          <a href={whatsappUrl(t('dashboard.notLinkedTitle'))} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block text-sm font-semibold text-teal-soft hover:text-white">
+          <a href={whatsappUrl(t('dashboard.notLinkedTitle'), site.whatsapp)} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block text-sm font-semibold text-teal-soft hover:text-white">
             WhatsApp →
           </a>
         </div>

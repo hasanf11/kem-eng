@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/Button'
 import { Icon } from '@/components/ui/Icon'
-import { whatsappUrl } from '@/lib/site'
+import { useWhatsapp } from '@/components/providers/SiteProvider'
 import type { SubmitState } from './useSubmit'
 import { Turnstile } from './Turnstile'
 
@@ -22,6 +22,7 @@ export function FormFooter({
   label: string
 }) {
   const t = useTranslations('forms')
+  const whatsappUrl = useWhatsapp()
   return (
     <div className="grid gap-4">
       <Turnstile onToken={onToken} resetKey={resetKey} />

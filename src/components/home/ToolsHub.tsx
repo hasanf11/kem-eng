@@ -5,12 +5,14 @@ import { tr } from '@/content/types'
 import { Link } from '@/i18n/navigation'
 import { getRates } from '@/lib/calculators/getRates'
 import { requestServices } from '@/lib/services'
-import { site, whatsappUrl } from '@/lib/site'
+import { whatsappUrl } from '@/lib/site'
+import { getSite } from '@/lib/server/siteSettings'
 import { QuickEstimate } from './QuickEstimate'
 import { StatsBand } from './StatsBand'
 import { TrustStrip } from './TrustStrip'
 
 export async function ToolsHub() {
+  const site = await getSite()
   const t = await getTranslations()
   const locale = await getLocale()
   const { rates, sample } = await getRates()
@@ -86,7 +88,7 @@ export async function ToolsHub() {
                       {content}
                     </Link>
                   ) : (
-                    <a href={whatsappUrl(t(`hub.services.${s.key}.title`))} target="_blank" rel="noopener noreferrer" className={cls}>
+                    <a href={whatsappUrl(t(`hub.services.${s.key}.title`), site.whatsapp)} target="_blank" rel="noopener noreferrer" className={cls}>
                       {content}
                     </a>
                   )}

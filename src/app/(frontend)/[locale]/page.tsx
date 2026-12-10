@@ -5,8 +5,10 @@ import { ButtonLink, buttonClass } from '@/components/ui/Button'
 import { Icon } from '@/components/ui/Icon'
 import { resolveLocale, type LocaleParams } from '@/i18n/params'
 import { whatsappUrl } from '@/lib/site'
+import { getSite } from '@/lib/server/siteSettings'
 
 export default async function HomePage({ params }: LocaleParams) {
+  const site = await getSite()
   await resolveLocale(params)
   const t = await getTranslations('home')
 
@@ -15,7 +17,7 @@ export default async function HomePage({ params }: LocaleParams) {
       <ButtonLink href="/start-project">
         {t('ctaPrimary')} <Icon name="arrow" className="h-4 w-4 rtl:rotate-180" />
       </ButtonLink>
-      <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className={buttonClass('outline')}>
+      <a href={whatsappUrl(undefined, site.whatsapp)} target="_blank" rel="noopener noreferrer" className={buttonClass('outline')}>
         <Icon name="whatsapp" className="h-4 w-4" /> {t('ctaSecondary')}
       </a>
     </div>

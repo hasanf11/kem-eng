@@ -4,11 +4,12 @@ import { useLocale, useTranslations } from 'next-intl'
 import { buttonClass } from '@/components/ui/Button'
 import { Icon } from '@/components/ui/Icon'
 import { Link } from '@/i18n/navigation'
-import { whatsappUrl } from '@/lib/site'
+import { useWhatsapp } from '@/components/providers/SiteProvider'
 
 /** PDF download, a formal request to KEM and WhatsApp, under every calculator result. */
 export function ResultActions({ kind, query, summary }: { kind: 'fee' | 'cost'; query: string; summary: string }) {
   const t = useTranslations('calc')
+  const whatsappUrl = useWhatsapp()
   const locale = useLocale()
   return (
     <div className="grid gap-2">

@@ -89,6 +89,22 @@ Work happens on `dev`. Each finished release unit is marked with a `release/NN-<
 
 Where KEM's final content has not arrived, the site shows sample content marked as such. Replace it from the admin dashboard.
 
+- **Site settings** (Website group): contact person, email, phone, WhatsApp number, address, map search, social links, headline figures and partners. Empty fields keep the built-in values.
+- **Calculator rates** (Website group): cost per m², discipline shares, location, specification and scope factors, design fee range and minimums. Tick "These rates are confirmed by KEM" to remove the "sample rates" badge from the calculators.
+
+Pages refresh straight away after either is saved.
+
+## Staff roles
+
+| Role | Can do |
+| --- | --- |
+| Administrator | Everything, including staff accounts and roles |
+| Manager | Requests, clients, client projects, submittals, documents, projects gallery, media, site settings and calculator rates; converts requests and sends portal invitations |
+| Engineer | Client projects, submittals and documents; reads requests and clients |
+| Content editor | Projects gallery, media and site settings |
+
+Only administrators create staff accounts and change roles. Everyone can change their own name and password.
+
 ## Languages
 
 All interface text lives in `messages/en.json`, `messages/ar.json` and `messages/fr.json`. Missing keys in Arabic or French fall back to English. A language appears in the language switcher once it is listed in `publishedLocales` in `src/i18n/routing.ts`.

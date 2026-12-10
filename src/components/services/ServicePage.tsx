@@ -7,10 +7,12 @@ import type { ServiceFormKey } from '@/lib/forms/serviceForms'
 import { storageConfigured } from '@/lib/server/storage'
 import { requestServices, type ServiceKey } from '@/lib/services'
 import { reviewCodeColors, reviewCodes } from '@/lib/submittals/codes'
-import { site, whatsappUrl } from '@/lib/site'
+import { whatsappUrl } from '@/lib/site'
+import { getSite } from '@/lib/server/siteSettings'
 
 /** Shared layout of the client service pages (C3 to C6): how it works, what you get, confidentiality and the request form. */
 export async function ServicePage({ service }: { service: ServiceKey }) {
+  const site = await getSite()
   const t = await getTranslations()
   await getLocale()
   const entry = requestServices.find((s) => s.key === service)!
@@ -106,7 +108,7 @@ export async function ServicePage({ service }: { service: ServiceKey }) {
         </div>
         <aside className="grid content-start gap-4 lg:col-span-4">
           <a
-            href={whatsappUrl(t(page('eyebrow')))}
+            href={whatsappUrl(t(page('eyebrow')), site.whatsapp)}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-3 rounded-[var(--radius-card)] bg-[#128c4a] p-6 font-display text-lg font-semibold text-white hover:bg-[#0f7a40]"
@@ -130,7 +132,7 @@ export async function ServicePage({ service }: { service: ServiceKey }) {
                       <span className="font-mono text-[11px] text-teal-bright">{o.code}</span> {t(`hub.services.${o.key}.title`)}
                     </Link>
                   ) : (
-                    <a href={whatsappUrl(t(`hub.services.${o.key}.title`))} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-white hover:text-teal-soft">
+                    <a href={whatsappUrl(t(`hub.services.${o.key}.title`), site.whatsapp)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-white hover:text-teal-soft">
                       <span className="font-mono text-[11px] text-teal-bright">{o.code}</span> {t(`hub.services.${o.key}.title`)}
                     </a>
                   )}

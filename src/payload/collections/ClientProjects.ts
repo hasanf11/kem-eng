@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { allow, crud } from '../access'
 import { disciplines } from '@/content/disciplines'
 import { adminOptions, phaseStatuses, projectPhases, projectStatuses } from '@/lib/portal/constants'
 
@@ -11,12 +12,8 @@ export const ClientProjects: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'client', 'currentPhase', 'status', 'updatedAt'],
   },
-  access: {
-    read: ({ req }) => Boolean(req.user),
-    create: ({ req }) => Boolean(req.user),
-    update: ({ req }) => Boolean(req.user),
-    delete: ({ req }) => Boolean(req.user),
-  },
+  access: { ...crud(['manager']), update: allow('manager', 'engineer'), read: allow('manager', 'engineer') },
+
   fields: [
     {
       type: 'row',

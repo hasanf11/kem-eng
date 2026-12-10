@@ -6,7 +6,7 @@ import { redirect } from '@/i18n/navigation'
 import { resolveLocale, type LocaleParams } from '@/i18n/params'
 import { getPortalUser } from '@/lib/portal/server'
 import { portalAuthConfigured } from '@/lib/portal/supabase'
-import { site } from '@/lib/site'
+import { getSite } from '@/lib/server/siteSettings'
 
 export const dynamic = 'force-dynamic'
 
@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
 }
 
 export default async function PortalLoginPage({ params }: LocaleParams) {
+  const site = await getSite()
   const locale = await resolveLocale(params)
   if (await getPortalUser()) redirect({ href: '/portal', locale })
   const t = await getTranslations('portal')

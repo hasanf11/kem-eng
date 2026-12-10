@@ -3,11 +3,13 @@ import { disciplines } from '@/content/disciplines'
 import { tr } from '@/content/types'
 import { Link } from '@/i18n/navigation'
 import { footerNav } from '@/lib/nav'
-import { site, whatsappUrl } from '@/lib/site'
+import { whatsappUrl } from '@/lib/site'
+import { getSite } from '@/lib/server/siteSettings'
 import { Icon } from '../ui/Icon'
 import { Logo } from './Logo'
 
 export async function Footer() {
+  const site = await getSite()
   const t = await getTranslations()
   const locale = await getLocale()
   const year = new Date().getFullYear()
@@ -60,7 +62,7 @@ export async function Footer() {
               </a>
             </li>
             <li>
-              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-white">
+              <a href={whatsappUrl(undefined, site.whatsapp)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-white">
                 <Icon name="whatsapp" className="h-4 w-4 text-teal-bright" /> {t('common.whatsapp')}
               </a>
             </li>

@@ -107,8 +107,14 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en' | 'ar' | 'fr') | ('en' | 'ar' | 'fr')[];
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'site-settings': SiteSetting;
+    'calculator-rates': CalculatorRate;
+  };
+  globalsSelect: {
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    'calculator-rates': CalculatorRatesSelect<false> | CalculatorRatesSelect<true>;
+  };
   locale: 'en' | 'ar' | 'fr';
   widgets: {
     collections: CollectionsWidget;
@@ -161,9 +167,6 @@ export interface Request {
   phone?: string | null;
   company?: string | null;
   message?: string | null;
-  /**
-   * All fields as submitted.
-   */
   details?:
     | {
         [k: string]: unknown;
@@ -194,13 +197,18 @@ export interface Request {
   createdAt: string;
 }
 /**
+ * Staff accounts. Administrators manage accounts and roles.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
   id: number;
   name?: string | null;
-  role: 'admin';
+  /**
+   * Administrator: everything. Manager: requests, clients, projects, submittals, content and rates. Engineer: client projects, submittals and documents. Content editor: projects gallery, media and site settings.
+   */
+  role: 'admin' | 'manager' | 'engineer' | 'editor';
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -898,6 +906,355 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * Contact details, headline figures and partners shown on every page. Leave a field empty to keep the current sample value.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  contactPerson?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  /**
+   * International format with country code, for example +961 70 000 000.
+   */
+  whatsapp?: string | null;
+  addressLine?: string | null;
+  country?: string | null;
+  /**
+   * What the map on the contact page searches for, for example "KEM Engineering, Beirut".
+   */
+  mapQuery?: string | null;
+  instagram?: string | null;
+  linkedin?: string | null;
+  yearsExperience?: number | null;
+  projectsCount?: number | null;
+  /**
+   * Manufacturer and technology partners shown on the home page.
+   */
+  partners?:
+    | {
+        name: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Figures behind the design fee and construction cost calculators. Discipline shares are percentages of the MEP cost and are scaled to 100% automatically.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "calculator-rates".
+ */
+export interface CalculatorRate {
+  id: number;
+  /**
+   * While unticked, the calculators show a "sample rates" badge.
+   */
+  confirmed?: boolean | null;
+  /**
+   * Three-letter code, for example USD.
+   */
+  currency: string;
+  types: {
+    residential: {
+      low: number;
+      high: number;
+      HV: number;
+      PL: number;
+      FF: number;
+      EL: number;
+      LC: number;
+      BM: number;
+      SP: number;
+    };
+    office: {
+      low: number;
+      high: number;
+      HV: number;
+      PL: number;
+      FF: number;
+      EL: number;
+      LC: number;
+      BM: number;
+      SP: number;
+    };
+    hotel: {
+      low: number;
+      high: number;
+      HV: number;
+      PL: number;
+      FF: number;
+      EL: number;
+      LC: number;
+      BM: number;
+      SP: number;
+    };
+    hospital: {
+      low: number;
+      high: number;
+      HV: number;
+      PL: number;
+      FF: number;
+      EL: number;
+      LC: number;
+      BM: number;
+      SP: number;
+    };
+    retail: {
+      low: number;
+      high: number;
+      HV: number;
+      PL: number;
+      FF: number;
+      EL: number;
+      LC: number;
+      BM: number;
+      SP: number;
+    };
+    industrial: {
+      low: number;
+      high: number;
+      HV: number;
+      PL: number;
+      FF: number;
+      EL: number;
+      LC: number;
+      BM: number;
+      SP: number;
+    };
+    education: {
+      low: number;
+      high: number;
+      HV: number;
+      PL: number;
+      FF: number;
+      EL: number;
+      LC: number;
+      BM: number;
+      SP: number;
+    };
+    mixedUse: {
+      low: number;
+      high: number;
+      HV: number;
+      PL: number;
+      FF: number;
+      EL: number;
+      LC: number;
+      BM: number;
+      SP: number;
+    };
+  };
+  /**
+   * Multipliers on the Lebanon cost.
+   */
+  location: {
+    lebanon: number;
+    gulf: number;
+    africa: number;
+  };
+  spec: {
+    standard: number;
+    premium: number;
+    luxury: number;
+  };
+  fee: {
+    low: number;
+    high: number;
+  };
+  /**
+   * Multipliers on the full design fee.
+   */
+  scope: {
+    concept: number;
+    full: number;
+    fullBim: number;
+    fullSupervision: number;
+  };
+  minimumFee: number;
+  minimumFeePerM2: number;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  contactPerson?: T;
+  email?: T;
+  phone?: T;
+  whatsapp?: T;
+  addressLine?: T;
+  country?: T;
+  mapQuery?: T;
+  instagram?: T;
+  linkedin?: T;
+  yearsExperience?: T;
+  projectsCount?: T;
+  partners?:
+    | T
+    | {
+        name?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "calculator-rates_select".
+ */
+export interface CalculatorRatesSelect<T extends boolean = true> {
+  confirmed?: T;
+  currency?: T;
+  types?:
+    | T
+    | {
+        residential?:
+          | T
+          | {
+              low?: T;
+              high?: T;
+              HV?: T;
+              PL?: T;
+              FF?: T;
+              EL?: T;
+              LC?: T;
+              BM?: T;
+              SP?: T;
+            };
+        office?:
+          | T
+          | {
+              low?: T;
+              high?: T;
+              HV?: T;
+              PL?: T;
+              FF?: T;
+              EL?: T;
+              LC?: T;
+              BM?: T;
+              SP?: T;
+            };
+        hotel?:
+          | T
+          | {
+              low?: T;
+              high?: T;
+              HV?: T;
+              PL?: T;
+              FF?: T;
+              EL?: T;
+              LC?: T;
+              BM?: T;
+              SP?: T;
+            };
+        hospital?:
+          | T
+          | {
+              low?: T;
+              high?: T;
+              HV?: T;
+              PL?: T;
+              FF?: T;
+              EL?: T;
+              LC?: T;
+              BM?: T;
+              SP?: T;
+            };
+        retail?:
+          | T
+          | {
+              low?: T;
+              high?: T;
+              HV?: T;
+              PL?: T;
+              FF?: T;
+              EL?: T;
+              LC?: T;
+              BM?: T;
+              SP?: T;
+            };
+        industrial?:
+          | T
+          | {
+              low?: T;
+              high?: T;
+              HV?: T;
+              PL?: T;
+              FF?: T;
+              EL?: T;
+              LC?: T;
+              BM?: T;
+              SP?: T;
+            };
+        education?:
+          | T
+          | {
+              low?: T;
+              high?: T;
+              HV?: T;
+              PL?: T;
+              FF?: T;
+              EL?: T;
+              LC?: T;
+              BM?: T;
+              SP?: T;
+            };
+        mixedUse?:
+          | T
+          | {
+              low?: T;
+              high?: T;
+              HV?: T;
+              PL?: T;
+              FF?: T;
+              EL?: T;
+              LC?: T;
+              BM?: T;
+              SP?: T;
+            };
+      };
+  location?:
+    | T
+    | {
+        lebanon?: T;
+        gulf?: T;
+        africa?: T;
+      };
+  spec?:
+    | T
+    | {
+        standard?: T;
+        premium?: T;
+        luxury?: T;
+      };
+  fee?:
+    | T
+    | {
+        low?: T;
+        high?: T;
+      };
+  scope?:
+    | T
+    | {
+        concept?: T;
+        full?: T;
+        fullBim?: T;
+        fullSupervision?: T;
+      };
+  minimumFee?: T;
+  minimumFeePerM2?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

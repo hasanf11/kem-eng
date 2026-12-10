@@ -7,7 +7,8 @@ import { PageHero } from '@/components/ui/PageHero'
 import { resolveLocale, type LocaleParams } from '@/i18n/params'
 import type { Locale } from '@/i18n/routing'
 import { pageMetadata } from '@/lib/metadata'
-import { site, whatsappUrl } from '@/lib/site'
+import { whatsappUrl } from '@/lib/site'
+import { getSite } from '@/lib/server/siteSettings'
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   const locale = (await params).locale as Locale
@@ -16,6 +17,7 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
 }
 
 export default async function ContactPage({ params }: LocaleParams) {
+  const site = await getSite()
   await resolveLocale(params)
   const t = await getTranslations()
 
@@ -31,7 +33,7 @@ export default async function ContactPage({ params }: LocaleParams) {
         </div>
         <aside className="grid content-start gap-6 lg:col-span-5">
           <a
-            href={whatsappUrl()}
+            href={whatsappUrl(undefined, site.whatsapp)}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-between gap-4 rounded-[var(--radius-card)] bg-[#128c4a] p-6 text-white transition hover:bg-[#0f7a40]"

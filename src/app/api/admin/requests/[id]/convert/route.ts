@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { getAdminUser } from '@/lib/server/adminAuth'
+import { getAdminUser, hasRole } from '@/lib/server/adminAuth'
 
 export const dynamic = 'force-dynamic'
 
@@ -7,6 +7,7 @@ export const dynamic = 'force-dynamic'
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { payload, user } = await getAdminUser(req)
   if (!payload || !user) return NextResponse.json({ error: 'Sign in to the admin first.' }, { status: 401 })
+  if (!hasRole(user, 'manager')) return NextResponse.json({ error: 'Only managers and administrators can do this.' }, { status: 403 })
   const { id } = await params
   const request = await payload.findByID({ collection: 'requests', id, depth: 0, user, overrideAccess: false, disableErrors: true })
   if (!request) return NextResponse.json({ error: 'Request not found.' }, { status: 404 })

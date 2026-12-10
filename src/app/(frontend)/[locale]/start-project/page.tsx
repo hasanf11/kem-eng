@@ -11,7 +11,8 @@ import type { StartProjectFormValues } from '@/lib/forms/schemas'
 import type { Locale } from '@/i18n/routing'
 import { pageMetadata } from '@/lib/metadata'
 import { storageConfigured } from '@/lib/server/storage'
-import { site, whatsappUrl } from '@/lib/site'
+import { whatsappUrl } from '@/lib/site'
+import { getSite } from '@/lib/server/siteSettings'
 
 export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
   const locale = (await params).locale as Locale
@@ -56,6 +57,7 @@ async function prefillFromCalculator(q: Record<string, string | string[] | undef
 }
 
 export default async function StartProjectPage({ params, searchParams }: Props) {
+  const site = await getSite()
   const locale = await resolveLocale(params)
   const t = await getTranslations()
   const initial = await prefillFromCalculator(await searchParams, locale)
@@ -69,7 +71,7 @@ export default async function StartProjectPage({ params, searchParams }: Props) 
         </div>
         <aside className="grid content-start gap-4 lg:col-span-4">
           <a
-            href={whatsappUrl(t('startProject.title'))}
+            href={whatsappUrl(t('startProject.title'), site.whatsapp)}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-3 rounded-[var(--radius-card)] bg-[#128c4a] p-6 font-display text-lg font-semibold text-white hover:bg-[#0f7a40]"

@@ -3,11 +3,12 @@
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { Icon } from '@/components/ui/Icon'
-import { site } from '@/lib/site'
+import { useSite } from '@/components/providers/SiteProvider'
 
 /** Map loads only after the visitor asks for it, so no third-party cookies are set by default. */
 export function MapEmbed() {
   const t = useTranslations('contact.map')
+  const site = useSite()
   const [show, setShow] = useState(false)
   const q = encodeURIComponent(site.mapQuery)
   return (

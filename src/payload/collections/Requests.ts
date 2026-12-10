@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { crud } from '../access'
 
 export const requestTypes = [
   { label: 'Contact message', value: 'contact' },
@@ -20,12 +21,8 @@ export const Requests: CollectionConfig = {
     listSearchableFields: ['name', 'email', 'company', 'summary'],
     description: 'Everything sent through the website forms. New requests are also emailed to KEM.',
   },
-  access: {
-    create: () => false,
-    read: ({ req }) => Boolean(req.user),
-    update: ({ req }) => Boolean(req.user),
-    delete: ({ req }) => Boolean(req.user),
-  },
+  access: { ...crud(['manager'], ['engineer']), create: () => false },
+
   fields: [
     {
       type: 'row',

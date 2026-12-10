@@ -1,7 +1,8 @@
 import { getTranslations } from 'next-intl/server'
-import { site } from '@/lib/site'
+import { getSite } from '@/lib/server/siteSettings'
 
 export async function StatsBand() {
+  const site = await getSite()
   const t = await getTranslations('home.stats')
   const stats = [
     { value: `${site.yearsExperience}+`, label: t('years') },

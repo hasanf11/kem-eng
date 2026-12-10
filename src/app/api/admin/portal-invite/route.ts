@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
-import { getAdminUser } from '@/lib/server/adminAuth'
+import { getAdminUser, hasRole } from '@/lib/server/adminAuth'
 import { supabaseAdmin } from '@/lib/server/storage'
 import { site } from '@/lib/site'
 
@@ -12,6 +12,7 @@ const body = z.object({ clientId: z.union([z.string(), z.number()]), email: z.st
 export async function POST(req: Request) {
   const { payload, user } = await getAdminUser(req)
   if (!payload || !user) return NextResponse.json({ error: 'Sign in to the admin first.' }, { status: 401 })
+  if (!hasRole(user, 'manager')) return NextResponse.json({ error: 'Only managers and administrators can do this.' }, { status: 403 })
   const parsed = body.safeParse(await req.json().catch(() => null))
   if (!parsed.success) return NextResponse.json({ error: 'Invalid request.' }, { status: 400 })
   const email = parsed.data.email.toLowerCase()

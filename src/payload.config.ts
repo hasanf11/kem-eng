@@ -14,6 +14,8 @@ import { Portfolio } from './payload/collections/Portfolio'
 import { Requests } from './payload/collections/Requests'
 import { Submittals } from './payload/collections/Submittals'
 import { Users } from './payload/collections/Users'
+import { CalculatorRates } from './payload/globals/CalculatorRates'
+import { SiteSettings } from './payload/globals/SiteSettings'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -22,14 +24,17 @@ export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SITE_URL || '',
   admin: {
     user: Users.slug,
-    meta: { titleSuffix: ' · KEM Admin' },
+    meta: { titleSuffix: ' · KEM Admin', icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/icon.svg' }] },
     // Built-in avatar: no request to Gravatar.
     avatar: 'default',
-    components: { beforeDashboard: ['/payload/admin/Dashboard#Dashboard'] },
+    components: {
+      beforeDashboard: ['/payload/admin/Dashboard#Dashboard'],
+      graphics: { Logo: '/payload/admin/Brand#AdminLogo', Icon: '/payload/admin/Brand#AdminIcon' },
+    },
     importMap: { baseDir: path.resolve(dirname) },
   },
   collections: [Requests, Clients, ClientProjects, Submittals, ClientFiles, Portfolio, Users, Media],
-  globals: [],
+  globals: [SiteSettings, CalculatorRates],
   editor: lexicalEditor(),
   localization: {
     locales: [

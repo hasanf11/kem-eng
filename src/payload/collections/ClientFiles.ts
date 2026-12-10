@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { crud } from '../access'
 import { disciplines } from '@/content/disciplines'
 import { adminOptions, documentCategories, projectPhases } from '@/lib/portal/constants'
 
@@ -11,12 +12,8 @@ export const ClientFiles: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'project', 'category', 'visibleToClient', 'updatedAt'],
   },
-  access: {
-    read: ({ req }) => Boolean(req.user),
-    create: ({ req }) => Boolean(req.user),
-    update: ({ req }) => Boolean(req.user),
-    delete: ({ req }) => Boolean(req.user),
-  },
+  access: crud(['manager', 'engineer']),
+
   upload: { staticDir: 'media/client-files' },
   hooks: {
     afterChange: [

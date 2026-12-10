@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 import { Link, usePathname } from '@/i18n/navigation'
 import { cn } from '@/lib/cn'
 import { mainNav } from '@/lib/nav'
-import { whatsappUrl } from '@/lib/site'
+import { useWhatsapp } from '@/components/providers/SiteProvider'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { Logo } from './Logo'
 import { HeaderActions } from './HeaderActions'
@@ -14,6 +14,7 @@ import type { SearchItem } from '@/lib/content/searchIndex'
 
 export function Header({ searchIndex }: { searchIndex: SearchItem[] }) {
   const t = useTranslations()
+  const whatsappUrl = useWhatsapp()
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)

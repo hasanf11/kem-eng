@@ -10,12 +10,13 @@ import { getRates } from '@/lib/calculators/getRates'
 import { parseCostQuery, parseFeeQuery } from '@/lib/calculators/params'
 import { EstimatePdf, type EstimatePdfProps } from '@/lib/pdf/EstimatePdf'
 import { clientIp, rateLimit } from '@/lib/server/rateLimit'
-import { site } from '@/lib/site'
+import { getSite } from '@/lib/server/siteSettings'
 
 export const runtime = 'nodejs'
 
 /** Calculator results as a branded A4 PDF. */
 export async function GET(req: Request) {
+  const site = await getSite()
   const limit = rateLimit(`pdf:${clientIp(req)}`, 20, 10 * 60 * 1000)
   if (!limit.ok) return NextResponse.json({ ok: false, error: 'rateLimited' }, { status: 429 })
 

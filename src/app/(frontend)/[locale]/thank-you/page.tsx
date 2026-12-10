@@ -4,6 +4,7 @@ import { ButtonLink, buttonClass } from '@/components/ui/Button'
 import { Icon } from '@/components/ui/Icon'
 import { resolveLocale, type LocaleParams } from '@/i18n/params'
 import { whatsappUrl } from '@/lib/site'
+import { getSite } from '@/lib/server/siteSettings'
 
 export const metadata: Metadata = { title: 'Thank you', robots: { index: false } }
 
@@ -11,6 +12,7 @@ export default async function ThankYouPage({
   params,
   searchParams,
 }: LocaleParams & { searchParams: Promise<{ type?: string; ref?: string }> }) {
+  const site = await getSite()
   await resolveLocale(params)
   const { ref, type } = await searchParams
   const t = await getTranslations('thankYou')
@@ -31,7 +33,7 @@ export default async function ThankYouPage({
         )}
         <div className="mt-10 flex flex-wrap gap-3">
           <ButtonLink href="/">{t('home')}</ButtonLink>
-          <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className={buttonClass('outline')}>
+          <a href={whatsappUrl(undefined, site.whatsapp)} target="_blank" rel="noopener noreferrer" className={buttonClass('outline')}>
             <Icon name="whatsapp" className="h-4 w-4" /> {t('whatsapp')}
           </a>
         </div>

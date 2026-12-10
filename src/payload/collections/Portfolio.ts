@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { allow } from '../access'
 import { disciplines } from '@/content/disciplines'
 import { locations, projectTypes } from '@/lib/calculators/rates'
 
@@ -13,7 +14,13 @@ export const Portfolio: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'sector', 'region', 'status', 'featured', '_status'],
   },
-  access: { read: () => true },
+  access: {
+    // Visitors only ever see published projects.
+    read: ({ req }) => (req.user ? true : { _status: { equals: 'published' } }),
+    create: allow('manager', 'editor'),
+    update: allow('manager', 'editor'),
+    delete: allow('manager', 'editor'),
+  },
   versions: { drafts: true },
   fields: [
     { name: 'title', type: 'text', required: true, localized: true },

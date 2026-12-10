@@ -9,7 +9,7 @@ import { tr } from '@/content/types'
 import { Link } from '@/i18n/navigation'
 import { type CareersInput, careersSchema, experienceBands } from '@/lib/forms/schemas'
 import { legalPagesLive } from '@/lib/nav'
-import { site } from '@/lib/site'
+import { useSite } from '@/components/providers/SiteProvider'
 import { Checkbox, SelectField, TextArea, TextField } from './fields'
 import { FileDrop } from './FileDrop'
 import { FormFooter } from './FormFooter'
@@ -17,6 +17,7 @@ import { useSubmit } from './useSubmit'
 
 export function CareersForm({ positions, uploadsEnabled }: { positions: { value: string; label: string }[]; uploadsEnabled: boolean }) {
   const t = useTranslations()
+  const site = useSite()
   const locale = useLocale()
   const [uploading, setUploading] = useState(false)
   const [cvError, setCvError] = useState<string | undefined>()
