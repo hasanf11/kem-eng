@@ -1338,5 +1338,12 @@
       "title": "Médias",
       "text": "Vidéos de l’académie lues depuis Instagram, qui peut déposer ses propres cookies."
     }
+  },
+  "error": {
+    "eyebrow": "Erreur",
+    "title": "Une erreur est survenue",
+    "lead": "Cette page n’a pas pu être chargée. Merci de réessayer ; si le problème persiste, contactez-nous et nous le corrigerons.",
+    "retry": "Réessayer",
+    "home": "Retour à l’accueil"
   }
 }

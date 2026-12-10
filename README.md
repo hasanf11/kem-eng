@@ -73,17 +73,35 @@ Clients sign in at `/portal` with the Supabase Auth of the same environment. In 
 
 ## Database migrations
 
-Production does not change the database schema automatically. After changing a Payload collection:
+In development (`npm run dev`), Payload updates the local database tables automatically. Deployed sites never change the schema on their own: they apply the committed migrations in `src/migrations` when the server starts. After changing a Payload collection, create a migration and commit it with the change:
 
 ```bash
 npm run payload migrate:create
 ```
 
-Commit the new file in `src/migrations`. Run `npm run payload migrate` against the target database before or during deployment.
+To apply migrations by hand (for example before a large deployment), run `npm run payload migrate` with `DATABASE_URI` pointing at the target database.
 
 ## Release branches
 
 Work happens on `dev`. Each finished release unit is marked with a `release/NN-<name>` branch. Release branches are merged into `main` in order with "Squash and merge". Never push to `main` directly and never rewrite a release branch.
+
+## Going live on kem-eng.com
+
+Every production account is opened in KEM's name with KEM's work email, and the developer is added as an administrator. Production keys go only into KEM's Vercel project.
+
+1. **Supabase** (KEM, Pro plan): create the production project in a region close to KEM's clients (for example Frankfurt). Create the two storage buckets and the Auth settings described above, with `https://kem-eng.com` as the Site URL.
+2. **Vercel** (KEM, Pro plan): import the repository with `main` as the production branch, add every variable from `.env.example` with production values (`NEXT_PUBLIC_SITE_URL=https://kem-eng.com`), and switch on Analytics and Speed Insights.
+3. **Domain**: in Vercel › Settings › Domains, add `kem-eng.com` and `www.kem-eng.com` (redirect `www` to the main domain), then create the DNS records Vercel shows at the domain registrar. HTTPS certificates are issued automatically.
+4. **Resend**: add and verify the `kem-eng.com` domain (DNS records shown by Resend), then set `EMAIL_FROM` and `KEM_INBOX_EMAIL`.
+5. **Cloudflare Turnstile**: create a widget for `kem-eng.com` and `www.kem-eng.com` and set its two keys.
+6. **Anthropic Console** (KEM organisation): create the API key for `ANTHROPIC_API_KEY` and set a monthly spend limit under Billing. The assistant's own monthly limit is set in the admin under AI assistant.
+7. **Google Analytics 4**: create a web property for `kem-eng.com`, set `NEXT_PUBLIC_GA_MEASUREMENT_ID`, and mark `generate_lead` as a key event.
+8. **Sentry**: create a Next.js project, set the DSN (and the optional source map variables), and turn on "Prevent Storing of IP Addresses".
+9. **Deploy**: merge the release branches into `main` in order. The first production start creates the database tables from the migrations.
+10. **Admin**: open `https://kem-eng.com/admin`, create the first administrator with KEM's email, then add staff accounts. Fill in Site settings, review and confirm the calculator rates, and set the assistant's monthly limit.
+11. **Content**: replace the sample projects, articles, FAQ and academy topics, and publish KEM's reviewed wording of the legal pages.
+12. **Checks**: send each form once, invite a test client to the portal, download a calculator PDF, ask the assistant a question and accept and refuse cookies.
+13. **Search**: verify the domain in Google Search Console and submit `https://kem-eng.com/sitemap.xml`.
 
 ## Content
 

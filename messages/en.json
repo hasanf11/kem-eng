@@ -1338,5 +1338,12 @@
       "title": "Media",
       "text": "Academy videos played from Instagram, which may set its own cookies."
     }
+  },
+  "error": {
+    "eyebrow": "Error",
+    "title": "Something went wrong",
+    "lead": "This page could not be loaded. Please try again; if it keeps happening, contact us and we will look into it.",
+    "retry": "Try again",
+    "home": "Back to the homepage"
   }
 }
