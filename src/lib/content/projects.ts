@@ -1,0 +1,57 @@
+import 'server-only'
+import type { DisciplineCode } from '@/content/disciplines'
+import { type Project, sampleProjects } from '@/content/projects'
+import type { Locale } from '@/i18n/routing'
+import { getPayloadClient } from '@/lib/server/payload'
+import type { Media, Portfolio } from '@/payload-types'
+
+function media(m: number | Media | null | undefined): { url: string; alt: string } | null {
+  if (!m || typeof m === 'number' || !m.url) return null
+  return { url: m.url, alt: m.alt || '' }
+}
+
+/** Maps an admin portfolio entry (already in the requested language) to the site's project shape. */
+function fromCms(doc: Portfolio, locale: Locale): Project {
+  const text = (v: string | null | undefined) => ({ en: v ?? '', [locale]: v ?? '' })
+  return {
+    slug: doc.slug,
+    title: text(doc.title),
+    sector: doc.sector,
+    region: doc.region,
+    country: text(doc.country),
+    city: text(doc.city),
+    year: doc.year ?? undefined,
+    areaM2: doc.areaM2 ?? undefined,
+    floors: doc.floors ?? undefined,
+    status: doc.stage,
+    disciplines: (doc.disciplines ?? []) as DisciplineCode[],
+    services: (doc.services ?? []).map((s) => text(s.label)),
+    summary: text(doc.summary),
+    description: (doc.description ?? []).map((p) => text(p.text)),
+    highlights: (doc.highlights ?? []).map((h) => ({ label: text(h.label), value: h.value })),
+    cover: media(doc.cover),
+    gallery: (doc.gallery ?? []).map(media).filter((x): x is { url: string; alt: string } => !!x),
+    videoUrl: doc.videoUrl,
+    featured: doc.featured ?? false,
+    caseStudy: doc.caseStudy ?? null,
+  }
+}
+
+/** Published portfolio from the admin; the sample portfolio until KEM adds its own. */
+export async function getProjects(locale: Locale): Promise<Project[]> {
+  try {
+    const payload = await getPayloadClient()
+    if (payload) {
+      const res = await payload.find({ collection: 'portfolio', locale, limit: 200, depth: 1, sort: '-year', where: { _status: { equals: 'published' } } })
+      if (res.docs.length) return res.docs.map((d) => fromCms(d, locale))
+    }
+  } catch (e) {
+    console.error('[content] portfolio unavailable, showing samples', e instanceof Error ? e.message : e)
+  }
+  return sampleProjects
+}
+
+export async function getProject(slug: string, locale: Locale) {
+  const all = await getProjects(locale)
+  return all.find((p) => p.slug === slug) ?? null
+}

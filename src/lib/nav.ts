@@ -2,12 +2,13 @@
  * Main menu and footer links.
  * A link is listed once its page is live.
  */
-export type NavKey = 'home' | 'about' | 'contact' | 'careers' | 'startProjectPage' | 'services'
+export type NavKey = 'home' | 'about' | 'contact' | 'careers' | 'startProjectPage' | 'services' | 'projects'
 
 export type NavItem = { key: NavKey; href: string }
 
 export const mainNav: NavItem[] = [
   { key: 'services', href: '/services' },
+  { key: 'projects', href: '/projects' },
   { key: 'about', href: '/about' },
   { key: 'contact', href: '/contact' },
 ]
@@ -18,6 +19,7 @@ export const footerNav: { group: 'company' | 'services' | 'tools'; items: NavIte
     group: 'company',
     items: [
       { key: 'home', href: '/' },
+      { key: 'projects', href: '/projects' },
       { key: 'about', href: '/about' },
       { key: 'careers', href: '/careers' },
       { key: 'startProjectPage', href: '/start-project' },
@@ -28,3 +30,9 @@ export const footerNav: { group: 'company' | 'services' | 'tools'; items: NavIte
 
 /** Legal pages are linked from forms once they are published. */
 export const legalPagesLive = false
+
+/** Project cards link to project pages once those pages are published. */
+export const projectLinksLive = false
+
+/** Interactive 3D case studies are linked once published. */
+export const caseStudiesLive = false

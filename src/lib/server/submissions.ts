@@ -28,6 +28,8 @@ export async function recordSubmission(sub: Submission): Promise<{ id: string | 
   const locale = (routing.locales as readonly string[]).includes(sub.locale || '') ? (sub.locale as Locale) : 'en'
   let id: string | number | null = null
 
+  // A database problem must never lose a request: KEM is still emailed below.
+  try {
   const payload = await getPayloadClient()
   if (payload) {
     const doc = await payload.create({
@@ -49,6 +51,9 @@ export async function recordSubmission(sub: Submission): Promise<{ id: string | 
       },
     })
     id = doc.id
+  }
+  } catch (e) {
+    console.error('[submissions] could not store request', e instanceof Error ? e.message : e)
   }
 
   const inbox = kemInbox()

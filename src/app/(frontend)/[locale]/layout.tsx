@@ -55,6 +55,7 @@ export default async function LocaleLayout({
   const tn = await getTranslations({ locale, namespace: 'nav' })
   const searchIndex = buildSearchIndex(locale, [
     { title: tn('services'), href: '/services' },
+    { title: tn('projects'), href: '/projects' },
     { title: tn('about'), href: '/about' },
     { title: tn('startProject'), href: '/start-project' },
     { title: tn('careers'), href: '/careers' },

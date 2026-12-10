@@ -24,7 +24,8 @@
     "clientPortal": "Client portal",
     "careers": "Careers",
     "startProjectPage": "Start a project",
-    "services": "Services"
+    "services": "Services",
+    "projects": "Projects"
   },
   "footer": {
     "tagline": "MEP engineering for buildings that work: designed, coordinated and commissioned by one team.",
@@ -502,5 +503,29 @@
     "disciplines": "Disciplines",
     "empty": "Nothing found for “{q}”.",
     "hint": "Tip: press / or Ctrl K to search from any page."
+  },
+  "projects": {
+    "meta": {
+      "title": "Projects",
+      "description": "MEP engineering projects by KEM Engineering in Lebanon, Africa and the Gulf: residential, healthcare, hospitality, offices, retail and industrial."
+    },
+    "eyebrow": "Projects",
+    "title": "{count}+ projects, one standard.",
+    "lead": "Towers, hospitals, resorts, malls and factories across Lebanon, Africa and the Gulf. Filter by sector, region or discipline.",
+    "filters": "Filter projects",
+    "allSectors": "All sectors",
+    "allDisciplines": "All disciplines",
+    "allStatuses": "Any status",
+    "allRegions": "All",
+    "reset": "Reset",
+    "count": "{count, plural, one {# project} other {# projects}}",
+    "none": "No project matches these filters.",
+    "status": {
+      "label": "Status",
+      "completed": "Completed",
+      "construction": "Under construction",
+      "design": "In design"
+    },
+    "has3d": "3D case study"
   }
 }

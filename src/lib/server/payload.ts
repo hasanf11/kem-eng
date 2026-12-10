@@ -4,6 +4,8 @@ import { getPayload, type Payload } from 'payload'
 
 /** True when a database is configured for this environment. */
 export function hasDatabase() {
+  // Never connect while the site is being built: pages that need content render on request.
+  if (process.env.NEXT_PHASE === 'phase-production-build') return false
   return Boolean(process.env.DATABASE_URI && process.env.PAYLOAD_SECRET)
 }
 

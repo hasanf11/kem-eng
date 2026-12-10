@@ -68,6 +68,7 @@ export interface Config {
   blocks: {};
   collections: {
     requests: Request;
+    portfolio: Portfolio;
     users: User;
     media: Media;
     'payload-kv': PayloadKv;
@@ -78,6 +79,7 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     requests: RequestsSelect<false> | RequestsSelect<true>;
+    portfolio: PortfolioSelect<false> | PortfolioSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -167,31 +169,58 @@ export interface Request {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users".
+ * via the `definition` "portfolio".
  */
-export interface User {
+export interface Portfolio {
   id: number;
-  name?: string | null;
-  role: 'admin';
-  updatedAt: string;
-  createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  resetPasswordRequestedAt?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
+  title: string;
+  /**
+   * Used in the address, e.g. waterfront-tower
+   */
+  slug: string;
+  featured?: boolean | null;
+  /**
+   * Attach one of the interactive 3D case studies.
+   */
+  caseStudy?: ('tower' | 'hospital' | 'resort') | null;
+  sector: 'residential' | 'office' | 'hotel' | 'hospital' | 'retail' | 'industrial' | 'education' | 'mixedUse';
+  region: 'lebanon' | 'gulf' | 'africa';
+  stage: 'completed' | 'construction' | 'design';
+  country?: string | null;
+  city?: string | null;
+  year?: number | null;
+  areaM2?: number | null;
+  floors?: number | null;
+  disciplines?: ('HV' | 'PL' | 'FF' | 'EL' | 'LC' | 'BM' | 'SP' | 'ES')[] | null;
+  services?:
     | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
+        label: string;
+        id?: string | null;
       }[]
     | null;
-  password?: string | null;
-  collection: 'users';
+  summary: string;
+  description?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  highlights?:
+    | {
+        label: string;
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  cover?: (number | null) | Media;
+  gallery?: (number | Media)[] | null;
+  /**
+   * YouTube or Vimeo link, or a direct MP4 file address.
+   */
+  videoUrl?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -240,6 +269,34 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users".
+ */
+export interface User {
+  id: number;
+  name?: string | null;
+  role: 'admin';
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'users';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -265,6 +322,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'requests';
         value: number | Request;
+      } | null)
+    | ({
+        relationTo: 'portfolio';
+        value: number | Portfolio;
       } | null)
     | ({
         relationTo: 'users';
@@ -343,6 +404,51 @@ export interface RequestsSelect<T extends boolean = true> {
   internalNotes?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "portfolio_select".
+ */
+export interface PortfolioSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  featured?: T;
+  caseStudy?: T;
+  sector?: T;
+  region?: T;
+  stage?: T;
+  country?: T;
+  city?: T;
+  year?: T;
+  areaM2?: T;
+  floors?: T;
+  disciplines?: T;
+  services?:
+    | T
+    | {
+        label?: T;
+        id?: T;
+      };
+  summary?: T;
+  description?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  highlights?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  cover?: T;
+  gallery?: T;
+  videoUrl?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
