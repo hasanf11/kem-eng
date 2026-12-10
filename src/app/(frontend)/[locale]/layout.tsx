@@ -65,7 +65,9 @@ export default async function LocaleLayout({
   const searchIndex = buildSearchIndex(locale, [
     { title: tn('services'), href: '/services' },
     { title: tn('projects'), href: '/projects' },
+    { title: tn('insights'), href: '/insights' },
     { title: tn('academy'), href: '/academy' },
+    { title: tn('faq'), href: '/faq' },
     { title: tn('tenderEvaluation'), href: '/tools/tender-evaluation' },
     { title: tn('engineeringReport'), href: '/tools/independent-engineering-report' },
     { title: tn('submittalsApproval'), href: '/tools/submittals-approval' },

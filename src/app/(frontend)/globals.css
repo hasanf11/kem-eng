@@ -101,6 +101,54 @@
   .text-gradient {
     @apply bg-gradient-to-r from-white via-teal-soft to-teal-bright bg-clip-text text-transparent;
   }
+  /* Long-form article text (Insights). */
+  .article {
+    @apply max-w-none text-[1.0625rem] leading-[1.8] text-paper/85;
+  }
+  .article > * + * {
+    @apply mt-5;
+  }
+  .article h2 {
+    @apply mt-12 font-display text-2xl font-semibold leading-snug tracking-tight text-white;
+  }
+  .article h3 {
+    @apply mt-9 font-display text-xl font-semibold text-white;
+  }
+  .article h4 {
+    @apply mt-8 font-semibold text-white;
+  }
+  .article ul,
+  .article ol {
+    @apply space-y-2 ps-6;
+  }
+  .article ul {
+    @apply list-disc marker:text-teal-bright;
+  }
+  .article ol {
+    @apply list-decimal marker:text-teal-bright;
+  }
+  .article a {
+    @apply text-teal-bright underline decoration-teal/40 underline-offset-4 hover:decoration-teal-bright;
+  }
+  .article strong {
+    @apply font-semibold text-white;
+  }
+  .article blockquote {
+    @apply border-s-2 border-teal ps-6 font-display text-xl leading-snug text-white;
+  }
+  .article hr {
+    @apply my-10 border-line;
+  }
+  .article img {
+    @apply rounded-2xl;
+  }
+  .article table {
+    @apply w-full border-collapse text-sm;
+  }
+  .article th,
+  .article td {
+    @apply border border-line px-3 py-2 text-start;
+  }
   .sample-badge {
     @apply inline-flex items-center gap-1 rounded-full border border-amber-400/40 bg-amber-400/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-300;
   }

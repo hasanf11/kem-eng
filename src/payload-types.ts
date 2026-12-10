@@ -73,6 +73,8 @@ export interface Config {
     submittals: Submittal;
     'client-files': ClientFile;
     portfolio: Portfolio;
+    insights: Insight;
+    faqs: Faq;
     'academy-reels': AcademyReel;
     users: User;
     media: Media;
@@ -98,6 +100,8 @@ export interface Config {
     submittals: SubmittalsSelect<false> | SubmittalsSelect<true>;
     'client-files': ClientFilesSelect<false> | ClientFilesSelect<true>;
     portfolio: PortfolioSelect<false> | PortfolioSelect<true>;
+    insights: InsightsSelect<false> | InsightsSelect<true>;
+    faqs: FaqsSelect<false> | FaqsSelect<true>;
     'academy-reels': AcademyReelsSelect<false> | AcademyReelsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -504,6 +508,67 @@ export interface Media {
   };
 }
 /**
+ * Articles for the Insights page. Save as a draft to preview, publish to show it on the site.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "insights".
+ */
+export interface Insight {
+  id: number;
+  title: string;
+  /**
+   * Used in the address, e.g. chilled-water-or-vrf
+   */
+  slug: string;
+  /**
+   * One or two sentences shown on the list and in search results.
+   */
+  excerpt: string;
+  category: 'guides' | 'standards' | 'costs' | 'projects' | 'news';
+  disciplines?: ('HV' | 'PL' | 'FF' | 'EL' | 'LC' | 'BM' | 'SP' | 'ES')[] | null;
+  cover?: (number | null) | Media;
+  body: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  publishedAt: string;
+  author?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs".
+ */
+export interface Faq {
+  id: number;
+  question: string;
+  /**
+   * Plain text. Leave a blank line between paragraphs.
+   */
+  answer: string;
+  category: 'general' | 'services' | 'fees' | 'process' | 'tools' | 'portal';
+  /**
+   * Lower numbers are shown first.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * Paste the public link of a KEM Instagram reel or post (Share → Copy link). No Instagram login is used.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -597,6 +662,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'portfolio';
         value: number | Portfolio;
+      } | null)
+    | ({
+        relationTo: 'insights';
+        value: number | Insight;
+      } | null)
+    | ({
+        relationTo: 'faqs';
+        value: number | Faq;
       } | null)
     | ({
         relationTo: 'academy-reels';
@@ -847,6 +920,37 @@ export interface PortfolioSelect<T extends boolean = true> {
   cover?: T;
   gallery?: T;
   videoUrl?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "insights_select".
+ */
+export interface InsightsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  excerpt?: T;
+  category?: T;
+  disciplines?: T;
+  cover?: T;
+  body?: T;
+  publishedAt?: T;
+  author?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs_select".
+ */
+export interface FaqsSelect<T extends boolean = true> {
+  question?: T;
+  answer?: T;
+  category?: T;
+  order?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;

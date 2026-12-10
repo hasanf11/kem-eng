@@ -33,7 +33,9 @@
     "engineeringReport": "Independent engineering report",
     "submittalsApproval": "Submittals & approval",
     "portal": "Client portal",
-    "academy": "Academy"
+    "academy": "Academy",
+    "insights": "Insights",
+    "faq": "FAQ"
   },
   "footer": {
     "tagline": "MEP engineering for buildings that work: designed, coordinated and commissioned by one team.",
@@ -1227,6 +1229,67 @@
     "stepOf": "{n} of {total}",
     "cta": {
       "text": "Planning a building like this? KEM designs every system you see here, coordinated in one model."
+    }
+  },
+  "insights": {
+    "meta": {
+      "title": "Insights: MEP engineering articles",
+      "description": "Guides, standards and cost notes on HVAC, electrical, plumbing, fire fighting and smart building systems from the KEM Engineering team."
+    },
+    "eyebrow": "Insights",
+    "title": "Notes from the engineering team",
+    "lead": "Practical guides on MEP design, codes and costs, written for owners, architects and contractors.",
+    "filter": "Filter articles by category",
+    "all": "All",
+    "categories": {
+      "guides": "Guides",
+      "standards": "Codes and standards",
+      "costs": "Costs and budgets",
+      "projects": "Project stories",
+      "news": "News"
+    },
+    "readTime": "{minutes, plural, one {# min read} other {# min read}}",
+    "breadcrumb": "Breadcrumb",
+    "related": "More insights",
+    "cta": {
+      "title": "Have a project in mind?",
+      "text": "Tell us about your building and we will come back with a scope and a fee proposal.",
+      "button": "Start a project"
+    },
+    "faqCta": {
+      "title": "Looking for a quick answer?",
+      "text": "Fees, process, standards and the client portal: the common questions in one place.",
+      "cta": "Read the FAQ"
+    }
+  },
+  "faq": {
+    "meta": {
+      "title": "Frequently asked questions",
+      "description": "Answers about KEM Engineering's MEP services, fees, process, online tools and the client portal."
+    },
+    "eyebrow": "FAQ",
+    "title": "Frequently asked questions",
+    "lead": "How we work, what we charge for and what to expect. If your question is not here, ask us directly.",
+    "search": "Search the questions",
+    "filter": "Filter questions by topic",
+    "all": "All topics",
+    "count": "{count, plural, =0 {No questions found} one {# question} other {# questions}}",
+    "none": "No question matches your search. Try other words or ask us directly.",
+    "categories": {
+      "general": "About KEM",
+      "services": "Services",
+      "fees": "Fees",
+      "process": "Working together",
+      "tools": "Online tools",
+      "portal": "Client portal"
+    },
+    "more": {
+      "title": "Still have a question?",
+      "text": "Our engineers answer on WhatsApp and by email during office hours.",
+      "whatsapp": "Ask on WhatsApp",
+      "whatsappText": "Hello KEM, I have a question:",
+      "contact": "Contact us",
+      "assistant": "Ask KEM assistant"
     }
   }
 }

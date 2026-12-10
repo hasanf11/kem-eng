@@ -2,13 +2,14 @@
  * Main menu and footer links.
  * A link is listed once its page is live.
  */
-export type NavKey = 'home' | 'about' | 'contact' | 'careers' | 'startProjectPage' | 'services' | 'projects' | 'feeCalculator' | 'costCalculator' | 'checkDesign' | 'portal' | 'submittalsApproval' | 'engineeringReport' | 'tenderEvaluation' | 'academy'
+export type NavKey = 'home' | 'about' | 'contact' | 'careers' | 'startProjectPage' | 'services' | 'projects' | 'feeCalculator' | 'costCalculator' | 'checkDesign' | 'portal' | 'submittalsApproval' | 'engineeringReport' | 'tenderEvaluation' | 'academy' | 'insights' | 'faq'
 
 export type NavItem = { key: NavKey; href: string }
 
 export const mainNav: NavItem[] = [
   { key: 'services', href: '/services' },
   { key: 'projects', href: '/projects' },
+  { key: 'insights', href: '/insights' },
   { key: 'academy', href: '/academy' },
   { key: 'about', href: '/about' },
   { key: 'contact', href: '/contact' },
@@ -33,7 +34,9 @@ export const footerNav: { group: 'company' | 'services' | 'tools'; items: NavIte
     items: [
       { key: 'home', href: '/' },
       { key: 'projects', href: '/projects' },
+      { key: 'insights', href: '/insights' },
       { key: 'academy', href: '/academy' },
+      { key: 'faq', href: '/faq' },
       { key: 'about', href: '/about' },
       { key: 'careers', href: '/careers' },
       { key: 'startProjectPage', href: '/start-project' },
