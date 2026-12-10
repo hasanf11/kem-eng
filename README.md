@@ -100,6 +100,18 @@ Pages refresh straight away after either is saved.
 
 The site is built in English, Arabic (right to left) and French. Interface text lives in `messages/<language>.json`; a missing key falls back to English. Site content in `src/content` (disciplines, systems, sample projects, case studies, samples) is translated in `src/content/i18n/<language>.ts`, keyed by the English text: when an English sentence changes, update its entry there, otherwise the English is shown. Content written in the admin is translated in the admin itself, with the language switcher at the top of each entry. A language appears in the site's language switcher once it is listed in `publishedLocales` in `src/i18n/routing.ts`. Calculator PDFs use IBM Plex Sans Arabic (SIL Open Font License) for Arabic.
 
+## Search, analytics and monitoring
+
+**Search engines.** `/sitemap.xml` lists every public page in each published language, with language alternates; sample projects and articles are left out and marked `noindex`. Only the live site is indexed: a production deployment on KEM's own domain. Preview deployments and test projects on `*.vercel.app` send `noindex` and a `robots.txt` that blocks crawling. After go-live, add the domain in Google Search Console and submit the sitemap.
+
+**Analytics.** Vercel Analytics and Speed Insights count visits and measure page speed without cookies; switch both on in the Vercel project (Analytics and Speed Insights tabs). Google Analytics 4 loads only after a visitor accepts analytics cookies, and only when `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set. Key actions are sent as events to both: `generate_lead` (a request reached the thank-you page, with the form type), `contact_click` (WhatsApp, phone or email) and `calculator_pdf`. In GA4, mark `generate_lead` as a key event.
+
+**Errors.** Sentry reports errors from the browser and the server when `NEXT_PUBLIC_SENTRY_DSN` is set. Reports contain the error and the page only: no cookies, headers, request bodies, query strings, user details or assistant conversations. With `SENTRY_AUTH_TOKEN`, `SENTRY_ORG` and `SENTRY_PROJECT` set, readable stack traces are uploaded at build time. In the Sentry project settings, turn on "Prevent Storing of IP Addresses".
+
+**Security.** Every page is served with a Content Security Policy that lists the outside services the site uses (Turnstile, Google Analytics, Sentry, Supabase and the click-to-play Instagram, YouTube, Vimeo and Google Maps embeds), plus HSTS, frame and content-type protection. A new outside service (a new embed or script) must be added to the policy in `next.config.ts`, otherwise the browser blocks it.
+
+**Speed.** The 3D scenes load only on the pages that show them, so the rest of the site stays light, and the homepage falls back to a static hero on devices without WebGL or with reduced motion.
+
 ## Legal pages and cookies
 
 The Terms of Use, Privacy Policy, Cookie Policy, Calculator and AI Disclaimer and Upload Confidentiality Terms live at `/legal/<page>` and are linked at the bottom of every page and from the forms. The site ships with template text in English, Arabic and French, marked "Template text, to be reviewed by KEM". KEM should have it reviewed by its legal adviser, then publish its own wording in the admin under Content › Legal pages (one entry per page, translated with the language switcher at the top of the entry); a published entry replaces the template. The contact email in the templates comes from the site settings.

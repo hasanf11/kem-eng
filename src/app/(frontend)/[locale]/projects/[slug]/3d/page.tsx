@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!found) return {}
   const t = await getTranslations({ locale: locale as Locale, namespace: 'caseStudy' })
   const title = tr(found.project.title, locale)
-  return pageMetadata({ locale: locale as Locale, path: `/projects/${slug}/3d`, title: t('metaTitle', { title }), description: tr(found.project.summary, locale) })
+  return pageMetadata({ locale: locale as Locale, path: `/projects/${slug}/3d`, title: t('metaTitle', { title }), description: tr(found.project.summary, locale), noindex: found.project.sample })
 }
 
 export default async function CaseStudyPage({ params }: Props) {

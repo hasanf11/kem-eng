@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import { z } from './zod'
 import { disciplines } from '@/content/disciplines'
 import { locations, projectTypes } from '@/lib/calculators/rates'
 import type { UploadKind } from '@/lib/uploads/config'

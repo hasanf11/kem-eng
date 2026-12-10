@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params
   const p = await getProject(slug, locale as Locale)
   if (!p) return {}
-  return pageMetadata({ locale: locale as Locale, path: `/projects/${p.slug}`, title: tr(p.title, locale), description: tr(p.summary, locale), image: p.cover?.url })
+  return pageMetadata({ locale: locale as Locale, path: `/projects/${p.slug}`, title: tr(p.title, locale), description: tr(p.summary, locale), image: p.cover?.url, noindex: p.sample })
 }
 
 export default async function ProjectPage({ params }: Props) {

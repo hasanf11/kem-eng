@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params
   const a = await getInsight(slug, locale as Locale)
   if (!a) return {}
-  return pageMetadata({ locale: locale as Locale, path: `/insights/${a.slug}`, title: a.title, description: a.excerpt, image: a.cover?.url })
+  return pageMetadata({ locale: locale as Locale, path: `/insights/${a.slug}`, title: a.title, description: a.excerpt, image: a.cover?.url, noindex: a.sample })
 }
 
 export default async function InsightPage({ params }: Props) {

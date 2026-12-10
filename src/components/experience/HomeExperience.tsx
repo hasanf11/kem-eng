@@ -1,31 +1,19 @@
 'use client'
 
-import { PerformanceMonitor } from '@react-three/drei'
-import { Canvas, useFrame } from '@react-three/fiber'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useLocale, useTranslations } from 'next-intl'
-import { type ReactNode, Suspense, useEffect, useRef, useState } from 'react'
+import dynamic from 'next/dynamic'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { scrollToY } from '@/components/providers/SmoothScroll'
 import { cn } from '@/lib/cn'
-import { CLASH_FLOOR } from './Clash'
-import { Scene } from './Scene'
-import { disciplineReveal } from './Systems'
 import { disciplines } from '@/content/disciplines'
 import { tr } from '@/content/types'
-import { type ExperienceState, ExperienceContext, useExperience } from './store'
-import { activeChapter, type ChapterId, chapters, getPhases, SCROLL_LENGTH_VH } from './timeline'
+import { type ExperienceState, ExperienceContext } from './store'
+import { activeChapter, CLASH_FLOOR, type ChapterId, chapters, disciplineReveal, getPhases, SCROLL_LENGTH_VH } from './timeline'
 
-function ProgressDriver({ target }: { target: { current: number } }) {
-  const state = useExperience()
-  useFrame((_, dt) => {
-    const s = state.current
-    s.progress += (target.current - s.progress) * (1 - Math.exp(-dt * 6))
-    if (Math.abs(target.current - s.progress) < 0.00005) s.progress = target.current
-    s.phases = getPhases(s.progress)
-  })
-  return null
-}
+/** The 3D scene loads separately, so pages that only link here do not download it. */
+const ExperienceCanvas = dynamic(() => import('./ExperienceCanvas'), { ssr: false })
 
 function supportsWebGL() {
   try {
@@ -111,25 +99,7 @@ export function HomeExperience({ fallback, finale }: Props) {
     <section ref={section} aria-label={t('label')} className="relative" style={{ height: `${lite ? SCROLL_LENGTH_VH * 0.75 : SCROLL_LENGTH_VH}vh` }}>
       <div className="sticky top-0 h-dvh w-full overflow-hidden">
         <ExperienceContext.Provider value={stateRef}>
-          {ready === 'webgl' && (
-            <Canvas
-              className="!absolute inset-0"
-              dpr={dpr}
-              frameloop={visible ? 'always' : 'never'}
-              gl={{ antialias: !lite, powerPreference: 'high-performance', alpha: false }}
-              camera={{ fov: 42, near: 0.5, far: 2000, position: [190, 140, 230] }}
-              onCreated={({ gl }) => gl.setClearColor('#070a0f')}
-            >
-              <PerformanceMonitor
-                onDecline={() => setDpr((d) => Math.max(0.75, d - 0.25))}
-                onIncline={() => setDpr((d) => Math.min(lite ? 1.25 : 1.75, d + 0.25))}
-              />
-              <Suspense fallback={null}>
-                <ProgressDriver target={target} />
-                <Scene />
-              </Suspense>
-            </Canvas>
-          )}
+          {ready === 'webgl' && <ExperienceCanvas target={target} dpr={dpr} setDpr={setDpr} lite={lite} visible={visible} />}
         </ExperienceContext.Provider>
 
         {/* legibility gradients */}

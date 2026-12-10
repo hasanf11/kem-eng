@@ -5,6 +5,7 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import type { ReactNode } from 'react'
 import { Assistant } from '@/components/assistant/Assistant'
+import { SiteAnalytics } from '@/components/analytics/SiteAnalytics'
 import { CookieBanner } from '@/components/consent/CookieBanner'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
@@ -16,6 +17,7 @@ import { isRtl, routing, type Locale } from '@/i18n/routing'
 import { buildSearchIndex } from '@/lib/content/searchIndex'
 import { assistantShown } from '@/lib/assistant/budget'
 import { getSite } from '@/lib/server/siteSettings'
+import { isIndexable } from '@/lib/seo'
 import { site } from '@/lib/site'
 import '../globals.css'
 
@@ -49,6 +51,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: t('description'),
     openGraph: { siteName: site.name, type: 'website', locale },
     icons: { icon: { url: '/icon.svg', type: 'image/svg+xml' } },
+    ...(isIndexable() ? {} : { robots: { index: false, follow: false } }),
   }
 }
 
@@ -99,6 +102,7 @@ export default async function LocaleLayout({
           <Footer />
           {showAssistant && <Assistant />}
           <CookieBanner />
+          <SiteAnalytics />
           </SiteProvider>
         </NextIntlClientProvider>
       </body>

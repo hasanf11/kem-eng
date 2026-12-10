@@ -7,8 +7,8 @@ import * as THREE from 'three'
 import { useLocale } from 'next-intl'
 import { disciplines, type DisciplineCode, systemByCode } from '@/content/disciplines'
 import { tr } from '@/content/types'
-import { CLASH_FLOOR } from './Clash'
 import { useExperience } from './store'
+import { CLASH_FLOOR, disciplineReveal } from './timeline'
 import { FLOOR_H, FLOORS, TOWER_H, TOWER_W } from './world'
 
 type Box = { p: [number, number, number]; s: [number, number, number] }
@@ -111,11 +111,6 @@ const LABELS: { code: DisciplineCode; system: string; at: [number, number, numbe
 ]
 
 /** How lit a discipline is, given the overall reveal (0-1 across all 8). */
-export function disciplineReveal(index: number, reveal: number) {
-  const slot = 1 / disciplines.length
-  return THREE.MathUtils.clamp((reveal - index * slot) / (slot * 0.8), 0, 1)
-}
-
 function DisciplineMesh({ index, part }: { index: number; part: Part }) {
   const state = useExperience()
   const boxes = useRef<THREE.InstancedMesh>(null)

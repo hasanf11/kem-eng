@@ -5,11 +5,10 @@ import { useRef } from 'react'
 import * as THREE from 'three'
 import { disciplineByCode } from '@/content/disciplines'
 import { useExperience } from './store'
-import { easeInOut, range } from './timeline'
+import { CLASH_FLOOR, easeInOut, range } from './timeline'
 import { FLOOR_H } from './world'
 
 /** Floor where the BIM coordination clash is shown. */
-export const CLASH_FLOOR = 10
 const Y = (CLASH_FLOOR + 1) * FLOOR_H - 0.55
 
 /** Services that cross the HVAC duct ring on the clash floor, and how each is re-routed. */

@@ -1,8 +1,8 @@
 'use client'
 
-import { Canvas } from '@react-three/fiber'
 import { useLocale, useTranslations } from 'next-intl'
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import dynamic from 'next/dynamic'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { disciplineByCode, type DisciplineCode } from '@/content/disciplines'
 import { tr } from '@/content/types'
 import { Icon } from '@/components/ui/Icon'
@@ -10,7 +10,8 @@ import { Link } from '@/i18n/navigation'
 import { caseStudies } from '@/lib/caseStudies/registry'
 import type { CaseStudyId } from '@/lib/caseStudies/types'
 import { cn } from '@/lib/cn'
-import { CaseStudyScene } from './CaseStudyScene'
+
+const CaseStudyCanvas = dynamic(() => import('./CaseStudyCanvas'), { ssr: false })
 
 function supportsWebGL() {
   try {
@@ -79,17 +80,18 @@ export function CaseStudyViewer({ id, title, backHref }: { id: CaseStudyId; titl
       <div ref={viewer} className="relative scroll-mt-20 bg-night lg:h-full lg:overflow-hidden">
       <div className="relative h-[52svh] min-h-[340px] overflow-hidden lg:absolute lg:inset-0 lg:h-auto">
         {gl === 'yes' ? (
-          <Canvas
+          <CaseStudyCanvas
             dpr={dpr}
-            camera={{ fov: 40, near: 0.5, far: 3000, position: current.camera }}
-            gl={{ antialias: true, alpha: false }}
-            aria-label={t('canvasLabel', { title })}
-            role="img"
-          >
-            <Suspense fallback={null}>
-              <CaseStudyScene spec={spec} layers={layers} xray={xray} cut={cut} stop={stop} reduced={reduced} markers={markers} />
-            </Suspense>
-          </Canvas>
+            camera={current.camera}
+            label={t('canvasLabel', { title })}
+            spec={spec}
+            layers={layers}
+            xray={xray}
+            cut={cut}
+            stop={stop}
+            reduced={reduced}
+            markers={markers}
+          />
         ) : gl === 'no' ? (
           <div className="grid h-full place-items-center p-8 text-center text-mist">{t('noWebgl')}</div>
         ) : null}

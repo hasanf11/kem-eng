@@ -4,6 +4,8 @@
  * named phases (each 0 to 1) so the story can be re-timed in one place.
  */
 
+import { disciplines } from '@/content/disciplines'
+
 export type ChapterId = 'dusk' | 'night' | 'build' | 'facade' | 'xray' | 'clash' | 'final'
 
 export type Chapter = { id: ChapterId; start: number; end: number }
@@ -17,6 +19,15 @@ export const chapters: Chapter[] = [
   { id: 'clash', start: 0.8, end: 0.91 },
   { id: 'final', start: 0.91, end: 1 },
 ]
+
+/** Floor (0-based) where the clash is detected and resolved. */
+export const CLASH_FLOOR = 10
+
+/** How far (0 to 1) the discipline at `index` is revealed, for an overall reveal phase. */
+export function disciplineReveal(index: number, reveal: number) {
+  const slot = 1 / disciplines.length
+  return Math.min(1, Math.max(0, (reveal - index * slot) / (slot * 0.8)))
+}
 
 /** Scroll height of the whole sequence, in viewport heights. */
 export const SCROLL_LENGTH_VH = 1300

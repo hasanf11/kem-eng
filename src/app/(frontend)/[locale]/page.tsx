@@ -1,8 +1,10 @@
 import { getTranslations } from 'next-intl/server'
 import { HomeExperience } from '@/components/experience/HomeExperience'
 import { ToolsHub } from '@/components/home/ToolsHub'
+import { JsonLd } from '@/components/seo/JsonLd'
 import { ButtonLink, buttonClass } from '@/components/ui/Button'
 import { Icon } from '@/components/ui/Icon'
+import { disciplines } from '@/content/disciplines'
 import { resolveLocale, type LocaleParams } from '@/i18n/params'
 import { whatsappUrl } from '@/lib/site'
 import { getSite } from '@/lib/server/siteSettings'
@@ -36,8 +38,23 @@ export default async function HomePage({ params }: LocaleParams) {
     </section>
   )
 
+  const organization = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: site.name,
+    url: site.url,
+    logo: `${site.url}/icon.svg`,
+    email: site.email,
+    telephone: site.phone,
+    address: { '@type': 'PostalAddress', addressLocality: site.address.line1, addressCountry: site.address.country },
+    areaServed: site.regions,
+    knowsAbout: disciplines.map((d) => d.name.en),
+    sameAs: [site.social.instagram, site.social.linkedin].filter(Boolean),
+  }
+
   return (
     <>
+      <JsonLd data={organization} />
       <HomeExperience fallback={staticHero} finale={actions} />
       <ToolsHub />
     </>
