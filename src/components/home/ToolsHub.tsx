@@ -13,7 +13,7 @@ import { TrustStrip } from './TrustStrip'
 export async function ToolsHub() {
   const t = await getTranslations()
   const locale = await getLocale()
-  const rates = await getRates()
+  const { rates, sample } = await getRates()
 
   return (
     <section id="after-experience" className="relative scroll-mt-20 py-24 sm:py-32">
@@ -42,15 +42,15 @@ export async function ToolsHub() {
           </div>
           <div className="lg:col-span-7">
             <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-mist">
-              {t('hub.quickNote')} <span className="sample-badge">{t('calc.sampleRates')}</span>
+              {t('hub.quickNote')} {sample && <span className="sample-badge">{t('calc.sampleRates')}</span>}
             </p>
             <QuickEstimate
               rates={rates}
               fullCalcLinks={{
                 fee: (
-                  <a href={whatsappUrl(t('hub.tabs.fee'))} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-teal-soft hover:text-white">
-                    {t('hub.talk')} →
-                  </a>
+                  <Link href="/tools/design-fee-calculator" className="text-sm font-semibold text-teal-soft hover:text-white">
+                    {t('hub.fullCalc')} →
+                  </Link>
                 ),
                 cost: (
                   <a href={whatsappUrl(t('hub.tabs.cost'))} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-teal-soft hover:text-white">

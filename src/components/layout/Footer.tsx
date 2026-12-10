@@ -15,15 +15,15 @@ export async function Footer() {
   return (
     <footer className="relative mt-24 border-t border-white/5 bg-ink/40">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-teal-bright/60 to-transparent" />
-      <div className="container-kem grid gap-12 py-16 md:grid-cols-12">
-        <div className="md:col-span-4">
+      <div className="container-kem grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="sm:col-span-2 lg:col-span-4">
           <Logo />
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-mist">{t('footer.tagline')}</p>
           <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-teal-bright">{t('footer.regions')}</p>
         </div>
 
         {footerNav.map((group) => (
-          <nav key={group.group} aria-label={t(`footer.${group.group}`)} className="md:col-span-2">
+          <nav key={group.group} aria-label={t(`footer.${group.group}`)} className="lg:col-span-2">
             <h2 className="text-sm font-semibold text-white">{t(`footer.${group.group}`)}</h2>
             <ul className="mt-4 space-y-2.5">
               {group.group === 'services'
@@ -46,7 +46,7 @@ export async function Footer() {
           </nav>
         ))}
 
-        <div className="md:col-span-4 md:ms-auto">
+        <div className="lg:col-span-2">
           <h2 className="text-sm font-semibold text-white">{t('footer.reach')}</h2>
           <ul className="mt-4 space-y-3 text-sm text-mist">
             <li>

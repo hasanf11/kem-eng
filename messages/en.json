@@ -25,7 +25,8 @@
     "careers": "Careers",
     "startProjectPage": "Start a project",
     "services": "Services",
-    "projects": "Projects"
+    "projects": "Projects",
+    "feeCalculator": "Design fee calculator"
   },
   "footer": {
     "tagline": "MEP engineering for buildings that work: designed, coordinated and commissioned by one team.",
@@ -159,8 +160,72 @@
     "costRange": "Estimated MEP supply and installation",
     "perM2": "per m²",
     "between": "{low} – {high}",
-    "disclaimer": "Budget estimate only, based on typical rates. It is not a quotation or an offer. KEM confirms fees and costs after reviewing your project.",
-    "sampleRates": "Sample rates: KEM will confirm"
+    "disclaimer": "Budget estimate only, based on typical rates. It is not a quotation, an offer or engineering advice. Actual fees and costs depend on the design, site conditions, market prices and the final scope. KEM confirms figures only in a signed proposal after reviewing your project.",
+    "sampleRates": "Sample rates: KEM will confirm",
+    "areaHint": "Gross built-up area including basements and plant rooms.",
+    "selectAll": "Select all",
+    "selectOne": "Clear",
+    "byDiscipline": "By discipline",
+    "requestProposal": "Request a formal proposal",
+    "downloadPdf": "PDF",
+    "whatsapp": "WhatsApp",
+    "generated": "Generated on {date}",
+    "inputs": "Your inputs",
+    "feeCalc": {
+      "meta": {
+        "title": "MEP design fee calculator",
+        "description": "Estimate the MEP design fee for your building in Lebanon, the Gulf or Africa: by project type, area, scope and discipline."
+      },
+      "eyebrow": "Design fee calculator",
+      "title": "What will the MEP design cost?",
+      "lead": "A budget range for the MEP engineering fee, based on the type and size of your building, its location and the scope you need. Change any input and the estimate updates instantly.",
+      "scopeText": {
+        "concept": "Concept and schematic design, system selection and plant space.",
+        "full": "Concept to tender: drawings, calculations, specifications and BOQ.",
+        "fullBim": "Full design plus a coordinated BIM model and shop drawings.",
+        "fullSupervision": "Full design plus site supervision, testing and commissioning."
+      },
+      "includes": {
+        "concept": [
+          "MEP concept report and system selection",
+          "Plant room and shaft space planning",
+          "Preliminary load estimates",
+          "Budget cost plan"
+        ],
+        "full": [
+          "Design calculations and equipment schedules",
+          "Design and tender drawings",
+          "Specifications and bill of quantities",
+          "Tender support and bid review"
+        ],
+        "fullBim": [
+          "Everything in full MEP design",
+          "Coordinated BIM model (LOD 300–350)",
+          "Clash detection reports",
+          "MEP shop and builder's work drawings"
+        ],
+        "fullSupervision": [
+          "Everything in full MEP design",
+          "Submittal and shop drawing review",
+          "Regular site inspections and reports",
+          "Testing, commissioning and handover"
+        ]
+      },
+      "includedTitle": "Included in this scope",
+      "esNote": "Engineering services (ES) such as energy studies and authority approvals are included in the fee above.",
+      "whatsappText": "Hello KEM, I used the design fee calculator: {type}, {area} m². Estimate: {range}. I'd like a formal proposal.",
+      "howTitle": "How the estimate works",
+      "how": [
+        "We estimate the MEP construction budget for your building type, area and location.",
+        "The design fee is a typical share of that budget for the scope you choose, with a minimum for small projects.",
+        "The split by discipline follows how MEP budgets usually divide for that type of building."
+      ],
+      "pdfTitle": "MEP design fee estimate"
+    },
+    "prefill": {
+      "notice": "We filled in the details from your estimate. Check them, add anything we should know and send.",
+      "fee": "Design fee estimate from the website: {scope}, {range}. Please send a formal proposal."
+    }
   },
   "hub": {
     "eyebrow": "Client tools",

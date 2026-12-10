@@ -25,7 +25,7 @@ const stepFields: Record<(typeof steps)[number], (keyof StartProjectFormValues)[
   contact: ['name', 'company', 'role', 'email', 'phone', 'preferredContact', 'consent'],
 }
 
-export function StartProjectForm({ uploadsEnabled }: { uploadsEnabled: boolean }) {
+export function StartProjectForm({ uploadsEnabled, initial }: { uploadsEnabled: boolean; initial?: Partial<StartProjectFormValues> }) {
   const t = useTranslations()
   const locale = useLocale()
   const [step, setStep] = useState(0)
@@ -40,7 +40,7 @@ export function StartProjectForm({ uploadsEnabled }: { uploadsEnabled: boolean }
     formState: { errors },
   } = useForm<StartProjectFormValues, unknown, StartProjectInput>({
     resolver: zodResolver(startProjectSchema),
-    defaultValues: { type: 'residential', location: 'lebanon', stage: 'concept', disciplines: [], services: ['design'], preferredContact: 'whatsapp', website: '' },
+    defaultValues: { type: 'residential', location: 'lebanon', stage: 'concept', disciplines: [], services: ['design'], preferredContact: 'whatsapp', website: '', ...initial },
   })
   const onToken = useCallback((token: string) => setValue('turnstileToken', token), [setValue])
   const onFiles = useCallback((files: StartProjectInput['files']) => setValue('files', files), [setValue])

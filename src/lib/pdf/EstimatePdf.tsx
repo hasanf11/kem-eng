@@ -1,0 +1,129 @@
+import { Document, Page, StyleSheet, Text, View } from '@react-pdf/renderer'
+
+export type EstimatePdfProps = {
+  title: string
+  generated: string
+  site: { name: string; email: string; phone: string; url: string }
+  inputsTitle: string
+  inputs: { label: string; value: string }[]
+  totalLabel: string
+  total: string
+  perM2?: string
+  breakdownTitle: string
+  breakdown: { code: string; label: string; value: string; color: string; share: number }[]
+  notesTitle?: string
+  notes?: string[]
+  disclaimer: string
+  sample?: string
+}
+
+const teal = '#167c8b'
+const s = StyleSheet.create({
+  page: { padding: 44, fontSize: 10, color: '#0f1720', fontFamily: 'Helvetica' },
+  head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', borderBottom: `2 solid ${teal}`, paddingBottom: 14 },
+  brand: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  mark: { width: 26, height: 26, borderRadius: 6, backgroundColor: teal, color: '#fff', textAlign: 'center', paddingTop: 6, fontFamily: 'Helvetica-Bold', fontSize: 13 },
+  brandName: { fontFamily: 'Helvetica-Bold', fontSize: 13, letterSpacing: 2 },
+  brandSub: { fontSize: 7, color: teal, letterSpacing: 2 },
+  meta: { textAlign: 'right', fontSize: 8, color: '#55606e' },
+  h1: { fontFamily: 'Helvetica-Bold', fontSize: 20, marginTop: 26 },
+  generated: { fontSize: 8, color: '#55606e', marginTop: 4 },
+  sample: { marginTop: 10, padding: 6, fontSize: 8, color: '#8a5a00', backgroundColor: '#fff6dc', borderRadius: 4 },
+  section: { marginTop: 22 },
+  h2: { fontFamily: 'Helvetica-Bold', fontSize: 9, letterSpacing: 1.5, color: teal, marginBottom: 8, textTransform: 'uppercase' },
+  row: { flexDirection: 'row', borderBottom: '0.5 solid #dde3ea', paddingVertical: 5 },
+  label: { width: '40%', color: '#55606e' },
+  value: { width: '60%', fontFamily: 'Helvetica-Bold' },
+  totalBox: { marginTop: 22, padding: 16, backgroundColor: '#e8f5f7', borderRadius: 8, borderLeft: `4 solid ${teal}` },
+  totalLabel: { fontSize: 9, color: teal, fontFamily: 'Helvetica-Bold', textTransform: 'uppercase', letterSpacing: 1.2 },
+  total: { fontSize: 22, fontFamily: 'Helvetica-Bold', marginTop: 6 },
+  perM2: { fontSize: 9, color: '#55606e', marginTop: 3 },
+  bRow: { marginBottom: 7 },
+  bTop: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 3 },
+  bar: { height: 4, backgroundColor: '#eef1f4', borderRadius: 2 },
+  note: { flexDirection: 'row', gap: 6, marginBottom: 4 },
+  disclaimer: { marginTop: 24, padding: 10, fontSize: 8, lineHeight: 1.5, color: '#55606e', border: '0.5 solid #dde3ea', borderRadius: 6 },
+  foot: { position: 'absolute', bottom: 26, left: 44, right: 44, flexDirection: 'row', justifyContent: 'space-between', fontSize: 7.5, color: '#8b95a1' },
+})
+
+export function EstimatePdf(p: EstimatePdfProps) {
+  const max = Math.max(...p.breakdown.map((b) => b.share), 0.0001)
+  return (
+    <Document title={p.title} author={p.site.name} creator={p.site.name}>
+      <Page size="A4" style={s.page}>
+        <View style={s.head}>
+          <View style={s.brand}>
+            <Text style={s.mark}>K</Text>
+            <View>
+              <Text style={s.brandName}>KEM</Text>
+              <Text style={s.brandSub}>ENGINEERING</Text>
+            </View>
+          </View>
+          <View style={s.meta}>
+            <Text>{p.site.email}</Text>
+            <Text>{p.site.phone}</Text>
+            <Text>{p.site.url}</Text>
+          </View>
+        </View>
+
+        <Text style={s.h1}>{p.title}</Text>
+        <Text style={s.generated}>{p.generated}</Text>
+        {p.sample && <Text style={s.sample}>{p.sample}</Text>}
+
+        <View style={s.section}>
+          <Text style={s.h2}>{p.inputsTitle}</Text>
+          {p.inputs.map((i) => (
+            <View key={i.label} style={s.row}>
+              <Text style={s.label}>{i.label}</Text>
+              <Text style={s.value}>{i.value}</Text>
+            </View>
+          ))}
+        </View>
+
+        <View style={s.totalBox}>
+          <Text style={s.totalLabel}>{p.totalLabel}</Text>
+          <Text style={s.total}>{p.total}</Text>
+          {p.perM2 && <Text style={s.perM2}>{p.perM2}</Text>}
+        </View>
+
+        <View style={s.section}>
+          <Text style={s.h2}>{p.breakdownTitle}</Text>
+          {p.breakdown.map((b) => (
+            <View key={b.code} style={s.bRow} wrap={false}>
+              <View style={s.bTop}>
+                <Text>
+                  <Text style={{ fontFamily: 'Helvetica-Bold', color: b.color }}>{b.code}</Text>  {b.label}
+                </Text>
+                <Text>{b.value}</Text>
+              </View>
+              <View style={s.bar}>
+                <View style={{ height: 4, borderRadius: 2, width: `${(b.share / max) * 100}%`, backgroundColor: b.color }} />
+              </View>
+            </View>
+          ))}
+        </View>
+
+        {p.notes && p.notes.length > 0 && (
+          <View style={s.section} wrap={false}>
+            <Text style={s.h2}>{p.notesTitle}</Text>
+            {p.notes.map((n) => (
+              <View key={n} style={s.note}>
+                <Text style={{ color: teal }}>•</Text>
+                <Text>{n}</Text>
+              </View>
+            ))}
+          </View>
+        )}
+
+        <Text style={s.disclaimer} wrap={false}>
+          {p.disclaimer}
+        </Text>
+
+        <View style={s.foot} fixed>
+          <Text>{p.site.name}</Text>
+          <Text render={({ pageNumber, totalPages }) => `${pageNumber} / ${totalPages}`} />
+        </View>
+      </Page>
+    </Document>
+  )
+}
