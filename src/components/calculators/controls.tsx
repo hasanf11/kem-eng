@@ -186,7 +186,7 @@ export function Breakdown({ rows }: { rows: { key: string; label: ReactNode; col
               </span>
               {r.label}
             </span>
-            <span className="text-mist" dir="ltr">
+            <span className="shrink-0 whitespace-nowrap text-mist" dir="ltr">
               {r.value}
             </span>
           </div>

@@ -57,7 +57,7 @@ export function DesignFeeCalculator({ rates, initial, sampleRates }: { rates: Ra
               {sampleRates && <span className="sample-badge">{t('sampleRates')}</span>}
             </div>
             <p className="mt-3 font-display text-3xl font-semibold text-white sm:text-4xl" dir="ltr">
-              {range}
+              <span className="whitespace-nowrap">{money(result.total.low)}</span> – <span className="whitespace-nowrap">{money(result.total.high)}</span>
             </p>
             <p className="mt-2 text-sm text-mist" dir="ltr">
               {money(result.total.low / input.area)} – {money(result.total.high / input.area)} {t('perM2')}

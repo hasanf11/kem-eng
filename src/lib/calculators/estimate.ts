@@ -33,13 +33,14 @@ export function estimateConstruction(rates: Rates, input: CostInput): CostResult
   const share = chosen.reduce((sum, d) => sum + split[d], 0)
   const perM2 = { low: base.low * factor * share, high: base.high * factor * share }
   const total = { low: perM2.low * input.area, high: perM2.high * input.area }
+  // Budget figures are shown rounded: more digits would suggest a precision an early estimate does not have.
   return {
-    total,
-    perM2,
+    total: { low: roundTo(total.low), high: roundTo(total.high) },
+    perM2: { low: Math.round(perM2.low), high: Math.round(perM2.high) },
     byDiscipline: chosen.map((code) => ({
       code,
       share: split[code] / share,
-      range: { low: base.low * factor * split[code] * input.area, high: base.high * factor * split[code] * input.area },
+      range: { low: roundTo(base.low * factor * split[code] * input.area), high: roundTo(base.high * factor * split[code] * input.area) },
     })),
   }
 }
@@ -76,7 +77,7 @@ export function estimateDesignFee(rates: Rates, input: FeeInput): FeeResult {
 }
 
 export function roundTo(v: number) {
-  const step = v >= 100000 ? 1000 : v >= 10000 ? 500 : 50
+  const step = v >= 1_000_000 ? 10_000 : v >= 100_000 ? 1000 : v >= 10_000 ? 500 : 50
   return Math.round(v / step) * step
 }
 

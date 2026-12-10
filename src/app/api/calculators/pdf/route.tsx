@@ -5,9 +5,9 @@ import { disciplineByCode } from '@/content/disciplines'
 import { tr } from '@/content/types'
 import { hasLocale } from 'next-intl'
 import { routing } from '@/i18n/routing'
-import { estimateDesignFee, formatMoney } from '@/lib/calculators/estimate'
+import { estimateConstruction, estimateDesignFee, formatMoney } from '@/lib/calculators/estimate'
 import { getRates } from '@/lib/calculators/getRates'
-import { parseFeeQuery } from '@/lib/calculators/params'
+import { parseCostQuery, parseFeeQuery } from '@/lib/calculators/params'
 import { EstimatePdf, type EstimatePdfProps } from '@/lib/pdf/EstimatePdf'
 import { clientIp, rateLimit } from '@/lib/server/rateLimit'
 import { site } from '@/lib/site'
@@ -63,6 +63,32 @@ export async function GET(req: Request) {
       })),
       notesTitle: t('feeCalc.includedTitle'),
       notes: t.raw(`feeCalc.includes.${input.scope}`) as string[],
+    }
+  } else if (kind === 'cost') {
+    const input = parseCostQuery(q)
+    const r = estimateConstruction(rates, input)
+    doc = {
+      ...base,
+      title: t('costCalc.pdfTitle'),
+      inputs: [
+        { label: t('projectType'), value: t(`types.${input.type}`) },
+        { label: t('area'), value: `${input.area.toLocaleString('en')} m²` },
+        { label: t('location'), value: t(`locations.${input.location}`) },
+        { label: t('spec'), value: t(`specs.${input.spec}`) },
+        { label: t('disciplines'), value: input.disciplines.join(', ') },
+      ],
+      totalLabel: t('costRange'),
+      total: `${money(r.total.low)} – ${money(r.total.high)}`,
+      perM2: `${money(r.perM2.low)} – ${money(r.perM2.high)} ${t('perM2')}`,
+      breakdown: r.byDiscipline.map((d) => ({
+        code: d.code,
+        label: `${tr(disciplineByCode[d.code].name, locale)} · ${Math.round(d.share * 100)}%`,
+        color: disciplineByCode[d.code].color,
+        share: d.share,
+        value: `${money(d.range.low)} – ${money(d.range.high)}`,
+      })),
+      notesTitle: t('costCalc.excludedTitle'),
+      notes: t.raw('costCalc.excluded') as string[],
     }
   } else {
     return NextResponse.json({ ok: false, error: 'unknown' }, { status: 404 })

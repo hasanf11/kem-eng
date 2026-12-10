@@ -4,9 +4,9 @@ import { StartProjectForm } from '@/components/forms/StartProjectForm'
 import { Icon } from '@/components/ui/Icon'
 import { PageHero } from '@/components/ui/PageHero'
 import { resolveLocale, type LocaleParams } from '@/i18n/params'
-import { estimateDesignFee, formatMoney } from '@/lib/calculators/estimate'
+import { estimateConstruction, estimateDesignFee, formatMoney } from '@/lib/calculators/estimate'
 import { getRates } from '@/lib/calculators/getRates'
-import { parseFeeQuery } from '@/lib/calculators/params'
+import { parseCostQuery, parseFeeQuery } from '@/lib/calculators/params'
 import type { StartProjectFormValues } from '@/lib/forms/schemas'
 import type { Locale } from '@/i18n/routing'
 import { pageMetadata } from '@/lib/metadata'
@@ -38,6 +38,18 @@ async function prefillFromCalculator(q: Record<string, string | string[] | undef
       services,
       stage: i.scope === 'concept' ? 'idea' : 'concept',
       description: t('prefill.fee', { scope: t(`scopes.${i.scope}`), range: `${money(r.total.low)} – ${money(r.total.high)}` }),
+    }
+  }
+  if (q.from === 'cost') {
+    const i = parseCostQuery(q)
+    const r = estimateConstruction(rates, i)
+    return {
+      type: i.type,
+      location: i.location,
+      area: i.area,
+      disciplines: i.disciplines,
+      services: ['design'],
+      description: t('prefill.cost', { spec: t(`specs.${i.spec}`), range: `${money(r.total.low)} – ${money(r.total.high)}` }),
     }
   }
   return undefined

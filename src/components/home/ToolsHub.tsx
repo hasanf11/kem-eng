@@ -53,9 +53,9 @@ export async function ToolsHub() {
                   </Link>
                 ),
                 cost: (
-                  <a href={whatsappUrl(t('hub.tabs.cost'))} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-teal-soft hover:text-white">
-                    {t('hub.talk')} →
-                  </a>
+                  <Link href="/tools/construction-cost-calculator" className="text-sm font-semibold text-teal-soft hover:text-white">
+                    {t('hub.fullCalc')} →
+                  </Link>
                 ),
               }}
             />

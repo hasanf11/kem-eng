@@ -26,7 +26,8 @@
     "startProjectPage": "Start a project",
     "services": "Services",
     "projects": "Projects",
-    "feeCalculator": "Design fee calculator"
+    "feeCalculator": "Design fee calculator",
+    "costCalculator": "Construction cost calculator"
   },
   "footer": {
     "tagline": "MEP engineering for buildings that work: designed, coordinated and commissioned by one team.",
@@ -224,7 +225,42 @@
     },
     "prefill": {
       "notice": "We filled in the details from your estimate. Check them, add anything we should know and send.",
-      "fee": "Design fee estimate from the website: {scope}, {range}. Please send a formal proposal."
+      "fee": "Design fee estimate from the website: {scope}, {range}. Please send a formal proposal.",
+      "cost": "MEP construction budget estimate from the website: {spec} specification, {range}. Please contact me about the design."
+    },
+    "costCalc": {
+      "meta": {
+        "title": "MEP construction cost calculator",
+        "description": "Estimate the MEP supply and installation budget for your building in Lebanon, the Gulf or Africa, split by discipline."
+      },
+      "eyebrow": "Construction cost calculator",
+      "title": "Budget the MEP works before the first drawing.",
+      "lead": "An early budget for MEP supply and installation: HVAC, plumbing, firefighting, electrical, low current, BMS and special systems. Use it to plan financing and compare offers.",
+      "specText": {
+        "standard": "Reliable systems, local and regional brands, code-compliant finishes.",
+        "premium": "Higher-efficiency plant, European brands, more automation.",
+        "luxury": "Top-end equipment, full redundancy, smart controls throughout."
+      },
+      "includedTitle": "Included",
+      "included": [
+        "MEP equipment supply",
+        "Installation and testing",
+        "Typical contractor overheads"
+      ],
+      "excludedTitle": "Not included",
+      "excluded": [
+        "Civil works and finishes",
+        "Utility connection fees",
+        "Design fees and VAT"
+      ],
+      "whatsappText": "Hello KEM, I used the construction cost calculator: {type}, {area} m². MEP budget: {range}. I'd like to discuss the project.",
+      "howTitle": "How the estimate works",
+      "how": [
+        "Typical MEP supply and installation rates per m² for your type of building.",
+        "Adjusted for the location and the specification level you choose.",
+        "Split by discipline the way MEP budgets usually divide for that building type."
+      ],
+      "pdfTitle": "MEP construction cost estimate"
     }
   },
   "hub": {
