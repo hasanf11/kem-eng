@@ -27,7 +27,8 @@
     "services": "Services",
     "projects": "Projects",
     "feeCalculator": "Design fee calculator",
-    "costCalculator": "Construction cost calculator"
+    "costCalculator": "Construction cost calculator",
+    "checkDesign": "Check My Design"
   },
   "footer": {
     "tagline": "MEP engineering for buildings that work: designed, coordinated and commissioned by one team.",
@@ -365,6 +366,10 @@
       "start-project": {
         "title": "Thank you. Your project request is with KEM.",
         "lead": "A KEM engineer will review your project and reply within one working day with next steps."
+      },
+      "check-design": {
+        "title": "Thank you. Your design review request is with KEM.",
+        "lead": "A KEM engineer will check your files and reply within one working day with the scope, fee and delivery date."
       }
     }
   },
@@ -650,6 +655,182 @@
       "ctaText": "Tell us about the building, its location and its stage. KEM will reply with a proposal for the MEP scope.",
       "allProjects": "All projects",
       "related": "Related projects"
+    }
+  },
+  "serviceForms": {
+    "sections": {
+      "project": "About the project",
+      "files": "Drawings and documents",
+      "contact": "Your details"
+    },
+    "files": "Upload files",
+    "ndaFirst": "I need KEM to sign an NDA before I share any files",
+    "ndaFirstNote": "No problem. Send the request without files: KEM will email you an NDA to sign, then a private upload link.",
+    "uploadsOff": "Online uploads are not available right now. Send the request and KEM will reply with a secure link, or email your files to {email}.",
+    "ndaAccept": "I accept the <link>upload confidentiality terms</link>: KEM keeps my files private and uses them only for this request.",
+    "submit": "Send the request",
+    "fields": {
+      "projectName": {
+        "label": "Project name"
+      },
+      "stage": {
+        "label": "Design stage",
+        "options": {
+          "concept": "Concept",
+          "schematic": "Schematic design",
+          "detailed": "Detailed design",
+          "tender": "Tender documents",
+          "construction": "Under construction",
+          "asBuilt": "Completed / as-built"
+        }
+      },
+      "disciplines": {
+        "label": "Disciplines to cover"
+      },
+      "packages": {
+        "label": "Tender packages",
+        "hint": "The MEP packages the bids cover."
+      },
+      "focus": {
+        "label": "What should the review focus on?",
+        "options": {
+          "compliance": "Code compliance (NFPA, ASHRAE, BS EN…)",
+          "sizing": "Equipment and network sizing",
+          "coordination": "Coordination and clashes",
+          "value": "Cost and value engineering",
+          "constructability": "Constructability",
+          "energy": "Energy efficiency"
+        }
+      },
+      "bidders": {
+        "label": "Number of bids",
+        "options": {
+          "2": "2",
+          "3": "3",
+          "4-5": "4 to 5",
+          "6+": "6 or more"
+        }
+      },
+      "scope": {
+        "label": "What do you need?",
+        "options": {
+          "technical": "Technical compliance check",
+          "commercial": "Commercial comparison",
+          "clarifications": "Clarification questions to bidders",
+          "recommendation": "Award recommendation",
+          "negotiation": "Support in negotiation"
+        }
+      },
+      "purpose": {
+        "label": "What is the report for?",
+        "options": {
+          "secondOpinion": "Second opinion on a design",
+          "financing": "Bank or investor financing",
+          "purchase": "Buying a building (due diligence)",
+          "dispute": "Dispute or claim",
+          "insurance": "Insurance",
+          "handover": "Handover and acceptance",
+          "other": "Other"
+        }
+      },
+      "coverage": {
+        "label": "What should the report cover?",
+        "options": {
+          "compliance": "Compliance with codes and contract",
+          "sizing": "Sizing and capacity",
+          "pricing": "Pricing and quantities",
+          "quality": "Installation quality",
+          "risks": "Risks and recommendations",
+          "siteVisit": "Site visit"
+        }
+      },
+      "consultant": {
+        "label": "Consultant or engineer of record",
+        "hint": "Who reviews and approves your submittals."
+      },
+      "items": {
+        "label": "What needs approval?",
+        "options": {
+          "materials": "Material submittals",
+          "shopDrawings": "Shop drawings",
+          "calculations": "Design calculations",
+          "methodStatements": "Method statements",
+          "samples": "Samples and mock-ups",
+          "asBuilt": "As-built drawings",
+          "omManuals": "O&M manuals"
+        }
+      },
+      "currentCode": {
+        "label": "Latest consultant response",
+        "options": {
+          "none": "Not submitted yet",
+          "B": "B · Approved as noted",
+          "C": "C · Revise and resubmit",
+          "D": "D · Rejected"
+        }
+      },
+      "count": {
+        "label": "Number of submittals"
+      },
+      "deadline": {
+        "label": "Deadline"
+      },
+      "message": {
+        "label": "Anything else KEM should know?"
+      }
+    }
+  },
+  "servicePages": {
+    "common": {
+      "codeLabel": "Service {code}",
+      "how": "How it works",
+      "deliverables": "What you receive",
+      "confidential": {
+        "title": "Your files stay confidential",
+        "points": [
+          "Files go straight to private, encrypted storage: never to email or a public link.",
+          "Only the KEM engineers assigned to your request can open them.",
+          "They are used for this request only and deleted on request when it is closed.",
+          "KEM signs your NDA before you share anything, if you need one."
+        ]
+      },
+      "formTitle": "Send your request",
+      "formLead": "KEM replies within one working day with the scope, fee and delivery time.",
+      "questions": "Questions first?",
+      "otherServices": "Other client services"
+    },
+    "checkDesign": {
+      "meta": {
+        "title": "Check My Design: independent MEP design review",
+        "description": "Upload your MEP drawings under NDA. KEM reviews compliance, sizing and coordination and returns clear, prioritised comments."
+      },
+      "eyebrow": "Check My Design",
+      "title": "A second pair of eyes on your MEP drawings.",
+      "lead": "Upload your DWG, PDF or Revit files under NDA. KEM's engineers check code compliance, sizing and coordination, and send back clear review points you can act on.",
+      "steps": [
+        {
+          "title": "Upload under NDA",
+          "text": "Send your drawings, calculations and specifications through a private upload link."
+        },
+        {
+          "title": "Fixed quote",
+          "text": "KEM confirms the scope, fee and delivery date before work starts."
+        },
+        {
+          "title": "Engineering review",
+          "text": "Discipline leads check every sheet against codes, the brief and good practice."
+        },
+        {
+          "title": "Review report",
+          "text": "You receive marked-up drawings and a comment sheet, ranked by priority."
+        }
+      ],
+      "deliverables": [
+        "Comment sheet ranked critical, major and minor",
+        "Marked-up PDF drawings",
+        "Code references for every point",
+        "A call with the reviewing engineers"
+      ]
     }
   }
 }

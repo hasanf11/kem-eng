@@ -5,10 +5,13 @@ import { clientIp, rateLimit } from '@/lib/server/rateLimit'
 import { recordSubmission } from '@/lib/server/submissions'
 import { verifyTurnstile } from '@/lib/server/turnstile'
 import { summarize } from '@/lib/forms/summaries'
+import { serviceFormKeys } from '@/lib/forms/serviceForms'
+import { serviceFormLive } from '@/lib/services'
 
 export async function POST(req: Request, { params }: { params: Promise<{ type: string }> }) {
   const { type } = await params
-  if (!(type in formSchemas)) return NextResponse.json({ ok: false, error: 'unknown' }, { status: 404 })
+  const isService = (serviceFormKeys as readonly string[]).includes(type)
+  if (!(type in formSchemas) || (isService && !serviceFormLive(type))) return NextResponse.json({ ok: false, error: 'unknown' }, { status: 404 })
 
   const ip = clientIp(req)
   const limit = rateLimit(`form:${ip}`, 6, 10 * 60 * 1000)
@@ -34,7 +37,9 @@ export async function POST(req: Request, { params }: { params: Promise<{ type: s
     return NextResponse.json({ ok: false, error: 'captcha' }, { status: 400 })
   }
 
-  if (formsRequiringFiles.includes(type as FormType) && storageConfigured() && !(data.files as unknown[] | undefined)?.length) {
+  // Service requests need files, unless the client asked for an NDA before sharing them.
+  const filesRequired = formsRequiringFiles.includes(type as FormType) || (isService && !data.ndaFirst)
+  if (filesRequired && storageConfigured() && !(data.files as unknown[] | undefined)?.length) {
     return NextResponse.json({ ok: false, error: 'invalid', issues: ['files'] }, { status: 400 })
   }
 

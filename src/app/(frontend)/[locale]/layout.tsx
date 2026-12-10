@@ -61,6 +61,7 @@ export default async function LocaleLayout({
     { title: tn('careers'), href: '/careers' },
     { title: tn('feeCalculator'), href: '/tools/design-fee-calculator' },
     { title: tn('costCalculator'), href: '/tools/construction-cost-calculator' },
+    { title: tn('checkDesign'), href: '/tools/check-my-design' },
     { title: tn('contact'), href: '/contact' },
   ])
 

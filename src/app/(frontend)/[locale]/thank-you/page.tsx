@@ -13,8 +13,8 @@ export default async function ThankYouPage({
 }: LocaleParams & { searchParams: Promise<{ type?: string; ref?: string }> }) {
   await resolveLocale(params)
   const { ref, type } = await searchParams
-  const variant = type === 'careers' || type === 'start-project' ? type : null
   const t = await getTranslations('thankYou')
+  const variant = type && /^[a-z-]{1,30}$/.test(type) && t.has(`types.${type}.title` as 'types.careers.title') ? (type as 'careers') : null
   return (
     <section className="grid-bg relative flex min-h-[85dvh] items-center pt-28">
       <div className="container-kem max-w-3xl">

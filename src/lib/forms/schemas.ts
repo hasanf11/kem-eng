@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { disciplines } from '@/content/disciplines'
 import { locations, projectTypes } from '@/lib/calculators/rates'
 import { uploadPathPattern } from '@/lib/uploads/config'
+import { type ServiceFormKey, serviceFormKeys, serviceSchema } from './serviceForms'
 
 /** Error messages are translation keys under `forms.errors`. */
 const text = (max = 200) => z.string().trim().min(1, 'required').max(max, 'tooLong')
@@ -94,10 +95,26 @@ export const careersSchema = z.object({
 })
 export type CareersInput = z.infer<typeof careersSchema>
 
+/** Contact block shared by the client service request forms. */
+const serviceContact = {
+  name: text(120),
+  company: optionalText(160),
+  role: optionalText(120),
+  email,
+  phone,
+  preferredContact: z.enum(contactMethods),
+  files: filesField.optional(),
+  consent: z.literal(true, { error: 'consent' }),
+  ...baseFields,
+}
+
+const serviceSchemas = Object.fromEntries(serviceFormKeys.map((k) => [k, serviceSchema(k, serviceContact)])) as Record<ServiceFormKey, ReturnType<typeof serviceSchema>>
+
 export const formSchemas = {
   contact: contactSchema,
   'start-project': startProjectSchema,
   careers: careersSchema,
+  ...serviceSchemas,
 } as const
 
 /** Forms that must include at least one uploaded file when storage is available. */

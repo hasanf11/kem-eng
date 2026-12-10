@@ -1,4 +1,5 @@
 import type { FormType } from './schemas'
+import { serviceForms, type ServiceFormKey } from './serviceForms'
 
 /** One-line title for a request, used in the admin list and email subjects. */
 export function summarize(type: FormType, f: Record<string, unknown>): string {
@@ -11,7 +12,9 @@ export function summarize(type: FormType, f: Record<string, unknown>): string {
       return `${String(f.projectName || f.type)} · ${String(f.city || f.location)}${f.area ? ` · ${f.area} m²` : ''} · ${name}${company}`
     case 'careers':
       return `${name}: ${String(f.position)} (${String(f.experience)} yrs)`
-    default:
-      return `${name}${company}`
+    default: {
+      const def = serviceForms[type as ServiceFormKey]
+      return def ? `${def.code} · ${String(f[def.summaryField] ?? '')} · ${name}${company}` : `${name}${company}`
+    }
   }
 }

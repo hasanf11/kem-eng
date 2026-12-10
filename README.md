@@ -51,6 +51,18 @@ Never copy keys or data from one environment to the other.
 
    In development, Payload creates and updates the database tables automatically.
 
+## File storage (Supabase)
+
+Each environment's Supabase project needs two Storage buckets:
+
+| Bucket | Access | Used for |
+| --- | --- | --- |
+| `uploads` (or the name in `SUPABASE_UPLOADS_BUCKET`) | **Private** | CVs, project briefs and client drawings. Browsers upload directly with signed URLs; KEM gets time-limited download links. |
+| `media` (or the name in `S3_BUCKET`) | Public | Images managed in the admin (projects, pages). |
+
+Set the private bucket's file size limit to at least **500 MB** (Storage › Bucket settings, and the project-wide upload limit under Storage settings), since design review uploads accept files up to that size.
+The S3 keys for the media bucket are created under Project settings › Storage › S3 access keys.
+
 ## Database migrations
 
 Production does not change the database schema automatically. After changing a Payload collection:

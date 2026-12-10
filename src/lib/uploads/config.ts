@@ -1,5 +1,5 @@
 /** What each upload form accepts. Shared by the browser and the server. */
-export type UploadKind = 'cv' | 'brief'
+export type UploadKind = 'cv' | 'brief' | 'design' | 'tender' | 'report' | 'submittals'
 
 export type UploadRule = {
   extensions: string[]
@@ -10,6 +10,10 @@ export type UploadRule = {
 export const uploadRules: Record<UploadKind, UploadRule> = {
   cv: { extensions: ['pdf', 'doc', 'docx'], maxFileMb: 10, maxFiles: 2 },
   brief: { extensions: ['pdf', 'dwg', 'dxf', 'zip', 'jpg', 'jpeg', 'png', 'docx', 'xlsx'], maxFileMb: 100, maxFiles: 10 },
+  design: { extensions: ['pdf', 'dwg', 'dxf', 'rvt', 'ifc', 'nwd', 'nwc', 'zip', 'xlsx', 'docx'], maxFileMb: 500, maxFiles: 20 },
+  tender: { extensions: ['pdf', 'xlsx', 'xls', 'docx', 'doc', 'dwg', 'zip'], maxFileMb: 200, maxFiles: 20 },
+  report: { extensions: ['pdf', 'dwg', 'dxf', 'rvt', 'ifc', 'xlsx', 'docx', 'jpg', 'jpeg', 'png', 'zip'], maxFileMb: 500, maxFiles: 20 },
+  submittals: { extensions: ['pdf', 'dwg', 'dxf', 'xlsx', 'docx', 'jpg', 'jpeg', 'png', 'zip'], maxFileMb: 200, maxFiles: 20 },
 }
 
 export function extensionOf(name: string) {

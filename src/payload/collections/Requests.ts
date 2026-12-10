@@ -4,6 +4,10 @@ export const requestTypes = [
   { label: 'Contact message', value: 'contact' },
   { label: 'Start a project', value: 'start-project' },
   { label: 'Job application', value: 'careers' },
+  { label: 'C3 · Check My Design', value: 'check-design' },
+  { label: 'C4 · Tender evaluation', value: 'tender' },
+  { label: 'C5 · Independent engineering report', value: 'report' },
+  { label: 'C6 · Submittals & approval', value: 'submittals' },
 ] as const
 
 /** Everything visitors send through the website. Created by the site only. */
