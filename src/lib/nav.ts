@@ -2,7 +2,7 @@
  * Main menu and footer links.
  * A link is listed once its page is live.
  */
-export type NavKey = 'home' | 'about' | 'contact'
+export type NavKey = 'home' | 'about' | 'contact' | 'careers' | 'startProjectPage'
 
 export type NavItem = { key: NavKey; href: string }
 
@@ -17,6 +17,8 @@ export const footerNav: { group: 'company' | 'services' | 'tools'; items: NavIte
     items: [
       { key: 'home', href: '/' },
       { key: 'about', href: '/about' },
+      { key: 'careers', href: '/careers' },
+      { key: 'startProjectPage', href: '/start-project' },
       { key: 'contact', href: '/contact' },
     ],
   },

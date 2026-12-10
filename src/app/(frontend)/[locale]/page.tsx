@@ -12,7 +12,7 @@ export default async function HomePage({ params }: LocaleParams) {
 
   const actions = (
     <div className="flex flex-wrap gap-3">
-      <ButtonLink href="/contact">
+      <ButtonLink href="/start-project">
         {t('ctaPrimary')} <Icon name="arrow" className="h-4 w-4 rtl:rotate-180" />
       </ButtonLink>
       <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className={buttonClass('outline')}>

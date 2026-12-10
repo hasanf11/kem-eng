@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
-import { formSchemas, type FormType } from '@/lib/forms/schemas'
+import { formSchemas, formsRequiringFiles, type FormType } from '@/lib/forms/schemas'
+import { storageConfigured } from '@/lib/server/storage'
 import { clientIp, rateLimit } from '@/lib/server/rateLimit'
 import { recordSubmission } from '@/lib/server/submissions'
 import { verifyTurnstile } from '@/lib/server/turnstile'
@@ -31,6 +32,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ type: s
 
   if (!(await verifyTurnstile(data.turnstileToken, ip))) {
     return NextResponse.json({ ok: false, error: 'captcha' }, { status: 400 })
+  }
+
+  if (formsRequiringFiles.includes(type as FormType) && storageConfigured() && !(data.files as unknown[] | undefined)?.length) {
+    return NextResponse.json({ ok: false, error: 'invalid', issues: ['files'] }, { status: 400 })
   }
 
   const { turnstileToken: _t, website: _w, locale, consent: _c, ndaAccepted: _n, files, ...fields } = data

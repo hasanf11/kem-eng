@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 import { type ComponentProps, forwardRef, type ReactNode, useId } from 'react'
-import type { FieldError } from 'react-hook-form'
+type FieldError = { message?: string }
 import { cn } from '@/lib/cn'
 
 const control =

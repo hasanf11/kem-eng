@@ -12,7 +12,8 @@ export default async function ThankYouPage({
   searchParams,
 }: LocaleParams & { searchParams: Promise<{ type?: string; ref?: string }> }) {
   await resolveLocale(params)
-  const { ref } = await searchParams
+  const { ref, type } = await searchParams
+  const variant = type === 'careers' || type === 'start-project' ? type : null
   const t = await getTranslations('thankYou')
   return (
     <section className="grid-bg relative flex min-h-[85dvh] items-center pt-28">
@@ -21,8 +22,8 @@ export default async function ThankYouPage({
           <Icon name="check" className="h-7 w-7" />
         </span>
         <p className="eyebrow mt-8">{t('eyebrow')}</p>
-        <h1 className="heading-lg mt-4">{t('title')}</h1>
-        <p className="lead mt-5">{t('lead')}</p>
+        <h1 className="heading-lg mt-4">{variant ? t(`types.${variant}.title`) : t('title')}</h1>
+        <p className="lead mt-5">{variant ? t(`types.${variant}.lead`) : t('lead')}</p>
         {ref && /^[\w-]{1,40}$/.test(ref) && (
           <p className="mt-4 font-mono text-sm text-teal-soft" dir="ltr">
             {t('ref', { ref })}

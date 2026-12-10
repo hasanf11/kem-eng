@@ -125,7 +125,7 @@ export interface UserAuthOperations {
  */
 export interface Request {
   id: number;
-  type: 'contact';
+  type: 'contact' | 'start-project' | 'careers';
   status: 'new' | 'review' | 'quoted' | 'progress' | 'done' | 'closed';
   summary: string;
   name?: string | null;

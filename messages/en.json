@@ -21,7 +21,9 @@
     "about": "About",
     "contact": "Contact",
     "startProject": "Start a project",
-    "clientPortal": "Client portal"
+    "clientPortal": "Client portal",
+    "careers": "Careers",
+    "startProjectPage": "Start a project"
   },
   "footer": {
     "tagline": "MEP engineering for buildings that work: designed, coordinated and commissioned by one team.",
@@ -37,7 +39,7 @@
     "eyebrow": "MEP engineering consultants · Beirut",
     "title": "Engineering the systems that bring buildings to life.",
     "lead": "HVAC, plumbing, firefighting, electrical, low current, BMS and special systems, designed and coordinated by one team across Lebanon, Africa and the Gulf.",
-    "ctaPrimary": "Talk to KEM",
+    "ctaPrimary": "Start a project",
     "ctaSecondary": "WhatsApp us",
     "stats": {
       "years": "Years of experience",
@@ -251,7 +253,17 @@
     "lead": "A KEM engineer will reply within one working day. A confirmation has been sent to your email.",
     "ref": "Reference: {ref}",
     "home": "Back to the homepage",
-    "whatsapp": "Urgent? WhatsApp us"
+    "whatsapp": "Urgent? WhatsApp us",
+    "types": {
+      "careers": {
+        "title": "Thank you. Your application is with KEM.",
+        "lead": "Our team reviews every application. If your profile matches an opening, we will contact you to arrange an interview."
+      },
+      "start-project": {
+        "title": "Thank you. Your project request is with KEM.",
+        "lead": "A KEM engineer will review your project and reply within one working day with next steps."
+      }
+    }
   },
   "about": {
     "meta": {
@@ -343,5 +355,120 @@
       "load": "Show map",
       "open": "Open in Google Maps"
     }
+  },
+  "uploads": {
+    "drop": "Drop files here or click to choose",
+    "hint": "{types} · up to {max} MB each · max {count} files",
+    "tooMany": "You can add up to {max} files.",
+    "type": "{name}: this file type is not accepted ({types}).",
+    "size": "{name}: the file is larger than {max} MB.",
+    "unavailable": "Uploads are not available right now. Send your files to KEM by email or WhatsApp.",
+    "failed": "The upload failed. Please try again.",
+    "error": "Failed",
+    "remove": "Remove {name}"
+  },
+  "startProject": {
+    "meta": {
+      "title": "Start a project",
+      "description": "Tell KEM Engineering about your project and get a reply within one working day."
+    },
+    "eyebrow": "Start a project",
+    "title": "Tell us what you are building.",
+    "lead": "Three short steps. A KEM engineer reviews every request and replies within one working day with next steps and, where possible, a fee proposal.",
+    "steps": {
+      "project": "Project",
+      "services": "Scope",
+      "contact": "Your details"
+    },
+    "next": "Continue",
+    "back": "Back",
+    "submit": "Send project request",
+    "projectName": "Project name",
+    "city": "City / area",
+    "floors": "Number of floors",
+    "stage": "Where is the project now?",
+    "stages": {
+      "idea": "Idea / feasibility",
+      "concept": "Concept design",
+      "design": "Detailed design",
+      "tender": "Tender",
+      "construction": "Under construction",
+      "operation": "Existing building"
+    },
+    "services": "Which services do you need?",
+    "serviceOptions": {
+      "design": "MEP design",
+      "bim": "BIM and shop drawings",
+      "boq": "BOQ and cost estimate",
+      "supervision": "Site supervision",
+      "commissioning": "Testing and commissioning",
+      "review": "Design review / second opinion",
+      "tender": "Tender evaluation",
+      "submittals": "Submittals and approvals"
+    },
+    "disciplinesHint": "Choose all that apply.",
+    "budget": "Approximate construction budget",
+    "startDate": "Expected start",
+    "description": "Describe the project",
+    "descriptionHint": "Use, size, special requirements, anything we should know.",
+    "files": "Drawings or brief",
+    "role": "Your role",
+    "preferredContact": "Preferred contact",
+    "contactMethods": {
+      "whatsapp": "WhatsApp",
+      "email": "Email",
+      "phone": "Phone call"
+    },
+    "summary": "Summary"
+  },
+  "careers": {
+    "meta": {
+      "title": "Careers",
+      "description": "Join KEM Engineering's MEP team in Beirut: design engineers, BIM coordinators and site engineers."
+    },
+    "eyebrow": "Careers at KEM",
+    "title": "Engineer buildings that work.",
+    "lead": "We are a focused MEP team that designs, coordinates and commissions projects across Lebanon, Africa and the Gulf. If you care about doing engineering properly, we would like to hear from you.",
+    "why": {
+      "title": "Why KEM",
+      "w1": {
+        "title": "Real engineering",
+        "text": "Calculations, coordination and site work on every project, not only drafting."
+      },
+      "w2": {
+        "title": "All 8 disciplines",
+        "text": "Work alongside HVAC, plumbing, fire, electrical, ELV, BMS and special systems engineers."
+      },
+      "w3": {
+        "title": "BIM first",
+        "text": "Revit MEP, clash detection and shop drawings are part of daily work."
+      },
+      "w4": {
+        "title": "Regional projects",
+        "text": "Lebanon, Africa and the Gulf: different codes, climates and clients."
+      }
+    },
+    "openings": "Open positions",
+    "noOpenings": "No open positions right now. Send an open application below.",
+    "apply": "Apply",
+    "formTitle": "Apply to KEM",
+    "position": "Position",
+    "openApplication": "Open application",
+    "discipline": "Main discipline",
+    "otherDiscipline": "Other",
+    "experience": "Years of experience",
+    "experienceOptions": {
+      "0-2": "0 to 2 years",
+      "3-5": "3 to 5 years",
+      "6-10": "6 to 10 years",
+      "10+": "More than 10 years"
+    },
+    "linkedin": "LinkedIn profile",
+    "coverLetter": "Message",
+    "cv": "CV",
+    "cvMissingUploads": "Uploads are not available right now: send your CV to {email} and mention this application.",
+    "submit": "Send application",
+    "fullTime": "Full-time",
+    "location": "Beirut"
   }
 }

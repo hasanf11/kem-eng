@@ -3,7 +3,9 @@ import { createHash } from 'crypto'
 import { getTranslations } from 'next-intl/server'
 import { routing, type Locale } from '@/i18n/routing'
 import { emailLayout, escapeHtml, fieldsTable, kemInbox, sendEmail } from './email'
+import { requestTypes } from '@/payload/collections/Requests'
 import { getPayloadClient } from './payload'
+import { signedDownloadUrl } from './storage'
 
 export type StoredFile = { name: string; path: string; size: number }
 
@@ -32,7 +34,7 @@ export async function recordSubmission(sub: Submission): Promise<{ id: string | 
       collection: 'requests',
       overrideAccess: true,
       data: {
-        type: sub.type as 'contact',
+        type: sub.type as (typeof requestTypes)[number]['value'],
         status: 'new',
         summary: sub.summary.slice(0, 250),
         name: sub.name,
@@ -52,9 +54,14 @@ export async function recordSubmission(sub: Submission): Promise<{ id: string | 
   const inbox = kemInbox()
   const ref = id ? `#${id}` : ''
   if (inbox) {
-    const fileList = sub.files?.length
-      ? `<p style="margin-top:16px;font-size:13px;color:#5b6b7a">${sub.files.length} file(s) uploaded. Open the request in the admin dashboard to download them.</p>`
-      : ''
+    let fileList = ''
+    if (sub.files?.length) {
+      const links = await Promise.all(sub.files.map(async (f) => ({ f, url: await signedDownloadUrl(f.path, 60 * 60 * 24 * 7, f.name) })))
+      fileList =
+        `<p style="margin-top:20px;font-size:14px;font-weight:600">Files (download links valid for 7 days, also available in the admin dashboard)</p><ul>` +
+        links.map(({ f, url }) => `<li style="font-size:13px">${url ? `<a href="${escapeHtml(url)}">${escapeHtml(f.name)}</a>` : escapeHtml(f.name)} (${Math.round(f.size / 1024)} KB)</li>`).join('') +
+        `</ul>`
+    }
     await sendEmail({
       to: inbox,
       replyTo: sub.email,

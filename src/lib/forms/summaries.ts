@@ -7,6 +7,10 @@ export function summarize(type: FormType, f: Record<string, unknown>): string {
   switch (type) {
     case 'contact':
       return `${name}${company}: ${String(f.topic ?? 'message')}`
+    case 'start-project':
+      return `${String(f.projectName || f.type)} · ${String(f.city || f.location)}${f.area ? ` · ${f.area} m²` : ''} · ${name}${company}`
+    case 'careers':
+      return `${name}: ${String(f.position)} (${String(f.experience)} yrs)`
     default:
       return `${name}${company}`
   }

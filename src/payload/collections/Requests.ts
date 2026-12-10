@@ -2,6 +2,8 @@ import type { CollectionConfig } from 'payload'
 
 export const requestTypes = [
   { label: 'Contact message', value: 'contact' },
+  { label: 'Start a project', value: 'start-project' },
+  { label: 'Job application', value: 'careers' },
 ] as const
 
 /** Everything visitors send through the website. Created by the site only. */
