@@ -73,14 +73,40 @@
           "short": "Façade",
           "eyebrow": "Envelope and services",
           "title": "The glass closes. The systems wait inside.",
-          "lead": "8 disciplines and 49 systems, sized, routed and coordinated around one building."
+          "lead": "Behind the glass, every duct, pipe and cable is already decided."
         },
-        "lit": {
+        "xray": {
+          "short": "X-ray",
+          "eyebrow": "8 disciplines · 49 systems",
+          "title": "See what the façade hides.",
+          "lead": "HVAC, plumbing, firefighting, electrical, low current, BMS, special systems and engineering services, each one designed by KEM and coded in our MEP Systems Schedule."
+        },
+        "clash": {
+          "short": "BIM",
+          "eyebrow": "BIM coordination",
+          "title": "Clashes found on screen, not on site.",
+          "lead": "KEM's BIM model checks every crossing before installation. Each clash is re-routed and signed off before a contractor cuts a single pipe."
+        },
+        "final": {
           "short": "Ready",
           "eyebrow": "Your project",
           "title": "Built to work from the first night.",
           "lead": "Tell us what you are building. KEM will take it from concept to commissioning."
         }
+      },
+      "legend": "MEP Systems Schedule",
+      "clashPanel": {
+        "title": "Clash detection · Level {floor}",
+        "items": {
+          "PL": "Water supply pipe × supply duct",
+          "FF": "Sprinkler main × supply duct",
+          "EL": "Cable tray × supply duct"
+        },
+        "detected": "Clash",
+        "rerouting": "Re-routing",
+        "resolved": "Resolved",
+        "summaryOpen": "{count} clashes open",
+        "summaryDone": "0 clashes · ready for site"
       }
     },
     "ctaExplore": "See what KEM does"

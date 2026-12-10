@@ -9,6 +9,8 @@ import { createSharedUniforms, skyMaterial } from './materials'
 import { useExperience } from './store'
 import { StreetLights } from './StreetLights'
 import { sampleCamera } from './timeline'
+import { Clash } from './Clash'
+import { Systems } from './Systems'
 import { Crane, Tower, type TowerUniforms } from './Tower'
 import { Traffic } from './Traffic'
 
@@ -82,7 +84,10 @@ export function Scene() {
   const towerUniforms = useMemo<TowerUniforms>(() => ({ uLit: { value: 0 }, uXray: { value: 0 } }), [])
 
   useFrame(() => {
-    towerUniforms.uLit.value = state.current.phases.lit
+    const ph = state.current.phases
+    towerUniforms.uLit.value = ph.lit
+    towerUniforms.uXray.value = ph.xray
+    uniforms.uFocus.value = ph.xray
   })
 
   return (
@@ -94,6 +99,8 @@ export function Scene() {
       <Traffic uniforms={uniforms} count={lite ? 60 : 180} />
       <Tower uniforms={uniforms} towerUniforms={towerUniforms} />
       <Crane />
+      <Systems />
+      <Clash />
       {!lite && (
         <EffectComposer multisampling={0}>
           <Bloom mipmapBlur intensity={0.9} luminanceThreshold={0.85} luminanceSmoothing={0.2} />

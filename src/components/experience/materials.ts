@@ -7,6 +7,8 @@ export function createSharedUniforms() {
     uTime: { value: 0 },
     uFogColor: { value: new THREE.Color('#1a1626') },
     uFogDensity: { value: 0.0032 },
+    /** Dims the surrounding city while the camera focuses on the tower. */
+    uFocus: { value: 0 },
   }
 }
 export type SharedUniforms = ReturnType<typeof createSharedUniforms>
@@ -90,6 +92,7 @@ export function buildingMaterial(u: SharedUniforms) {
       uniform float uTime;
       uniform vec3 uFogColor;
       uniform float uFogDensity;
+      uniform float uFocus;
       varying vec3 vWorld;
       varying vec3 vNormal;
       varying float vViewDepth;
@@ -124,6 +127,7 @@ export function buildingMaterial(u: SharedUniforms) {
           float beacon = step(0.93, vSeed) * step(0.5, sin(uTime * 3.0 + vSeed * 20.0)) * smoothstep(0.9, 0.3, length(vWorld.xz - vCenter));
           col += vec3(3.0, 0.1, 0.05) * beacon * uNight * step(0.5, n.y);
         }
+        col *= 1.0 - 0.7 * uFocus;
         ${fogChunk}
         gl_FragColor = vec4(col, 1.0);
       }
@@ -135,6 +139,7 @@ export function buildingMaterial(u: SharedUniforms) {
 export function glassMaterial(u: SharedUniforms, extra: { uLit: { value: number }; uXray: { value: number } }) {
   return new THREE.ShaderMaterial({
     transparent: true,
+    depthWrite: false,
     uniforms: { ...u, ...extra },
     vertexShader: /* glsl */ `
       varying vec3 vWorld;

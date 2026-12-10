@@ -4,20 +4,22 @@
  * named phases (each 0 to 1) so the story can be re-timed in one place.
  */
 
-export type ChapterId = 'dusk' | 'night' | 'build' | 'facade' | 'lit'
+export type ChapterId = 'dusk' | 'night' | 'build' | 'facade' | 'xray' | 'clash' | 'final'
 
 export type Chapter = { id: ChapterId; start: number; end: number }
 
 export const chapters: Chapter[] = [
-  { id: 'dusk', start: 0, end: 0.14 },
-  { id: 'night', start: 0.14, end: 0.3 },
-  { id: 'build', start: 0.3, end: 0.68 },
-  { id: 'facade', start: 0.68, end: 0.86 },
-  { id: 'lit', start: 0.86, end: 1 },
+  { id: 'dusk', start: 0, end: 0.1 },
+  { id: 'night', start: 0.1, end: 0.21 },
+  { id: 'build', start: 0.21, end: 0.47 },
+  { id: 'facade', start: 0.47, end: 0.58 },
+  { id: 'xray', start: 0.58, end: 0.8 },
+  { id: 'clash', start: 0.8, end: 0.91 },
+  { id: 'final', start: 0.91, end: 1 },
 ]
 
 /** Scroll height of the whole sequence, in viewport heights. */
-export const SCROLL_LENGTH_VH = 900
+export const SCROLL_LENGTH_VH = 1300
 
 export function clamp01(v: number) {
   return Math.min(1, Math.max(0, v))
@@ -42,16 +44,27 @@ export type Phases = {
   build: number
   /** glass façade closing, bottom to top */
   facade: number
+  /** X-ray view of the building services */
+  xray: number
+  /** disciplines lighting up one after another, 0 to 1 across all 8 */
+  reveal: number
+  /** BIM clash detection: 0-0.45 detected, 0.45-0.7 re-routed, 0.7-1 resolved */
+  clash: number
   /** finished tower lighting */
   lit: number
 }
 
 export function getPhases(p: number): Phases {
+  const xrayIn = smooth(range(p, 0.585, 0.615))
+  const xrayOut = smooth(range(p, 0.91, 0.945))
   return {
-    night: smooth(range(p, 0.06, 0.28)),
-    build: range(p, 0.31, 0.66),
-    facade: smooth(range(p, 0.69, 0.84)),
-    lit: smooth(range(p, 0.86, 0.96)),
+    night: smooth(range(p, 0.04, 0.19)),
+    build: range(p, 0.22, 0.455),
+    facade: smooth(range(p, 0.48, 0.565)),
+    xray: xrayIn * (1 - xrayOut),
+    reveal: range(p, 0.6, 0.78),
+    clash: range(p, 0.81, 0.9),
+    lit: smooth(range(p, 0.93, 0.98)),
   }
 }
 
@@ -66,16 +79,23 @@ export type CameraKey = { p: number; pos: Vec3; target: Vec3 }
 /** Camera path: position and look-at target at points along the scroll. */
 export const cameraKeys: CameraKey[] = [
   { p: 0, pos: [210, 120, 250], target: [0, 14, 0] },
-  { p: 0.12, pos: [130, 60, 170], target: [0, 10, 0] },
-  { p: 0.2, pos: [62, 3.5, 118], target: [58, 5, 20] },
-  { p: 0.27, pos: [24, 5, 92], target: [0, 12, 0] },
-  { p: 0.38, pos: [46, 26, 70], target: [0, 16, 0] },
-  { p: 0.5, pos: [6, 40, 84], target: [2, 30, 0] },
-  { p: 0.62, pos: [-50, 62, 62], target: [0, 44, 0] },
-  { p: 0.72, pos: [-30, 26, 58], target: [0, 30, 0] },
-  { p: 0.84, pos: [34, 52, 60], target: [0, 46, 0] },
-  { p: 0.94, pos: [120, 60, 160], target: [0, 36, 0] },
-  { p: 1, pos: [140, 66, 185], target: [0, 36, 0] },
+  { p: 0.08, pos: [130, 60, 170], target: [0, 10, 0] },
+  { p: 0.14, pos: [62, 3.5, 118], target: [58, 5, 20] },
+  { p: 0.2, pos: [24, 5, 92], target: [0, 12, 0] },
+  { p: 0.28, pos: [46, 26, 70], target: [0, 16, 0] },
+  { p: 0.37, pos: [6, 40, 84], target: [2, 30, 0] },
+  { p: 0.45, pos: [-50, 62, 62], target: [0, 44, 0] },
+  { p: 0.51, pos: [-30, 26, 58], target: [0, 30, 0] },
+  { p: 0.57, pos: [34, 52, 60], target: [0, 46, 0] },
+  { p: 0.62, pos: [-46, 44, 62], target: [0, 38, 0] },
+  { p: 0.67, pos: [34, 92, 44], target: [0, 72, 0] },
+  { p: 0.72, pos: [-16, 64, 40], target: [0, 50, 0] },
+  { p: 0.76, pos: [42, 16, 42], target: [-2, 8, 0] },
+  { p: 0.8, pos: [30, 42, 40], target: [0, 36, 2] },
+  { p: 0.84, pos: [12, 42, 26], target: [0.5, 36.4, 4] },
+  { p: 0.9, pos: [-9, 40, 24], target: [0.5, 36.4, 4] },
+  { p: 0.95, pos: [90, 46, 130], target: [0, 38, 0] },
+  { p: 1, pos: [150, 70, 195], target: [0, 38, 0] },
 ]
 
 export function sampleCamera(p: number): { pos: Vec3; target: Vec3 } {

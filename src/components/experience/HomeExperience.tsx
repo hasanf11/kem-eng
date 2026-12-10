@@ -3,11 +3,15 @@
 import { Canvas, useFrame } from '@react-three/fiber'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { type ReactNode, Suspense, useEffect, useRef, useState } from 'react'
 import { scrollToY } from '@/components/providers/SmoothScroll'
 import { cn } from '@/lib/cn'
+import { CLASH_FLOOR } from './Clash'
 import { Scene } from './Scene'
+import { disciplineReveal } from './Systems'
+import { disciplines } from '@/content/disciplines'
+import { tr } from '@/content/types'
 import { type ExperienceState, ExperienceContext, useExperience } from './store'
 import { activeChapter, type ChapterId, chapters, getPhases, SCROLL_LENGTH_VH } from './timeline'
 
@@ -40,6 +44,7 @@ type Props = {
 
 export function HomeExperience({ fallback, finale }: Props) {
   const t = useTranslations('home.experience')
+  const locale = useLocale()
   const section = useRef<HTMLElement>(null)
   const target = useRef(0)
   const [chapter, setChapter] = useState<ChapterId>('dusk')
@@ -85,6 +90,8 @@ export function HomeExperience({ fallback, finale }: Props) {
     scrollToY(top + span * (c.start + 0.02 + (c.end - c.start) * 0.35))
   }
 
+  const phases = getPhases(progress)
+
   if (ready === 'none') return <>{fallback}</>
 
   return (
@@ -122,7 +129,7 @@ export function HomeExperience({ fallback, finale }: Props) {
                 className={cn(
                   'absolute bottom-28 max-w-2xl transition-all duration-700 sm:bottom-24',
                   chapter === c.id ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-6 opacity-0',
-                  c.id === 'lit' && 'pointer-events-auto',
+                  c.id === 'final' && 'pointer-events-auto',
                 )}
               >
                 <p className="eyebrow">{t(`chapters.${c.id}.eyebrow`)}</p>
@@ -132,10 +139,69 @@ export function HomeExperience({ fallback, finale }: Props) {
                   <h2 className="heading-lg mt-4 text-white">{t(`chapters.${c.id}.title`)}</h2>
                 )}
                 <p className="lead mt-4 max-w-xl text-paper/80">{t(`chapters.${c.id}.lead`)}</p>
-                {c.id === 'lit' && <div className="mt-8">{finale}</div>}
+                {c.id === 'final' && <div className="mt-8">{finale}</div>}
               </div>
             ))}
           </div>
+        </div>
+
+        {/* X-ray legend */}
+        <div
+          aria-hidden={chapter !== 'xray'}
+          className={cn(
+            'pointer-events-none absolute end-4 top-24 z-10 w-56 rounded-2xl border border-white/10 bg-night/70 p-4 backdrop-blur-md transition-all duration-700 sm:end-20 sm:top-28',
+            chapter === 'xray' ? 'opacity-100' : 'translate-y-3 opacity-0',
+          )}
+        >
+          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-mist">{t('legend')}</p>
+          <ul className="mt-3 space-y-1.5">
+            {disciplines.map((d, i) => {
+              const on = disciplineReveal(i, phases.reveal) > 0.5
+              return (
+                <li key={d.code} className={cn('flex items-center gap-2 text-xs transition-opacity duration-500', on ? 'opacity-100' : 'opacity-30')}>
+                  <span className="h-2 w-2 rounded-full" style={{ background: d.color, boxShadow: on ? `0 0 10px ${d.color}` : undefined }} />
+                  <span className="w-6 font-mono text-[10px] font-bold" style={{ color: d.color }} dir="ltr">
+                    {d.code}
+                  </span>
+                  <span className="text-paper/90">{tr(d.name, locale)}</span>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+
+        {/* BIM clash panel */}
+        <div
+          aria-hidden={chapter !== 'clash'}
+          className={cn(
+            'pointer-events-none absolute end-4 top-24 z-10 w-72 rounded-2xl border border-white/10 bg-night/75 p-4 backdrop-blur-md transition-all duration-700 sm:end-20 sm:top-28',
+            chapter === 'clash' ? 'opacity-100' : 'translate-y-3 opacity-0',
+          )}
+        >
+          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-mist">{t('clashPanel.title', { floor: CLASH_FLOOR + 1 })}</p>
+          <ul className="mt-3 space-y-2">
+            {(['PL', 'FF', 'EL'] as const).map((code, i) => {
+              const status = phases.clash < 0.45 + i * 0.05 ? 'detected' : phases.clash < 0.7 + i * 0.03 ? 'rerouting' : 'resolved'
+              return (
+                <li key={code} className="flex items-center justify-between gap-3 text-xs">
+                  <span className="text-paper/90">{t(`clashPanel.items.${code}`)}</span>
+                  <span
+                    className={cn(
+                      'shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold',
+                      status === 'detected' && 'bg-red-500/20 text-red-300',
+                      status === 'rerouting' && 'bg-amber-400/20 text-amber-200',
+                      status === 'resolved' && 'bg-emerald-500/20 text-emerald-300',
+                    )}
+                  >
+                    {t(`clashPanel.${status}`)}
+                  </span>
+                </li>
+              )
+            })}
+          </ul>
+          <p className={cn('mt-3 border-t border-white/10 pt-3 text-xs font-semibold', phases.clash >= 0.76 ? 'text-emerald-300' : 'text-red-300')}>
+            {phases.clash >= 0.76 ? t('clashPanel.summaryDone') : t('clashPanel.summaryOpen', { count: 3 })}
+          </p>
         </div>
 
         {/* chapter navigation */}

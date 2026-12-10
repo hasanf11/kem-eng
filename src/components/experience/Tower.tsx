@@ -31,6 +31,8 @@ export function Tower({ uniforms, towerUniforms }: { uniforms: SharedUniforms; t
   const crown = useRef<THREE.Mesh>(null)
   const crownMat = useRef<THREE.MeshBasicMaterial>(null)
   const workLights = useRef<THREE.Mesh>(null)
+  const structure = useRef<THREE.MeshStandardMaterial[]>([])
+  const stripMat = useMemo(() => new THREE.MeshBasicMaterial({ toneMapped: false, transparent: true, opacity: 0 }), [])
 
   const glassMat = useMemo(() => glassMaterial(uniforms, towerUniforms), [uniforms, towerUniforms])
 
@@ -56,7 +58,18 @@ export function Tower({ uniforms, towerUniforms }: { uniforms: SharedUniforms; t
   )
 
   useFrame(() => {
-    const { build, facade } = state.current.phases
+    const { build, facade, xray } = state.current.phases
+    // X-ray: the structure turns translucent so the services show through
+    structure.current.forEach((mat) => {
+      mat.opacity = 1 - 0.88 * xray
+      mat.transparent = xray > 0.001
+      mat.depthWrite = xray < 0.5
+    })
+    {
+      const lit = towerUniforms.uLit.value
+      stripMat.color.setRGB(0.12 * 6, 0.64 * 6, 0.7 * 6)
+      stripMat.opacity = lit
+    }
     const { floorsDone, f } = craneCycle(build)
     const { m, q, p, s } = tmp
 
@@ -125,15 +138,15 @@ export function Tower({ uniforms, towerUniforms }: { uniforms: SharedUniforms; t
       </mesh>
       <mesh ref={core} position={[0, 0, 0]}>
         <boxGeometry args={[6, 1, 6]} />
-        <meshStandardMaterial color="#9aa3ad" roughness={0.85} />
+        <meshStandardMaterial ref={(m) => { if (m) structure.current[0] = m }} color="#9aa3ad" roughness={0.85} />
       </mesh>
       <instancedMesh ref={slabs} args={[undefined, undefined, FLOORS]} frustumCulled={false}>
         <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial color="#b7bec6" roughness={0.8} />
+        <meshStandardMaterial ref={(m) => { if (m) structure.current[1] = m }} color="#b7bec6" roughness={0.8} />
       </instancedMesh>
       <instancedMesh ref={columns} args={[undefined, undefined, FLOORS * COLUMNS]} frustumCulled={false}>
         <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial color="#8d959e" roughness={0.85} />
+        <meshStandardMaterial ref={(m) => { if (m) structure.current[2] = m }} color="#8d959e" roughness={0.85} />
       </instancedMesh>
       <instancedMesh ref={glass} args={[undefined, glassMat, FLOORS * 4]} frustumCulled={false}>
         <boxGeometry args={[1, 1, 1]} />
@@ -142,6 +155,14 @@ export function Tower({ uniforms, towerUniforms }: { uniforms: SharedUniforms; t
         <boxGeometry args={[TOWER_W - 1, 0.15, TOWER_W - 1]} />
         <meshBasicMaterial color={[2.2, 1.9, 1.4]} toneMapped={false} transparent opacity={0.25} />
       </mesh>
+      {/* corner light strips for the finished tower */}
+      {[-1, 1].flatMap((x) =>
+        [-1, 1].map((z) => (
+          <mesh key={`${x}${z}`} material={stripMat} position={[x * (TOWER_W / 2 + 0.25), (FLOORS * FLOOR_H) / 2, z * (TOWER_W / 2 + 0.25)]}>
+            <boxGeometry args={[0.2, FLOORS * FLOOR_H, 0.2]} />
+          </mesh>
+        )),
+      )}
       <mesh ref={crown}>
         <boxGeometry args={[TOWER_W + 0.6, 4, TOWER_W + 0.6]} />
         <meshBasicMaterial ref={crownMat} toneMapped={false} wireframe />
