@@ -98,7 +98,7 @@ Pages refresh straight away after either is saved.
 
 ## Interactive 3D case studies
 
-Up to three projects can carry an interactive 3D case study (`/projects/<slug>/3d`). In the admin, pick the case study in the project's sidebar ("Case study"). Each case study is an illustrative model defined in `src/content/caseStudies/`, with a guided tour of its systems, layer toggles per discipline, an x-ray slider and a section cut. Case studies are switched on in `liveCaseStudies` in `src/lib/nav.ts`.
+Up to three projects can carry an interactive 3D case study (`/projects/<slug>/3d`). In the admin, pick the case study in the project's sidebar ("Case study"). Each case study is an illustrative model defined in `src/content/caseStudies/`, with a guided tour of its systems, layer toggles per discipline, an x-ray slider and a section cut. Case studies are switched on in `liveCaseStudies` in `src/lib/nav.ts`. Three are included: a high-rise tower (`tower`), a hospital extension built beside a working hospital (`hospital`) and a beach resort with its own utility plants (`resort`).
 
 ## AI assistant ("Ask KEM")
 

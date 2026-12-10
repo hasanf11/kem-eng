@@ -22,7 +22,7 @@ function supportsWebGL() {
 }
 
 export function CaseStudyViewer({ id, title, backHref }: { id: CaseStudyId; title: string; backHref: string }) {
-  const spec = caseStudies[id]!
+  const spec = caseStudies[id]
   const t = useTranslations('caseStudy')
   const tn = useTranslations()
   const locale = useLocale()

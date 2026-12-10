@@ -5,7 +5,7 @@ export type CaseStudyId = 'tower' | 'hospital' | 'resort'
 export type Vec3 = [number, number, number]
 
 /** A solid part of the building (shell, podium, basement, roof). */
-export type Mass = { p: Vec3; s: Vec3; kind: 'shell' | 'basement' | 'roof' }
+export type Mass = { p: Vec3; s: Vec3; kind: 'shell' | 'basement' | 'roof' | 'existing' }
 
 /** One piece of MEP equipment in the model. Boxes use s as size; cylinders use s as [radius, height, radius]. */
 export type Element = { d: DisciplineCode; shape: 'box' | 'cyl'; p: Vec3; s: Vec3 }
@@ -27,11 +27,13 @@ export type CaseStudySpec = {
   id: CaseStudyId
   /** Floor-to-floor height and floor levels (y of each slab), used for slabs and the section cut. */
   floorHeight: number
-  levels: { y: number; w: number; d: number }[]
+  levels: { y: number; w: number; d: number; x?: number; z?: number }[]
   masses: Mass[]
   elements: Element[]
   stops: Stop[]
   /** Highest point of the model, for the section slider. */
   top: number
   bottom: number
+  /** Size of the site, for camera limits and the ground grid. Defaults to the model height. */
+  extent?: number
 }

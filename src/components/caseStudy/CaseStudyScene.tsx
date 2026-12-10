@@ -68,6 +68,7 @@ function Building({ spec, xray }: { spec: CaseStudySpec; xray: number }) {
       shell: new THREE.MeshPhysicalMaterial({ color: '#9fc6d1', roughness: 0.15, metalness: 0.1, transparent: true, clippingPlanes: [plane], side: THREE.DoubleSide }),
       basement: new THREE.MeshStandardMaterial({ color: '#2a3542', roughness: 0.9, transparent: true, clippingPlanes: [plane], side: THREE.DoubleSide }),
       roof: new THREE.MeshStandardMaterial({ color: '#4b5866', roughness: 0.8, transparent: true, clippingPlanes: [plane] }),
+      existing: new THREE.MeshStandardMaterial({ color: '#3a4552', roughness: 0.9, transparent: true, opacity: 0.85, clippingPlanes: [plane] }),
       slab: new THREE.MeshStandardMaterial({ color: '#6f7d8b', roughness: 0.85, transparent: true, clippingPlanes: [plane] }),
       edge: new THREE.LineBasicMaterial({ color: '#8fd6df', transparent: true, opacity: 0.35, clippingPlanes: [plane] }),
     }),
@@ -82,11 +83,12 @@ function Building({ spec, xray }: { spec: CaseStudySpec; xray: number }) {
     mats.roof.opacity = THREE.MathUtils.lerp(1, 0.2, xray)
     mats.slab.opacity = THREE.MathUtils.lerp(0.95, 0.25, xray)
     mats.slab.depthWrite = xray < 0.5
+    mats.existing.opacity = THREE.MathUtils.lerp(0.9, 0.35, xray)
   })
   useLayoutEffect(() => {
     const m = new THREE.Matrix4()
     spec.levels.forEach((l, i) => {
-      m.compose(new THREE.Vector3(0, l.y, 0), new THREE.Quaternion(), new THREE.Vector3(l.w, 0.25, l.d))
+      m.compose(new THREE.Vector3(l.x ?? 0, l.y, l.z ?? 0), new THREE.Quaternion(), new THREE.Vector3(l.w, 0.25, l.d))
       slabs.current?.setMatrixAt(i, m)
     })
     if (slabs.current) slabs.current.instanceMatrix.needsUpdate = true
@@ -181,7 +183,7 @@ export function CaseStudyScene({ spec, layers, xray, cut, stop, reduced, markers
     return out
   }, [spec])
   const focus = spec.stops[stop]?.d ?? null
-  const radius = Math.max(spec.top - spec.bottom, 60)
+  const radius = Math.max(spec.extent ?? spec.top - spec.bottom, 60)
 
   return (
     <>

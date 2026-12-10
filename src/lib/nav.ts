@@ -49,5 +49,5 @@ export const legalPagesLive = false
 export const projectLinksLive = true
 
 /** Interactive 3D case studies are linked once published. */
-export const liveCaseStudies: readonly string[] = ['tower']
+export const liveCaseStudies: readonly string[] = ['tower', 'hospital', 'resort']
 export const caseStudyLive = (id: string | null | undefined) => Boolean(id && liveCaseStudies.includes(id))
