@@ -1,10 +1,10 @@
 import { getTranslations } from 'next-intl/server'
 import { HomeExperience } from '@/components/experience/HomeExperience'
 import { ToolsHub } from '@/components/home/ToolsHub'
-import { buttonClass } from '@/components/ui/Button'
+import { ButtonLink, buttonClass } from '@/components/ui/Button'
 import { Icon } from '@/components/ui/Icon'
 import { resolveLocale, type LocaleParams } from '@/i18n/params'
-import { site, whatsappUrl } from '@/lib/site'
+import { whatsappUrl } from '@/lib/site'
 
 export default async function HomePage({ params }: LocaleParams) {
   await resolveLocale(params)
@@ -12,9 +12,9 @@ export default async function HomePage({ params }: LocaleParams) {
 
   const actions = (
     <div className="flex flex-wrap gap-3">
-      <a href={`mailto:${site.email}`} className={buttonClass('primary')}>
+      <ButtonLink href="/contact">
         {t('ctaPrimary')} <Icon name="arrow" className="h-4 w-4 rtl:rotate-180" />
-      </a>
+      </ButtonLink>
       <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className={buttonClass('outline')}>
         <Icon name="whatsapp" className="h-4 w-4" /> {t('ctaSecondary')}
       </a>

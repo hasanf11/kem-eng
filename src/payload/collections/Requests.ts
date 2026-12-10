@@ -1,0 +1,76 @@
+import type { CollectionConfig } from 'payload'
+
+export const requestTypes = [
+  { label: 'Contact message', value: 'contact' },
+] as const
+
+/** Everything visitors send through the website. Created by the site only. */
+export const Requests: CollectionConfig = {
+  slug: 'requests',
+  admin: {
+    group: 'Requests',
+    useAsTitle: 'summary',
+    defaultColumns: ['summary', 'type', 'name', 'status', 'createdAt'],
+    listSearchableFields: ['name', 'email', 'company', 'summary'],
+  },
+  access: {
+    create: () => false,
+    read: ({ req }) => Boolean(req.user),
+    update: ({ req }) => Boolean(req.user),
+    delete: ({ req }) => Boolean(req.user),
+  },
+  fields: [
+    {
+      type: 'row',
+      fields: [
+        { name: 'type', type: 'select', required: true, options: [...requestTypes], admin: { width: '50%' } },
+        {
+          name: 'status',
+          type: 'select',
+          required: true,
+          defaultValue: 'new',
+          admin: { width: '50%' },
+          options: [
+            { label: 'New', value: 'new' },
+            { label: 'In review', value: 'review' },
+            { label: 'Quoted', value: 'quoted' },
+            { label: 'In progress', value: 'progress' },
+            { label: 'Done', value: 'done' },
+            { label: 'Closed', value: 'closed' },
+          ],
+        },
+      ],
+    },
+    { name: 'summary', type: 'text', required: true },
+    {
+      type: 'row',
+      fields: [
+        { name: 'name', type: 'text', admin: { width: '33%' } },
+        { name: 'email', type: 'email', admin: { width: '33%' } },
+        { name: 'phone', type: 'text', admin: { width: '33%' } },
+      ],
+    },
+    { name: 'company', type: 'text' },
+    { name: 'message', type: 'textarea' },
+    { name: 'details', type: 'json', admin: { description: 'All fields as submitted.' } },
+    {
+      name: 'files',
+      type: 'array',
+      admin: { description: 'Files uploaded to private storage.' },
+      fields: [
+        { name: 'name', type: 'text' },
+        { name: 'path', type: 'text' },
+        { name: 'size', type: 'number' },
+      ],
+    },
+    {
+      type: 'row',
+      fields: [
+        { name: 'locale', type: 'text', admin: { width: '50%', readOnly: true } },
+        { name: 'ipHash', type: 'text', admin: { width: '50%', readOnly: true } },
+      ],
+    },
+    { name: 'internalNotes', type: 'textarea', admin: { description: 'Only visible to KEM staff.' } },
+  ],
+  timestamps: true,
+}

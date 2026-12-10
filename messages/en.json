@@ -198,5 +198,150 @@
       "text": "KEM clients follow progress by phase and discipline, download drawings and track submittals in one place.",
       "access": "Request access"
     }
+  },
+  "forms": {
+    "optional": "optional",
+    "name": "Full name",
+    "email": "Email",
+    "phone": "Phone / WhatsApp",
+    "company": "Company",
+    "topic": "What is it about?",
+    "message": "Message",
+    "topics": {
+      "project": "A new project",
+      "service": "A KEM service or tool",
+      "portal": "Client portal access",
+      "careers": "Careers",
+      "other": "Something else"
+    },
+    "consent": "I agree that KEM may use these details to answer my request, as described in the <link>Privacy Policy</link>.",
+    "send": "Send message",
+    "sending": "Sending…",
+    "whatsappFallback": "Message KEM on WhatsApp instead.",
+    "errors": {
+      "required": "This field is required.",
+      "email": "Enter a valid email address.",
+      "phone": "Use digits, spaces and + only.",
+      "tooLong": "This is too long.",
+      "consent": "Please accept to continue.",
+      "invalid": "Please check this field.",
+      "nda": "Please accept the confidentiality terms.",
+      "files": "Please add at least one file.",
+      "number": "Enter a number."
+    },
+    "submitErrors": {
+      "server": "Something went wrong and your message was not sent.",
+      "rateLimited": "Too many messages in a short time. Please try again in a few minutes.",
+      "captcha": "The spam check failed. Please try again.",
+      "invalid": "Some fields need attention."
+    }
+  },
+  "emails": {
+    "received": {
+      "subject": "KEM Engineering received your request",
+      "title": "Thank you, {name}",
+      "body": "We have received your request and a KEM engineer will reply within one working day. If it is urgent, reply to this email or message us on WhatsApp.",
+      "reference": "Your request: {summary}"
+    }
+  },
+  "thankYou": {
+    "meta": "Thank you",
+    "eyebrow": "Received",
+    "title": "Thank you. Your request is with KEM.",
+    "lead": "A KEM engineer will reply within one working day. A confirmation has been sent to your email.",
+    "ref": "Reference: {ref}",
+    "home": "Back to the homepage",
+    "whatsapp": "Urgent? WhatsApp us"
+  },
+  "about": {
+    "meta": {
+      "title": "About KEM",
+      "description": "KEM Engineering is an MEP engineering consultancy in Beirut with 19+ years of experience and 85+ projects in Lebanon, Africa and the Gulf."
+    },
+    "eyebrow": "About KEM Engineering",
+    "title": "One MEP team, from the first sketch to the last test.",
+    "lead": "KEM Engineering is an MEP engineering consultancy based in Beirut, Lebanon. For more than 19 years we have designed, coordinated and commissioned the systems that make buildings work, in Lebanon, Africa and the Gulf.",
+    "story": {
+      "title": "Why KEM",
+      "p1": "Mechanical, electrical and plumbing systems are a building's nervous system. They are also where most site delays, cost overruns and handover problems begin.",
+      "p2": "KEM was built to fix that. One team covers all 8 MEP disciplines, so HVAC, plumbing, fire, power, low current, BMS and special systems are designed together, coordinated in BIM and checked before anything reaches site.",
+      "p3": "Clients come to us for new designs, for independent second opinions, for tender evaluation and for help getting submittals approved."
+    },
+    "approach": {
+      "title": "How we work",
+      "steps": {
+        "s1": {
+          "title": "Understand",
+          "text": "Brief, site visit, codes and budget. We agree what the building must do before we size anything."
+        },
+        "s2": {
+          "title": "Design",
+          "text": "Calculations and drawings for all 8 disciplines, to ASHRAE, NFPA, BS EN and IEC."
+        },
+        "s3": {
+          "title": "Coordinate",
+          "text": "A single BIM model. Clashes are found on screen and solved before tender."
+        },
+        "s4": {
+          "title": "Deliver",
+          "text": "BOQs, tender support, shop drawings, submittals and site supervision."
+        },
+        "s5": {
+          "title": "Commission",
+          "text": "Testing, commissioning and handover, so the systems work from the first day."
+        }
+      }
+    },
+    "regions": {
+      "title": "Where we work",
+      "lebanon": "Lebanon",
+      "lebanonText": "Head office in Beirut. Residential, commercial, healthcare and hospitality projects.",
+      "africa": "Africa",
+      "africaText": "Design and site support for developers and contractors across the continent.",
+      "gulf": "Gulf",
+      "gulfText": "Design, BIM and shop drawings for projects in the GCC."
+    },
+    "values": {
+      "title": "What clients can expect",
+      "v1": {
+        "title": "Engineers, not only drawings",
+        "text": "Every system is calculated and justified, not copied from the last project."
+      },
+      "v2": {
+        "title": "On the client's side",
+        "text": "Our independent reports work only for the client. No supplier commissions."
+      },
+      "v3": {
+        "title": "Clear and on time",
+        "text": "Fixed scopes, regular progress updates and a portal to follow every phase."
+      }
+    },
+    "cta": {
+      "title": "Have a project in mind?",
+      "text": "Tell us about it. We reply within one working day.",
+      "button": "Contact KEM"
+    },
+    "systemsCount": "{count} systems"
+  },
+  "contact": {
+    "meta": {
+      "title": "Contact",
+      "description": "Contact KEM Engineering in Beirut by form, WhatsApp, email or phone."
+    },
+    "eyebrow": "Contact",
+    "title": "Let's talk about your building.",
+    "lead": "Send us a message, call, or WhatsApp. A KEM engineer replies within one working day.",
+    "formTitle": "Send a message",
+    "direct": "Direct contact",
+    "person": "Contact person",
+    "hours": "Office hours",
+    "hoursValue": "Monday to Friday, 8:30 to 17:30 (Beirut time)",
+    "whatsappCta": "Chat on WhatsApp",
+    "map": {
+      "title": "KEM Engineering location",
+      "notice": "The map is provided by Google and loads only if you ask for it.",
+      "load": "Show map",
+      "open": "Open in Google Maps"
+    }
   }
 }

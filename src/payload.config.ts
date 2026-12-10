@@ -5,6 +5,7 @@ import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
 import { Media } from './payload/collections/Media'
+import { Requests } from './payload/collections/Requests'
 import { Users } from './payload/collections/Users'
 
 const filename = fileURLToPath(import.meta.url)
@@ -17,7 +18,7 @@ export default buildConfig({
     meta: { titleSuffix: ' · KEM Admin' },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Users, Media],
+  collections: [Requests, Users, Media],
   globals: [],
   editor: lexicalEditor(),
   localization: {
