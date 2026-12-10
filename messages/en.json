@@ -28,7 +28,8 @@
     "projects": "Projects",
     "feeCalculator": "Design fee calculator",
     "costCalculator": "Construction cost calculator",
-    "checkDesign": "Check My Design"
+    "checkDesign": "Check My Design",
+    "tenderEvaluation": "Tender evaluation"
   },
   "footer": {
     "tagline": "MEP engineering for buildings that work: designed, coordinated and commissioned by one team.",
@@ -370,6 +371,10 @@
       "check-design": {
         "title": "Thank you. Your design review request is with KEM.",
         "lead": "A KEM engineer will check your files and reply within one working day with the scope, fee and delivery date."
+      },
+      "tender": {
+        "title": "Thank you. Your tender evaluation request is with KEM.",
+        "lead": "A KEM engineer will review the documents and reply within one working day with the fee and the report date."
       }
     }
   },
@@ -830,6 +835,40 @@
         "Marked-up PDF drawings",
         "Code references for every point",
         "A call with the reviewing engineers"
+      ]
+    },
+    "tender": {
+      "meta": {
+        "title": "MEP tender evaluation",
+        "description": "KEM compares MEP bids line by line: technical compliance, prices, quantities and exclusions, then recommends the best offer."
+      },
+      "eyebrow": "Tender evaluation",
+      "title": "Pick the right MEP contractor, not just the cheapest.",
+      "lead": "Send the tender documents and the bids you received. KEM checks each offer against the specification, levels the prices and tells you which bid gives the best value, and why.",
+      "steps": [
+        {
+          "title": "Share the tender",
+          "text": "Upload the tender drawings, specifications, BOQ and every bid you received."
+        },
+        {
+          "title": "Fixed quote",
+          "text": "KEM confirms the fee and the date of the evaluation report."
+        },
+        {
+          "title": "Technical and price check",
+          "text": "Each bid is checked for compliance, missing items, quantities and unit rates."
+        },
+        {
+          "title": "Recommendation",
+          "text": "You receive a levelled comparison and a clear award recommendation."
+        }
+      ],
+      "deliverables": [
+        "Technical compliance matrix for each bidder",
+        "Levelled price comparison against the BOQ",
+        "List of exclusions, deviations and risks",
+        "Clarification questions to send to bidders",
+        "Written award recommendation"
       ]
     }
   }
