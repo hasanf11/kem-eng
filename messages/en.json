@@ -1143,5 +1143,36 @@
       },
       "overdue": "Overdue"
     }
+  },
+  "assistant": {
+    "open": "Ask KEM",
+    "openLabel": "Open the KEM assistant",
+    "close": "Close the assistant",
+    "title": "Ask KEM",
+    "subtitle": "AI assistant for MEP questions",
+    "intro": "Hello! I can answer general MEP questions and help you find the right KEM service. What are you working on?",
+    "suggestions": {
+      "one": "What does an MEP design include?",
+      "two": "Which service fits a design review?",
+      "three": "How are submittals approved?"
+    },
+    "placeholder": "Type your question…",
+    "send": "Send",
+    "thinking": "Thinking…",
+    "clear": "New chat",
+    "disclaimer": "AI answers are general guidance, not engineering advice. A KEM engineer must check any design decision. Chats are not stored; do not share confidential details.",
+    "errors": {
+      "off": "The assistant is not available right now.",
+      "limit": "The assistant has reached its limit for this month.",
+      "rateLimited": "You have sent a lot of messages. Please wait a little and try again.",
+      "busy": "The assistant is busy right now. Please try again in a moment.",
+      "refused": "I can't help with that here.",
+      "failed": "Something went wrong.",
+      "invalid": "Please shorten your message and try again."
+    },
+    "fallback": "You can reach KEM directly:",
+    "whatsapp": "WhatsApp",
+    "contactForm": "Contact form",
+    "tooLong": "Messages are limited to {max} characters."
   }
 }

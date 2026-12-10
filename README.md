@@ -94,6 +94,16 @@ Where KEM's final content has not arrived, the site shows sample content marked 
 
 Pages refresh straight away after either is saved.
 
+## AI assistant ("Ask KEM")
+
+The assistant button appears on every page once `ANTHROPIC_API_KEY` is set (server only; the key never reaches the browser). It uses Claude Sonnet by default (`ANTHROPIC_MODEL` overrides it) and streams answers.
+
+- **Admin → Website → AI assistant**: switch it on or off, set the monthly spend limit, messages per visitor per day and extra facts it may share. The page shows this month's usage.
+- When the monthly limit is reached, or the assistant is off or busy, visitors are pointed to WhatsApp and the contact form.
+- Conversations are not stored. Only token totals per month are kept (Assistant usage).
+- Every answer carries a disclaimer: general guidance, not engineering advice.
+- Also set a spend limit on KEM's Anthropic Console account as a second safeguard.
+
 ## Staff roles
 
 | Role | Can do |

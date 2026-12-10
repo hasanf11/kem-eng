@@ -75,6 +75,7 @@ export interface Config {
     portfolio: Portfolio;
     users: User;
     media: Media;
+    'assistant-usage': AssistantUsage;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -98,6 +99,7 @@ export interface Config {
     portfolio: PortfolioSelect<false> | PortfolioSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    'assistant-usage': AssistantUsageSelect<false> | AssistantUsageSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -110,10 +112,12 @@ export interface Config {
   globals: {
     'site-settings': SiteSetting;
     'calculator-rates': CalculatorRate;
+    'assistant-settings': AssistantSetting;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     'calculator-rates': CalculatorRatesSelect<false> | CalculatorRatesSelect<true>;
+    'assistant-settings': AssistantSettingsSelect<false> | AssistantSettingsSelect<true>;
   };
   locale: 'en' | 'ar' | 'fr';
   widgets: {
@@ -498,6 +502,25 @@ export interface Media {
   };
 }
 /**
+ * Monthly totals for the AI assistant. Kept for budgeting; no conversation text is stored.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "assistant-usage".
+ */
+export interface AssistantUsage {
+  id: number;
+  /**
+   * YYYY-MM
+   */
+  month: string;
+  requests?: number | null;
+  inputTokens?: number | null;
+  outputTokens?: number | null;
+  costUsd?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -552,6 +575,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'assistant-usage';
+        value: number | AssistantUsage;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -869,6 +896,19 @@ export interface MediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "assistant-usage_select".
+ */
+export interface AssistantUsageSelect<T extends boolean = true> {
+  month?: T;
+  requests?: T;
+  inputTokens?: T;
+  outputTokens?: T;
+  costUsd?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -1082,6 +1122,27 @@ export interface CalculatorRate {
   createdAt?: string | null;
 }
 /**
+ * The website assistant answers general MEP questions and points visitors to KEM services. Conversations are not stored; only token usage is counted.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "assistant-settings".
+ */
+export interface AssistantSetting {
+  id: number;
+  enabled?: boolean | null;
+  /**
+   * When this month’s usage reaches the limit, visitors are pointed to WhatsApp and the contact form until the next month.
+   */
+  monthlyLimitUsd: number;
+  messagesPerVisitor: number;
+  /**
+   * Short facts the assistant may share, one per line: for example office hours, current services or areas covered. Do not add prices, client names or anything confidential.
+   */
+  notes?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings_select".
  */
@@ -1252,6 +1313,19 @@ export interface CalculatorRatesSelect<T extends boolean = true> {
       };
   minimumFee?: T;
   minimumFeePerM2?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "assistant-settings_select".
+ */
+export interface AssistantSettingsSelect<T extends boolean = true> {
+  enabled?: T;
+  monthlyLimitUsd?: T;
+  messagesPerVisitor?: T;
+  notes?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

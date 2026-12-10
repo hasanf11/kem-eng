@@ -4,12 +4,14 @@ import { notFound } from 'next/navigation'
 import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import type { ReactNode } from 'react'
+import { Assistant } from '@/components/assistant/Assistant'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
 import { SiteProvider } from '@/components/providers/SiteProvider'
 import { SmoothScroll } from '@/components/providers/SmoothScroll'
 import { isRtl, routing, type Locale } from '@/i18n/routing'
 import { buildSearchIndex } from '@/lib/content/searchIndex'
+import { assistantShown } from '@/lib/assistant/budget'
 import { getSite } from '@/lib/server/siteSettings'
 import { site } from '@/lib/site'
 import '../globals.css'
@@ -58,7 +60,7 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound()
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'common' })
-  const details = await getSite()
+  const [details, showAssistant] = await Promise.all([getSite(), assistantShown()])
   const tn = await getTranslations({ locale, namespace: 'nav' })
   const searchIndex = buildSearchIndex(locale, [
     { title: tn('services'), href: '/services' },
@@ -87,6 +89,7 @@ export default async function LocaleLayout({
           <Header searchIndex={searchIndex} />
           <main id="main">{children}</main>
           <Footer />
+          {showAssistant && <Assistant />}
           </SiteProvider>
         </NextIntlClientProvider>
       </body>

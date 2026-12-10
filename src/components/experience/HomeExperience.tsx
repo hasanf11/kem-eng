@@ -274,7 +274,8 @@ export function HomeExperience({ fallback, finale }: Props) {
 
         {/* progress and skip */}
         <div className="absolute inset-x-0 bottom-0 z-10">
-          <div className="container-kem flex items-center justify-between gap-4 pb-6">
+          {/* Leaves room for the assistant button in the corner when it is shown. */}
+          <div className="container-kem flex items-center justify-between gap-4 pb-6 [[data-assistant]_&]:pe-36 sm:[[data-assistant]_&]:pe-40">
             <div className="h-px flex-1 bg-white/10">
               <div className="h-px bg-teal-bright transition-[width] duration-150" style={{ width: `${progress * 100}%` }} />
             </div>

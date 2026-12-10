@@ -14,6 +14,8 @@ import { Portfolio } from './payload/collections/Portfolio'
 import { Requests } from './payload/collections/Requests'
 import { Submittals } from './payload/collections/Submittals'
 import { Users } from './payload/collections/Users'
+import { AssistantUsage } from './payload/collections/AssistantUsage'
+import { AssistantSettings } from './payload/globals/AssistantSettings'
 import { CalculatorRates } from './payload/globals/CalculatorRates'
 import { SiteSettings } from './payload/globals/SiteSettings'
 
@@ -33,8 +35,8 @@ export default buildConfig({
     },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Requests, Clients, ClientProjects, Submittals, ClientFiles, Portfolio, Users, Media],
-  globals: [SiteSettings, CalculatorRates],
+  collections: [Requests, Clients, ClientProjects, Submittals, ClientFiles, Portfolio, Users, Media, AssistantUsage],
+  globals: [SiteSettings, CalculatorRates, AssistantSettings],
   editor: lexicalEditor(),
   localization: {
     locales: [
