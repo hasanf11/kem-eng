@@ -96,6 +96,10 @@ Pages refresh straight away after either is saved.
 
 - **Academy** (Content group): paste the public link of a KEM Instagram reel or post (Share → Copy link), give it a title, discipline and topic, and publish. Videos play through Instagram's public embed only when a visitor presses play; no Instagram login or token is used. Until the first reel is published, the Academy shows sample topics marked as samples.
 
+## Interactive 3D case studies
+
+Up to three projects can carry an interactive 3D case study (`/projects/<slug>/3d`). In the admin, pick the case study in the project's sidebar ("Case study"). Each case study is an illustrative model defined in `src/content/caseStudies/`, with a guided tour of its systems, layer toggles per discipline, an x-ray slider and a section cut. Case studies are switched on in `liveCaseStudies` in `src/lib/nav.ts`.
+
 ## AI assistant ("Ask KEM")
 
 The assistant button appears on every page once `ANTHROPIC_API_KEY` is set (server only; the key never reaches the browser). It uses Claude Sonnet by default (`ANTHROPIC_MODEL` overrides it) and streams answers.

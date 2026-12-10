@@ -109,6 +109,9 @@ export function Assistant() {
     [busy, messages, locale, pathname],
   )
 
+  // The 3D case studies use the whole screen; the assistant stays out of the way there.
+  if (pathname.endsWith('/3d')) return null
+
   const submit = (e: FormEvent) => {
     e.preventDefault()
     void ask(input)

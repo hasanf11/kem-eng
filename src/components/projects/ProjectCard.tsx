@@ -7,7 +7,7 @@ import type { Project } from '@/content/projects'
 import { tr } from '@/content/types'
 import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/cn'
-import { caseStudiesLive } from '@/lib/nav'
+import { caseStudyLive } from '@/lib/nav'
 import { ProjectCover } from './ProjectCover'
 import { statusStyles } from './statusStyles'
 
@@ -26,7 +26,7 @@ export function ProjectCard({ project, href }: { project: Project; href?: string
           <span className={cn('rounded-full px-2.5 py-1 text-[11px] font-semibold backdrop-blur', statusStyles[project.status])}>{t(`projects.status.${project.status}`)}</span>
           {project.sample && <span className="sample-badge backdrop-blur">{t('common.sample')}</span>}
         </div>
-        {caseStudiesLive && project.caseStudy && (
+        {caseStudyLive(project.caseStudy) && (
           <span className="absolute bottom-3 end-3 rounded-full bg-teal px-2.5 py-1 text-[11px] font-semibold text-white">{t('projects.has3d')}</span>
         )}
       </div>

@@ -1208,5 +1208,25 @@
       "text": "New lessons are posted on Instagram first.",
       "cta": "Follow"
     }
+  },
+  "caseStudy": {
+    "metaTitle": "{title}: interactive 3D case study",
+    "eyebrow": "Interactive 3D case study",
+    "illustrative": "Illustrative model: simplified geometry to explain the systems, not construction drawings.",
+    "back": "Back to the project",
+    "hint": "Drag to rotate · scroll or pinch to zoom",
+    "canvasLabel": "Interactive 3D model of {title}",
+    "noWebgl": "Your browser cannot show 3D here. The steps on this page describe each system.",
+    "layers": "Systems shown",
+    "xray": "X-ray",
+    "section": "Section",
+    "sectionValue": "{level}% of the height shown",
+    "steps": "Tour steps",
+    "prev": "Previous",
+    "next": "Next",
+    "stepOf": "{n} of {total}",
+    "cta": {
+      "text": "Planning a building like this? KEM designs every system you see here, coordinated in one model."
+    }
   }
 }

@@ -17,7 +17,7 @@ import type { Locale } from '@/i18n/routing'
 import { cn } from '@/lib/cn'
 import { getProject, getProjects } from '@/lib/content/projects'
 import { pageMetadata } from '@/lib/metadata'
-import { caseStudiesLive } from '@/lib/nav'
+import { caseStudyLive } from '@/lib/nav'
 
 export const dynamic = 'force-dynamic'
 
@@ -146,7 +146,7 @@ export default async function ProjectPage({ params }: Props) {
               </ul>
             </div>
           )}
-          {caseStudiesLive && p.caseStudy && (
+          {caseStudyLive(p.caseStudy) && (
             <ButtonLink href={`/projects/${p.slug}/3d`} className="justify-center">
               {t('projects.detail.explore3d')}
             </ButtonLink>
