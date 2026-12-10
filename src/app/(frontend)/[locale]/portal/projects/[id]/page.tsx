@@ -9,7 +9,8 @@ import { tr } from '@/content/types'
 import { resolveLocale } from '@/i18n/params'
 import { cn } from '@/lib/cn'
 import { documentCategories, projectPhases } from '@/lib/portal/constants'
-import { getPortalProject, getProjectFiles, overallProgress } from '@/lib/portal/server'
+import { getPortalProject, getProjectFiles, getProjectSubmittals, overallProgress } from '@/lib/portal/server'
+import { SubmittalsTable } from '@/components/portal/SubmittalsTable'
 import { requirePortalUser } from '@/lib/portal/session'
 
 export const dynamic = 'force-dynamic'
@@ -24,7 +25,7 @@ export default async function PortalProjectPage({ params }: Props) {
   const project = await getPortalProject(user.email, id)
   if (!project) notFound()
   const t = await getTranslations('portal')
-  const files = await getProjectFiles(project.id)
+  const [files, submittals] = await Promise.all([getProjectFiles(project.id), getProjectSubmittals(project.id)])
   const date = (v?: string | null) => (v ? new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(new Date(v)) : null)
   const phases = projectPhases.map((phase) => project.phases?.find((p) => p.phase === phase) ?? { phase, status: 'pending' as const, progress: 0, start: null, end: null })
   const byCategory = documentCategories.map((c) => ({ c, items: files.filter((f) => f.category === c) })).filter((g) => g.items.length)
@@ -136,6 +137,11 @@ export default async function PortalProjectPage({ params }: Props) {
           )}
         </section>
       </div>
+
+      <section id="submittals" className="card mt-6 scroll-mt-28 p-6 sm:p-8">
+        <h2 className="font-display text-xl font-semibold text-white">{t('submittals.title')}</h2>
+        <SubmittalsTable submittals={submittals} locale={locale} />
+      </section>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-5">
         <section className="card p-6 sm:p-8 lg:col-span-3">

@@ -70,6 +70,7 @@ export interface Config {
     requests: Request;
     clients: Client;
     'client-projects': ClientProject;
+    submittals: Submittal;
     'client-files': ClientFile;
     portfolio: Portfolio;
     users: User;
@@ -84,6 +85,7 @@ export interface Config {
     requests: RequestsSelect<false> | RequestsSelect<true>;
     clients: ClientsSelect<false> | ClientsSelect<true>;
     'client-projects': ClientProjectsSelect<false> | ClientProjectsSelect<true>;
+    submittals: SubmittalsSelect<false> | SubmittalsSelect<true>;
     'client-files': ClientFilesSelect<false> | ClientFilesSelect<true>;
     portfolio: PortfolioSelect<false> | PortfolioSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -192,6 +194,11 @@ export interface Client {
       }[]
     | null;
   /**
+   * Language of portal emails.
+   */
+  language?: ('en' | 'ar' | 'fr') | null;
+  notifications?: boolean | null;
+  /**
    * Internal, never shown to the client.
    */
   notes?: string | null;
@@ -254,6 +261,44 @@ export interface ClientProject {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "submittals".
+ */
+export interface Submittal {
+  id: number;
+  /**
+   * e.g. HV-MS-001
+   */
+  number: string;
+  title: string;
+  project: number | ClientProject;
+  kind: 'materials' | 'shopDrawings' | 'calculations' | 'methodStatements' | 'samples' | 'asBuilt' | 'omManuals';
+  discipline?: ('HV' | 'PL' | 'FF' | 'EL' | 'LC' | 'BM' | 'SP' | 'ES') | null;
+  revision?: number | null;
+  status: 'preparing' | 'submitted' | 'underReview' | 'returned';
+  code?: ('A' | 'B' | 'C' | 'D') | null;
+  submittedOn?: string | null;
+  dueOn?: string | null;
+  returnedOn?: string | null;
+  comments?: string | null;
+  /**
+   * Submittal package and the returned review sheet.
+   */
+  documents?: (number | ClientFile)[] | null;
+  visibleToClient?: boolean | null;
+  history?:
+    | {
+        at?: string | null;
+        status?: ('preparing' | 'submitted' | 'underReview' | 'returned') | null;
+        code?: ('A' | 'B' | 'C' | 'D') | null;
+        revision?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "client-files".
  */
 export interface ClientFile {
@@ -268,7 +313,7 @@ export interface ClientFile {
    */
   revision?: string | null;
   /**
-   * Untick to keep the file internal.
+   * Untick to keep the file internal. Portal users are emailed when a file is shared.
    */
   visibleToClient?: boolean | null;
   updatedAt: string;
@@ -448,6 +493,10 @@ export interface PayloadLockedDocument {
         value: number | ClientProject;
       } | null)
     | ({
+        relationTo: 'submittals';
+        value: number | Submittal;
+      } | null)
+    | ({
         relationTo: 'client-files';
         value: number | ClientFile;
       } | null)
@@ -548,6 +597,8 @@ export interface ClientsSelect<T extends boolean = true> {
         name?: T;
         id?: T;
       };
+  language?: T;
+  notifications?: T;
   notes?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -590,6 +641,37 @@ export interface ClientProjectsSelect<T extends boolean = true> {
   managerName?: T;
   managerEmail?: T;
   managerPhone?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "submittals_select".
+ */
+export interface SubmittalsSelect<T extends boolean = true> {
+  number?: T;
+  title?: T;
+  project?: T;
+  kind?: T;
+  discipline?: T;
+  revision?: T;
+  status?: T;
+  code?: T;
+  submittedOn?: T;
+  dueOn?: T;
+  returnedOn?: T;
+  comments?: T;
+  documents?: T;
+  visibleToClient?: T;
+  history?:
+    | T
+    | {
+        at?: T;
+        status?: T;
+        code?: T;
+        revision?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
 }

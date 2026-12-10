@@ -12,6 +12,7 @@ import { Clients } from './payload/collections/Clients'
 import { Media } from './payload/collections/Media'
 import { Portfolio } from './payload/collections/Portfolio'
 import { Requests } from './payload/collections/Requests'
+import { Submittals } from './payload/collections/Submittals'
 import { Users } from './payload/collections/Users'
 
 const filename = fileURLToPath(import.meta.url)
@@ -24,7 +25,7 @@ export default buildConfig({
     meta: { titleSuffix: ' · KEM Admin' },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Requests, Clients, ClientProjects, ClientFiles, Portfolio, Users, Media],
+  collections: [Requests, Clients, ClientProjects, Submittals, ClientFiles, Portfolio, Users, Media],
   globals: [],
   editor: lexicalEditor(),
   localization: {

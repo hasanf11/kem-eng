@@ -4,7 +4,7 @@ import { PortalFrame } from '@/components/portal/PortalFrame'
 import { ProgressBar, ProgressRing } from '@/components/portal/Progress'
 import { Link } from '@/i18n/navigation'
 import { resolveLocale, type LocaleParams } from '@/i18n/params'
-import { getPortalProjects, overallProgress } from '@/lib/portal/server'
+import { countAwaitingSubmittals, getPortalProjects, overallProgress } from '@/lib/portal/server'
 import { requirePortalUser } from '@/lib/portal/session'
 import { site, whatsappUrl } from '@/lib/site'
 
@@ -18,6 +18,7 @@ export default async function PortalDashboard({ params }: LocaleParams) {
   const { user, clients } = await requirePortalUser(locale)
   const t = await getTranslations('portal')
   const projects = await getPortalProjects(user.email)
+  const awaiting = await countAwaitingSubmittals(projects.map((p) => p.id))
 
   return (
     <PortalFrame email={user.email} company={clients.map((c) => c.name).join(', ')}>
@@ -62,6 +63,12 @@ export default async function PortalDashboard({ params }: LocaleParams) {
                         </span>
                       </p>
                       <ProgressBar value={progress} label={t('dashboard.overall')} />
+                      {(awaiting.get(p.id) ?? 0) > 0 && (
+                        <p className="mt-4 flex items-center gap-2 text-xs text-sky-300">
+                          <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
+                          {t('submittals.title')}: {t('submittals.pending', { count: awaiting.get(p.id)! })}
+                        </p>
+                      )}
                     </div>
                   </Link>
                 </li>

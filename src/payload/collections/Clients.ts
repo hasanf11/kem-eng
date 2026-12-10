@@ -45,6 +45,23 @@ export const Clients: CollectionConfig = {
         },
       ],
     },
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'language',
+          type: 'select',
+          defaultValue: 'en',
+          options: [
+            { label: 'English', value: 'en' },
+            { label: 'العربية', value: 'ar' },
+            { label: 'Français', value: 'fr' },
+          ],
+          admin: { width: '50%', description: 'Language of portal emails.' },
+        },
+        { name: 'notifications', type: 'checkbox', defaultValue: true, label: 'Email portal users about new submittal results and documents', admin: { width: '50%' } },
+      ],
+    },
     { name: 'notes', type: 'textarea', admin: { description: 'Internal, never shown to the client.' } },
   ],
 }

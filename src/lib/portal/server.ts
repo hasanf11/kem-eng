@@ -85,3 +85,38 @@ export function overallProgress(p: ClientProject) {
   const disc = p.disciplines ?? []
   return disc.length ? Math.round(disc.reduce((s, x) => s + (x.progress ?? 0), 0) / disc.length) : 0
 }
+
+/** Submittals of a project that the client may see, newest first. */
+export async function getProjectSubmittals(projectId: number | string) {
+  const payload = await getPayloadClient()
+  if (!payload) return []
+  const res = await payload.find({
+    collection: 'submittals',
+    where: { and: [{ project: { equals: projectId } }, { visibleToClient: { equals: true } }, { status: { not_equals: 'preparing' } }] },
+    sort: 'number',
+    limit: 500,
+    depth: 1,
+    overrideAccess: true,
+  })
+  return res.docs
+}
+
+/** Submittals awaiting a review code, per project, for the dashboard. */
+export async function countAwaitingSubmittals(projectIds: (number | string)[]) {
+  const payload = await getPayloadClient()
+  const out = new Map<number | string, number>()
+  if (!payload || !projectIds.length) return out
+  const res = await payload.find({
+    collection: 'submittals',
+    where: { and: [{ project: { in: projectIds } }, { visibleToClient: { equals: true } }, { status: { in: ['submitted', 'underReview'] } }] },
+    limit: 1000,
+    depth: 0,
+    overrideAccess: true,
+    select: { project: true },
+  })
+  for (const s of res.docs) {
+    const id = typeof s.project === 'object' ? s.project.id : s.project
+    out.set(id, (out.get(id) ?? 0) + 1)
+  }
+  return out
+}

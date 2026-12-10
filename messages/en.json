@@ -353,6 +353,32 @@
       "title": "Thank you, {name}",
       "body": "We have received your request and a KEM engineer will reply within one working day. If it is urgent, reply to this email or message us on WhatsApp.",
       "reference": "Your request: {summary}"
+    },
+    "portal": {
+      "open": "Open the client portal",
+      "status": {
+        "preparing": "Preparing",
+        "submitted": "Submitted",
+        "underReview": "Under review",
+        "returned": "Returned"
+      },
+      "codes": {
+        "A": "Approved",
+        "B": "Approved as noted",
+        "C": "Revise and resubmit",
+        "D": "Rejected"
+      },
+      "submittal": {
+        "title": "Submittal update",
+        "subjectCode": "{project}: submittal {number} returned, code {code} ({codeName})",
+        "subjectStatus": "{project}: submittal {number} is {status}",
+        "statusLine": "Status: {status}"
+      },
+      "document": {
+        "title": "New document shared",
+        "subject": "{project}: new document “{title}”",
+        "body": "KEM has shared a new document for {project}. You can view and download it in the client portal."
+      }
     }
   },
   "thankYou": {
@@ -1075,6 +1101,47 @@
       "reports": "Reports",
       "minutes": "Meeting minutes",
       "other": "Other"
+    },
+    "submittals": {
+      "title": "Submittals",
+      "none": "No submittals tracked for this project yet.",
+      "number": "No.",
+      "item": "Submittal",
+      "discipline": "Disc.",
+      "revision": "Rev.",
+      "status": "Status",
+      "code": "Code",
+      "dates": "Dates",
+      "submitted": "Submitted {date}",
+      "due": "Response due {date}",
+      "returned": "Returned {date}",
+      "awaiting": "Awaiting a code",
+      "history": "History",
+      "comments": "Comments",
+      "documents": "Documents",
+      "pending": "{count, plural, one {# awaiting review} other {# awaiting review}}",
+      "statuses": {
+        "preparing": "Preparing",
+        "submitted": "Submitted",
+        "underReview": "Under review",
+        "returned": "Returned"
+      },
+      "kinds": {
+        "materials": "Material submittal",
+        "shopDrawings": "Shop drawings",
+        "calculations": "Calculations",
+        "methodStatements": "Method statement",
+        "samples": "Samples",
+        "asBuilt": "As-built drawings",
+        "omManuals": "O&M manuals"
+      },
+      "codes": {
+        "A": "Approved",
+        "B": "Approved as noted",
+        "C": "Revise and resubmit",
+        "D": "Rejected"
+      },
+      "overdue": "Overdue"
     }
   }
 }

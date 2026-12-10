@@ -18,6 +18,20 @@ export const ClientFiles: CollectionConfig = {
     delete: ({ req }) => Boolean(req.user),
   },
   upload: { staticDir: 'media/client-files' },
+  hooks: {
+    afterChange: [
+      async ({ doc, previousDoc, operation, req }) => {
+        const shared = doc.visibleToClient && (operation === 'create' || !previousDoc?.visibleToClient)
+        if (!shared || req.context?.silent) return
+        try {
+          const { notifyDocument } = await import('@/lib/portal/notify')
+          await notifyDocument(req.payload, doc)
+        } catch (e) {
+          req.payload.logger.error(`[portal] document notification failed: ${e instanceof Error ? e.message : e}`)
+        }
+      },
+    ],
+  },
   fields: [
     { name: 'title', type: 'text', required: true },
     { name: 'project', type: 'relationship', relationTo: 'client-projects', required: true, index: true },
@@ -30,6 +44,6 @@ export const ClientFiles: CollectionConfig = {
       ],
     },
     { name: 'revision', type: 'text', admin: { description: 'e.g. Rev 02' } },
-    { name: 'visibleToClient', type: 'checkbox', defaultValue: true, admin: { description: 'Untick to keep the file internal.' } },
+    { name: 'visibleToClient', type: 'checkbox', defaultValue: true, admin: { description: 'Untick to keep the file internal. Portal users are emailed when a file is shared.' } },
   ],
 }
