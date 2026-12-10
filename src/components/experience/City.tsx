@@ -1,5 +1,6 @@
 'use client'
 
+import { useFrame } from '@react-three/fiber'
 import { useLayoutEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { buildingMaterial, type SharedUniforms } from './materials'
@@ -11,6 +12,18 @@ type Props = { uniforms: SharedUniforms; density: number }
 export function City({ uniforms, density }: Props) {
   const buildings = useRef<THREE.InstancedMesh>(null)
   const dashes = useRef<THREE.InstancedMesh>(null)
+  const ground = useRef<THREE.MeshStandardMaterial>(null)
+  const roads = useRef<THREE.MeshStandardMaterial[]>([])
+  const groundNight = useMemo(() => new THREE.Color('#0b0f15'), [])
+  const groundDay = useMemo(() => new THREE.Color('#6f7a73'), [])
+  const roadNight = useMemo(() => new THREE.Color('#06080b'), [])
+  const roadDay = useMemo(() => new THREE.Color('#2e3338'), [])
+
+  useFrame(() => {
+    const d = uniforms.uDay.value
+    ground.current?.color.copy(groundNight).lerp(groundDay, d)
+    roads.current.forEach((m) => m.color.copy(roadNight).lerp(roadDay, d))
+  })
 
   const layout = useMemo(() => {
     const rand = rng(7)
@@ -91,17 +104,17 @@ export function City({ uniforms, density }: Props) {
     <group>
       <mesh rotation-x={-Math.PI / 2} position-y={-0.02} receiveShadow>
         <planeGeometry args={[CITY_EXTENT * 3, CITY_EXTENT * 3]} />
-        <meshStandardMaterial color="#0b0f15" roughness={0.95} />
+        <meshStandardMaterial ref={ground} color="#0b0f15" roughness={0.95} />
       </mesh>
       {streetLines.map((line) => (
         <group key={line}>
           <mesh rotation-x={-Math.PI / 2} position={[0, 0.005, line]}>
             <planeGeometry args={[CITY_EXTENT * 2, STREET]} />
-            <meshStandardMaterial color="#06080b" roughness={0.6} metalness={0.2} />
+            <meshStandardMaterial ref={(m) => { if (m && !roads.current.includes(m)) roads.current.push(m) }} color="#06080b" roughness={0.6} metalness={0.2} />
           </mesh>
           <mesh rotation-x={-Math.PI / 2} position={[line, 0.006, 0]}>
             <planeGeometry args={[STREET, CITY_EXTENT * 2]} />
-            <meshStandardMaterial color="#06080b" roughness={0.6} metalness={0.2} />
+            <meshStandardMaterial ref={(m) => { if (m && !roads.current.includes(m)) roads.current.push(m) }} color="#06080b" roughness={0.6} metalness={0.2} />
           </mesh>
         </group>
       ))}

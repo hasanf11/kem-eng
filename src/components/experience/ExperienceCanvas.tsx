@@ -24,10 +24,11 @@ type Props = {
   setDpr: Dispatch<SetStateAction<number>>
   lite: boolean
   visible: boolean
+  day: boolean
 }
 
 /** The homepage 3D city, rendered behind the scroll story. */
-export default function ExperienceCanvas({ target, dpr, setDpr, lite, visible }: Props) {
+export default function ExperienceCanvas({ target, dpr, setDpr, lite, visible, day }: Props) {
   return (
     <Canvas
       className="!absolute inset-0"
@@ -35,7 +36,7 @@ export default function ExperienceCanvas({ target, dpr, setDpr, lite, visible }:
       frameloop={visible ? 'always' : 'never'}
       gl={{ antialias: !lite, powerPreference: 'high-performance', alpha: false }}
       camera={{ fov: 42, near: 0.5, far: 2000, position: [190, 140, 230] }}
-      onCreated={({ gl }) => gl.setClearColor('#070a0f')}
+      onCreated={({ gl }) => gl.setClearColor(day ? '#cfe0ec' : '#070a0f')}
     >
       <PerformanceMonitor
         onDecline={() => setDpr((d) => Math.max(0.75, d - 0.25))}
@@ -43,7 +44,7 @@ export default function ExperienceCanvas({ target, dpr, setDpr, lite, visible }:
       />
       <Suspense fallback={null}>
         <ProgressDriver target={target} />
-        <Scene />
+        <Scene day={day} />
       </Suspense>
     </Canvas>
   )

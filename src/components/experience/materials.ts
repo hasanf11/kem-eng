@@ -4,6 +4,8 @@ import * as THREE from 'three'
 export function createSharedUniforms() {
   return {
     uNight: { value: 0 },
+    /** 1 in the light theme (a daytime city), 0 in the dark theme. */
+    uDay: { value: 0 },
     uTime: { value: 0 },
     uFogColor: { value: new THREE.Color('#1a1626') },
     uFogDensity: { value: 0.0032 },
@@ -26,7 +28,7 @@ export function skyMaterial(u: SharedUniforms) {
   return new THREE.ShaderMaterial({
     side: THREE.BackSide,
     depthWrite: false,
-    uniforms: { uNight: u.uNight, uTime: u.uTime },
+    uniforms: { uNight: u.uNight, uDay: u.uDay, uTime: u.uTime },
     vertexShader: /* glsl */ `
       varying vec3 vDir;
       void main() {
@@ -37,6 +39,7 @@ export function skyMaterial(u: SharedUniforms) {
     `,
     fragmentShader: /* glsl */ `
       uniform float uNight;
+      uniform float uDay;
       uniform float uTime;
       varying vec3 vDir;
       ${hash}
@@ -60,6 +63,14 @@ export function skyMaterial(u: SharedUniforms) {
         float s = hash(cell);
         float twinkle = 0.6 + 0.4 * sin(uTime * 2.0 + s * 40.0);
         col += vec3(0.85, 0.9, 1.0) * step(0.9965, s) * smoothstep(0.08, 0.4, h) * uNight * twinkle;
+        // daytime: clear blue sky, pale haze at the horizon and a high sun
+        vec3 dayHorizon = vec3(0.6, 0.74, 0.88);
+        vec3 dayTop = vec3(0.1, 0.3, 0.7);
+        vec3 day = mix(dayHorizon, dayTop, smoothstep(0.0, 0.45, h));
+        vec3 noonDir = normalize(vec3(-0.6, 0.8, -0.5));
+        float noon = max(dot(vDir, noonDir), 0.0);
+        day += vec3(1.0, 0.97, 0.88) * (pow(noon, 400.0) * 2.0 + pow(noon, 12.0) * 0.25);
+        col = mix(col, day, uDay);
         gl_FragColor = vec4(col, 1.0);
       }
     `,
@@ -94,6 +105,7 @@ export function buildingMaterial(u: SharedUniforms) {
     `,
     fragmentShader: /* glsl */ `
       uniform float uNight;
+      uniform float uDay;
       uniform float uTime;
       uniform vec3 uFogColor;
       uniform float uFogDensity;
@@ -114,6 +126,12 @@ export function buildingMaterial(u: SharedUniforms) {
         vec3 sunCol = mix(vec3(1.0, 0.45, 0.2), vec3(0.03, 0.05, 0.1), uNight);
         vec3 col = base * (0.35 + diff * 1.4 * sunCol);
         col += base * vec3(0.3, 0.32, 0.5) * (0.4 + 0.6 * n.y) * (1.0 - 0.7 * uNight);
+        // daytime: light concrete and stone facades lit by a high white sun and a blue sky
+        vec3 dayBase = mix(mix(vec3(0.5, 0.45, 0.38), vec3(0.42, 0.4, 0.37), step(0.5, vSeed)), vec3(0.3, 0.33, 0.37), step(0.78, vSeed));
+        vec3 daySunDir = normalize(vec3(0.75, 1.1, 0.55));
+        float dayDiff = max(dot(n, daySunDir), 0.0);
+        vec3 dayCol = dayBase * (vec3(0.2, 0.24, 0.32) + vec3(0.22, 0.25, 0.3) * max(n.y, 0.0) + dayDiff * vec3(1.05, 0.98, 0.86));
+        col = mix(col, dayCol, uDay);
 
         if (abs(n.y) < 0.5) {
           bool xFace = abs(n.x) > 0.5;
@@ -148,13 +166,16 @@ export function buildingMaterial(u: SharedUniforms) {
           vec3 glowFar = cover * share * mix(warm, cool, 0.22) * 0.675;
           vec3 glow = mix(glowFar, glowNear, detail) * band;
           float pane = mix(cover, win, detail) * band;
-          col = mix(col, vec3(0.008, 0.01, 0.016) + sunCol * 0.03, pane * 0.7);
-          col += glow * (0.18 + 0.9 * uNight);
+          vec3 nightPane = vec3(0.008, 0.01, 0.016) + sunCol * 0.03;
+          // by day the windows are blue-grey glass reflecting the sky, brighter higher up
+          vec3 dayPane = mix(vec3(0.03, 0.06, 0.1), vec3(0.1, 0.18, 0.3), smoothstep(0.0, 60.0, vWorld.y)) * (0.7 + 0.3 * fract(r * 5.1));
+          col = mix(col, mix(nightPane, dayPane, uDay), pane * mix(0.7, 0.85, uDay));
+          col += glow * (0.18 + 0.9 * uNight) * (1.0 - uDay);
           // ground floor shop glow
           col += vec3(1.0, 0.6, 0.3) * smoothstep(4.0, 0.0, vWorld.y) * 0.12 * uNight;
         } else {
           // roofs, with a softly pulsing aircraft warning light on the tallest
-          col *= 0.6;
+          col *= mix(0.6, 0.92, uDay);
           float pulse = pow(0.5 + 0.5 * sin(uTime * 1.6 + vSeed * 20.0), 3.0);
           float beacon = step(0.93, vSeed) * pulse * smoothstep(0.9, 0.3, length(vWorld.xz - vCenter));
           col += vec3(3.0, 0.1, 0.05) * beacon * uNight * step(0.5, n.y);
@@ -188,6 +209,7 @@ export function glassMaterial(u: SharedUniforms, extra: { uLit: { value: number 
     `,
     fragmentShader: /* glsl */ `
       uniform float uNight;
+      uniform float uDay;
       uniform float uLit;
       uniform float uXray;
       uniform float uTime;
@@ -204,8 +226,9 @@ export function glassMaterial(u: SharedUniforms, extra: { uLit: { value: number 
         vec3 r = reflect(-viewDir, n);
         vec3 skyDusk = mix(vec3(0.8, 0.3, 0.1), vec3(0.06, 0.04, 0.1), smoothstep(-0.1, 0.5, r.y));
         vec3 skyNight = mix(vec3(0.01, 0.04, 0.06), vec3(0.001, 0.003, 0.008), smoothstep(-0.1, 0.5, r.y));
-        vec3 refl = mix(skyDusk, skyNight, uNight);
-        vec3 col = vec3(0.004, 0.025, 0.035) + refl * (0.3 + 0.7 * fres);
+        vec3 skyDay = mix(vec3(0.5, 0.62, 0.74), vec3(0.08, 0.24, 0.55), smoothstep(-0.1, 0.5, r.y));
+        vec3 refl = mix(mix(skyDusk, skyNight, uNight), skyDay, uDay);
+        vec3 col = mix(vec3(0.004, 0.025, 0.035), vec3(0.02, 0.07, 0.09), uDay) + refl * (0.3 + 0.7 * fres);
 
         float u = abs(n.x) > 0.5 ? vWorld.z : vWorld.x;
         vec2 g = vec2(u / 2.0, vWorld.y / 3.4);
@@ -218,7 +241,7 @@ export function glassMaterial(u: SharedUniforms, extra: { uLit: { value: number 
         float rr = hash(floor(g));
         float lit = smoothstep(rr - 0.03, rr + 0.03, 0.35 + 0.55 * uLit) * uNight;
         col += vec3(0.9, 0.75, 0.5) * lit * (0.08 + 0.9 * uLit) * (0.6 + 0.4 * fract(rr * 7.3)) * (1.0 - mull);
-        col = mix(col, vec3(0.05, 0.08, 0.1), mull * 0.9);
+        col = mix(col, mix(vec3(0.05, 0.08, 0.1), vec3(0.3, 0.33, 0.36), uDay), mull * 0.9);
         col += vec3(0.05, 0.6, 0.75) * mull * uLit * uNight * 1.6;
 
         ${fogChunk}

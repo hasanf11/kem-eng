@@ -7,6 +7,7 @@ import dynamic from 'next/dynamic'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { scrollToY } from '@/components/providers/SmoothScroll'
 import { cn } from '@/lib/cn'
+import { useTheme } from '@/lib/theme'
 import { disciplines } from '@/content/disciplines'
 import { tr } from '@/content/types'
 import { type ExperienceState, ExperienceContext } from './store'
@@ -32,6 +33,7 @@ type Props = {
 }
 
 export function HomeExperience({ fallback, finale }: Props) {
+  const day = useTheme() !== 'dark'
   const t = useTranslations('home.experience')
   const locale = useLocale()
   const section = useRef<HTMLElement>(null)
@@ -96,16 +98,16 @@ export function HomeExperience({ fallback, finale }: Props) {
   if (ready === 'none') return <>{fallback}</>
 
   return (
-    <section ref={section} aria-label={t('label')} data-theme="dark" data-stage="dark" className="relative bg-night text-paper" style={{ height: `${lite ? SCROLL_LENGTH_VH * 0.75 : SCROLL_LENGTH_VH}vh` }}>
+    <section ref={section} aria-label={t('label')} data-theme={day ? undefined : 'dark'} data-stage={day ? 'day' : 'dark'} className="relative bg-night text-paper" style={{ height: `${lite ? SCROLL_LENGTH_VH * 0.75 : SCROLL_LENGTH_VH}vh` }}>
       <div className="sticky top-0 h-dvh w-full overflow-hidden">
         <ExperienceContext.Provider value={stateRef}>
-          {ready === 'webgl' && <ExperienceCanvas target={target} dpr={dpr} setDpr={setDpr} lite={lite} visible={visible} />}
+          {ready === 'webgl' && <ExperienceCanvas target={target} dpr={dpr} setDpr={setDpr} lite={lite} visible={visible} day={day} />}
         </ExperienceContext.Provider>
 
         {/* legibility gradients */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-night/80 to-transparent" />
+        <div className={cn('pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b to-transparent', day ? 'from-night/50' : 'from-night/80')} />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-80 bg-gradient-to-t from-night via-night/50 to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 start-0 w-full max-w-3xl bg-gradient-to-r from-night/60 to-transparent rtl:bg-gradient-to-l" />
+        <div className={cn('pointer-events-none absolute inset-y-0 start-0 w-full max-w-3xl bg-gradient-to-r to-transparent rtl:bg-gradient-to-l', day ? 'from-night/75 via-night/30' : 'from-night/60')} />
 
         {/* chapter text */}
         <div className="pointer-events-none absolute inset-0 flex items-end pb-28 sm:pb-24">
@@ -218,10 +220,10 @@ export function HomeExperience({ fallback, finale }: Props) {
               aria-current={chapter === c.id ? 'step' : undefined}
               className="group flex items-center justify-end gap-3"
             >
-              <span className={cn('text-xs font-medium transition-opacity', chapter === c.id ? 'text-white opacity-100' : 'text-mist opacity-0 group-hover:opacity-100')}>
+              <span className={cn('text-xs font-medium transition-opacity', chapter === c.id ? 'text-white opacity-100' : 'text-mist opacity-0 group-hover:opacity-100', 'rounded-full bg-night/70 px-2 py-0.5 backdrop-blur-sm')}>
                 {t(`chapters.${c.id}.short`)}
               </span>
-              <span className={cn('flex h-7 w-7 items-center justify-center rounded-full border text-[10px] font-semibold transition-all', chapter === c.id ? 'border-teal-bright bg-teal text-on-teal' : 'border-white/20 text-mist group-hover:border-white/50')}>
+              <span className={cn('flex h-7 w-7 items-center justify-center rounded-full border text-[10px] font-semibold transition-all', chapter === c.id ? 'border-teal-bright bg-teal text-on-teal' : 'border-white/20 bg-night/70 text-mist backdrop-blur-sm group-hover:border-white/50')}>
                 {String(i + 1).padStart(2, '0')}
               </span>
             </button>
