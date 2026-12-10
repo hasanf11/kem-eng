@@ -44,7 +44,46 @@
       "projects": "Projects delivered",
       "disciplines": "Disciplines",
       "systems": "Systems"
-    }
+    },
+    "experience": {
+      "label": "KEM Engineering: from empty plot to a building that works",
+      "chapterNav": "Story chapters",
+      "skip": "Skip intro",
+      "scroll": "Scroll",
+      "chapters": {
+        "dusk": {
+          "short": "The city",
+          "eyebrow": "MEP engineering consultants · Beirut",
+          "title": "Every skyline runs on systems you never see.",
+          "lead": "Air, water, power, safety and data: KEM Engineering designs the networks that bring buildings to life, across Lebanon, Africa and the Gulf."
+        },
+        "night": {
+          "short": "Night falls",
+          "eyebrow": "19+ years · 85+ projects",
+          "title": "Night falls. The city switches on.",
+          "lead": "Lights, lifts, pumps and chillers answer the moment they are needed. When MEP is done right, nobody notices it."
+        },
+        "build": {
+          "short": "Construction",
+          "eyebrow": "From the first slab",
+          "title": "Floor by floor, coordinated before it is built.",
+          "lead": "KEM engineers every riser, shaft and plant room before concrete is poured, so the site never waits for the drawings."
+        },
+        "facade": {
+          "short": "Façade",
+          "eyebrow": "Envelope and services",
+          "title": "The glass closes. The systems wait inside.",
+          "lead": "8 disciplines and 49 systems, sized, routed and coordinated around one building."
+        },
+        "lit": {
+          "short": "Ready",
+          "eyebrow": "Your project",
+          "title": "Built to work from the first night.",
+          "lead": "Tell us what you are building. KEM will take it from concept to commissioning."
+        }
+      }
+    },
+    "ctaExplore": "See what KEM does"
   },
   "notFound": {
     "code": "404",

@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 import type { ReactNode } from 'react'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
+import { SmoothScroll } from '@/components/providers/SmoothScroll'
 import { isRtl, routing, type Locale } from '@/i18n/routing'
 import { site } from '@/lib/site'
 import '../globals.css'
@@ -58,6 +59,7 @@ export default async function LocaleLayout({
           {t('skipToContent')}
         </a>
         <NextIntlClientProvider>
+          <SmoothScroll />
           <Header />
           <main id="main">{children}</main>
           <Footer />

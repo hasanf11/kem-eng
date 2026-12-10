@@ -1,0 +1,105 @@
+'use client'
+
+import { useFrame, useThree } from '@react-three/fiber'
+import { Bloom, EffectComposer, Vignette } from '@react-three/postprocessing'
+import { useMemo, useRef } from 'react'
+import * as THREE from 'three'
+import { City } from './City'
+import { createSharedUniforms, skyMaterial } from './materials'
+import { useExperience } from './store'
+import { StreetLights } from './StreetLights'
+import { sampleCamera } from './timeline'
+import { Crane, Tower, type TowerUniforms } from './Tower'
+import { Traffic } from './Traffic'
+
+const duskFog = new THREE.Color('#3a2a3e')
+const nightFog = new THREE.Color('#05090e')
+
+function CameraRig() {
+  const state = useExperience()
+  const { camera, pointer, size } = useThree()
+  const look = useRef(new THREE.Vector3())
+  const desired = useMemo(() => ({ pos: new THREE.Vector3(), target: new THREE.Vector3() }), [])
+  const first = useRef(true)
+
+  useFrame((_, dt) => {
+    const { pos, target } = sampleCamera(state.current.progress)
+    const portrait = size.width < size.height
+    const pull = portrait ? 1.45 : 1
+    desired.target.set(...target)
+    desired.pos.set(...pos).sub(desired.target).multiplyScalar(pull).add(desired.target)
+    // subtle parallax from the pointer
+    desired.pos.x += pointer.x * 4
+    desired.pos.y += pointer.y * 2
+    const k = first.current ? 1 : 1 - Math.exp(-dt * 5)
+    first.current = false
+    camera.position.lerp(desired.pos, k)
+    look.current.lerp(desired.target, k)
+    camera.lookAt(look.current)
+  })
+  return null
+}
+
+function Atmosphere({ uniforms }: { uniforms: ReturnType<typeof createSharedUniforms> }) {
+  const state = useExperience()
+  const sky = useMemo(() => skyMaterial(uniforms), [uniforms])
+  const sun = useRef<THREE.DirectionalLight>(null)
+  const hemi = useRef<THREE.HemisphereLight>(null)
+  const { scene } = useThree()
+
+  useFrame(({ clock }) => {
+    const n = state.current.phases.night
+    uniforms.uNight.value = n
+    uniforms.uTime.value = clock.elapsedTime
+    uniforms.uFogColor.value.copy(duskFog).lerp(nightFog, n)
+    if (scene.fog instanceof THREE.FogExp2) {
+      scene.fog.color.copy(uniforms.uFogColor.value)
+      scene.fog.density = uniforms.uFogDensity.value
+    }
+    if (sun.current) {
+      sun.current.intensity = THREE.MathUtils.lerp(2.2, 0.25, n)
+      sun.current.color.set('#ff9a5c').lerp(new THREE.Color('#5b7ea8'), n)
+    }
+    if (hemi.current) hemi.current.intensity = THREE.MathUtils.lerp(0.9, 0.35, n)
+  })
+
+  return (
+    <>
+      <fogExp2 attach="fog" args={['#3a2a3e', 0.0032]} />
+      <mesh material={sky} scale={900} renderOrder={-1}>
+        <sphereGeometry args={[1, 32, 16]} />
+      </mesh>
+      <hemisphereLight ref={hemi} args={['#8fb3d9', '#1a1410', 0.9]} />
+      <directionalLight ref={sun} position={[-200, 80, -70]} intensity={2} />
+    </>
+  )
+}
+
+export function Scene() {
+  const state = useExperience()
+  const lite = state.current.lite
+  const uniforms = useMemo(() => createSharedUniforms(), [])
+  const towerUniforms = useMemo<TowerUniforms>(() => ({ uLit: { value: 0 }, uXray: { value: 0 } }), [])
+
+  useFrame(() => {
+    towerUniforms.uLit.value = state.current.phases.lit
+  })
+
+  return (
+    <>
+      <CameraRig />
+      <Atmosphere uniforms={uniforms} />
+      <City uniforms={uniforms} density={lite ? 0.55 : 0.85} />
+      <StreetLights uniforms={uniforms} reach={lite ? 0.45 : 0.75} />
+      <Traffic uniforms={uniforms} count={lite ? 60 : 180} />
+      <Tower uniforms={uniforms} towerUniforms={towerUniforms} />
+      <Crane />
+      {!lite && (
+        <EffectComposer multisampling={0}>
+          <Bloom mipmapBlur intensity={0.9} luminanceThreshold={0.85} luminanceSmoothing={0.2} />
+          <Vignette eskil={false} offset={0.2} darkness={0.75} />
+        </EffectComposer>
+      )}
+    </>
+  )
+}
