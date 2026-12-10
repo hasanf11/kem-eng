@@ -73,6 +73,7 @@ export interface Config {
     submittals: Submittal;
     'client-files': ClientFile;
     portfolio: Portfolio;
+    'academy-reels': AcademyReel;
     users: User;
     media: Media;
     'assistant-usage': AssistantUsage;
@@ -97,6 +98,7 @@ export interface Config {
     submittals: SubmittalsSelect<false> | SubmittalsSelect<true>;
     'client-files': ClientFilesSelect<false> | ClientFilesSelect<true>;
     portfolio: PortfolioSelect<false> | PortfolioSelect<true>;
+    'academy-reels': AcademyReelsSelect<false> | AcademyReelsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     'assistant-usage': AssistantUsageSelect<false> | AssistantUsageSelect<true>;
@@ -502,6 +504,34 @@ export interface Media {
   };
 }
 /**
+ * Paste the public link of a KEM Instagram reel or post (Share → Copy link). No Instagram login is used.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "academy-reels".
+ */
+export interface AcademyReel {
+  id: number;
+  url: string;
+  title: string;
+  /**
+   * One or two sentences on what the reel teaches.
+   */
+  summary?: string | null;
+  discipline: 'HV' | 'PL' | 'FF' | 'EL' | 'LC' | 'BM' | 'SP' | 'ES';
+  topic: 'basics' | 'design' | 'site' | 'codes' | 'products' | 'maintenance';
+  /**
+   * Optional still image shown before the reel is played.
+   */
+  cover?: (number | null) | Media;
+  /**
+   * Lower numbers are shown first.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * Monthly totals for the AI assistant. Kept for budgeting; no conversation text is stored.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -567,6 +597,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'portfolio';
         value: number | Portfolio;
+      } | null)
+    | ({
+        relationTo: 'academy-reels';
+        value: number | AcademyReel;
       } | null)
     | ({
         relationTo: 'users';
@@ -813,6 +847,22 @@ export interface PortfolioSelect<T extends boolean = true> {
   cover?: T;
   gallery?: T;
   videoUrl?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "academy-reels_select".
+ */
+export interface AcademyReelsSelect<T extends boolean = true> {
+  url?: T;
+  title?: T;
+  summary?: T;
+  discipline?: T;
+  topic?: T;
+  cover?: T;
+  order?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;

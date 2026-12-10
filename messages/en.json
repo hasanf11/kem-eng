@@ -32,7 +32,8 @@
     "tenderEvaluation": "Tender evaluation",
     "engineeringReport": "Independent engineering report",
     "submittalsApproval": "Submittals & approval",
-    "portal": "Client portal"
+    "portal": "Client portal",
+    "academy": "Academy"
   },
   "footer": {
     "tagline": "MEP engineering for buildings that work: designed, coordinated and commissioned by one team.",
@@ -1174,5 +1175,38 @@
     "whatsapp": "WhatsApp",
     "contactForm": "Contact form",
     "tooLong": "Messages are limited to {max} characters."
+  },
+  "academy": {
+    "meta": {
+      "title": "KEM Academy: short MEP lessons",
+      "description": "Short videos from KEM engineers on HVAC, plumbing, fire fighting, electrical and smart building systems, sorted by discipline and topic."
+    },
+    "eyebrow": "KEM Academy",
+    "title": "MEP explained in under a minute",
+    "lead": "Short videos from KEM engineers on how building systems are designed, built and kept running. Pick a discipline or a topic.",
+    "filters": "Filter videos",
+    "allDisciplines": "All disciplines",
+    "allTopics": "All topics",
+    "topics": {
+      "basics": "Basics",
+      "design": "Design tips",
+      "site": "On site",
+      "codes": "Codes and standards",
+      "products": "Products and systems",
+      "maintenance": "Operation and maintenance"
+    },
+    "count": "{count, plural, =0 {No videos} one {# video} other {# videos}}",
+    "none": "No videos match these filters yet.",
+    "play": "Play: {title}",
+    "sample": "Sample",
+    "comingSoon": "Sample topic: the video is coming soon.",
+    "openInstagram": "Watch on Instagram",
+    "close": "Close video",
+    "embedNote": "Played from Instagram, which may set its own cookies.",
+    "follow": {
+      "title": "Follow KEM on Instagram",
+      "text": "New lessons are posted on Instagram first.",
+      "cta": "Follow"
+    }
   }
 }

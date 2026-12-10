@@ -94,6 +94,8 @@ Where KEM's final content has not arrived, the site shows sample content marked 
 
 Pages refresh straight away after either is saved.
 
+- **Academy** (Content group): paste the public link of a KEM Instagram reel or post (Share → Copy link), give it a title, discipline and topic, and publish. Videos play through Instagram's public embed only when a visitor presses play; no Instagram login or token is used. Until the first reel is published, the Academy shows sample topics marked as samples.
+
 ## AI assistant ("Ask KEM")
 
 The assistant button appears on every page once `ANTHROPIC_API_KEY` is set (server only; the key never reaches the browser). It uses Claude Sonnet by default (`ANTHROPIC_MODEL` overrides it) and streams answers.

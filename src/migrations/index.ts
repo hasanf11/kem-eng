@@ -5,6 +5,7 @@ import * as migration_004_portal_submittals from './004_portal_submittals'
 import * as migration_005_admin_requests from './005_admin_requests'
 import * as migration_006_admin_settings from './006_admin_settings'
 import * as migration_007_assistant from './007_assistant'
+import * as migration_008_academy from './008_academy'
 
 export const migrations = [
   { up: migration_001_initial.up, down: migration_001_initial.down, name: '001_initial' },
@@ -14,4 +15,5 @@ export const migrations = [
   { up: migration_005_admin_requests.up, down: migration_005_admin_requests.down, name: '005_admin_requests' },
   { up: migration_006_admin_settings.up, down: migration_006_admin_settings.down, name: '006_admin_settings' },
   { up: migration_007_assistant.up, down: migration_007_assistant.down, name: '007_assistant' },
+  { up: migration_008_academy.up, down: migration_008_academy.down, name: '008_academy' },
 ]
