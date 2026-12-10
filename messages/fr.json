@@ -1,1 +1,1295 @@
-{}
+{
+  "meta": {
+    "title": "KEM Engineering · Bureau d’études MEP",
+    "description": "KEM Engineering conçoit, vérifie et réalise les installations techniques (CVC, électricité, plomberie) des bâtiments au Liban, en Afrique et dans le Golfe. Plus de 19 ans, plus de 85 projets, 8 disciplines, 49 systèmes."
+  },
+  "common": {
+    "skipToContent": "Aller au contenu",
+    "menu": "Menu",
+    "close": "Fermer",
+    "language": "Langue",
+    "sample": "Contenu d’exemple",
+    "learnMore": "En savoir plus",
+    "back": "Retour",
+    "whatsapp": "WhatsApp",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "callUs": "Appelez-nous"
+  },
+  "nav": {
+    "home": "Accueil",
+    "about": "À propos",
+    "contact": "Contact",
+    "startProject": "Lancer un projet",
+    "clientPortal": "Espace client",
+    "careers": "Carrières",
+    "startProjectPage": "Lancer un projet",
+    "services": "Services",
+    "projects": "Projets",
+    "feeCalculator": "Calculateur d’honoraires",
+    "costCalculator": "Calculateur de coût des travaux",
+    "checkDesign": "Check My Design",
+    "tenderEvaluation": "Analyse des offres",
+    "engineeringReport": "Rapport d’expertise indépendant",
+    "submittalsApproval": "Visas et approbations",
+    "portal": "Espace client",
+    "academy": "Académie",
+    "insights": "Articles",
+    "faq": "FAQ"
+  },
+  "footer": {
+    "tagline": "L’ingénierie MEP de bâtiments qui fonctionnent : conçus, coordonnés et mis en service par une seule équipe.",
+    "company": "Entreprise",
+    "services": "Services",
+    "tools": "Outils clients",
+    "reach": "Contacter KEM",
+    "regions": "Liban · Afrique · Golfe",
+    "rights": "© {year} KEM Engineering. Tous droits réservés.",
+    "builtFor": "Beyrouth, Liban"
+  },
+  "home": {
+    "eyebrow": "Bureau d’études MEP · Beyrouth",
+    "title": "Nous concevons les systèmes qui donnent vie aux bâtiments.",
+    "lead": "CVC, plomberie, protection incendie, électricité, courants faibles, GTB et systèmes spéciaux, conçus et coordonnés par une seule équipe au Liban, en Afrique et dans le Golfe.",
+    "ctaPrimary": "Lancer un projet",
+    "ctaSecondary": "Écrivez-nous sur WhatsApp",
+    "stats": {
+      "years": "Années d’expérience",
+      "projects": "Projets réalisés",
+      "disciplines": "Disciplines",
+      "systems": "Systèmes"
+    },
+    "experience": {
+      "label": "KEM Engineering : du terrain nu au bâtiment qui fonctionne",
+      "chapterNav": "Chapitres",
+      "skip": "Passer l’intro",
+      "scroll": "Faites défiler",
+      "chapters": {
+        "dusk": {
+          "short": "La ville",
+          "eyebrow": "Bureau d’études MEP · Beyrouth",
+          "title": "Chaque skyline repose sur des systèmes invisibles.",
+          "lead": "Air, eau, énergie, sécurité et données : KEM Engineering conçoit les réseaux qui donnent vie aux bâtiments, au Liban, en Afrique et dans le Golfe."
+        },
+        "night": {
+          "short": "La nuit tombe",
+          "eyebrow": "Plus de 19 ans · plus de 85 projets",
+          "title": "La nuit tombe. La ville s’allume.",
+          "lead": "Éclairage, ascenseurs, pompes et groupes froids répondent dès qu’on en a besoin. Quand le MEP est bien fait, personne ne le remarque."
+        },
+        "build": {
+          "short": "Chantier",
+          "eyebrow": "Dès la première dalle",
+          "title": "Étage par étage, tout est coordonné avant d’être construit.",
+          "lead": "KEM étudie chaque colonne, gaine et local technique avant le coulage du béton, pour que le chantier n’attende jamais les plans."
+        },
+        "facade": {
+          "short": "Façade",
+          "eyebrow": "Enveloppe et réseaux",
+          "title": "Le vitrage se referme. Les systèmes attendent à l’intérieur.",
+          "lead": "Derrière le verre, chaque gaine, tuyau et câble est déjà défini."
+        },
+        "xray": {
+          "short": "Rayons X",
+          "eyebrow": "8 disciplines · 49 systèmes",
+          "title": "Voyez ce que cache la façade.",
+          "lead": "CVC, plomberie, protection incendie, électricité, courants faibles, GTB, systèmes spéciaux et services d’ingénierie : chacun conçu par KEM et codifié dans notre nomenclature des systèmes MEP."
+        },
+        "clash": {
+          "short": "BIM",
+          "eyebrow": "Coordination BIM",
+          "title": "Les conflits se règlent à l’écran, pas sur le chantier.",
+          "lead": "La maquette BIM de KEM vérifie chaque croisement avant la pose. Chaque conflit est redirigé et validé avant que l’entreprise ne coupe le moindre tuyau."
+        },
+        "final": {
+          "short": "Prêt",
+          "eyebrow": "Votre projet",
+          "title": "Conçu pour fonctionner dès la première nuit.",
+          "lead": "Dites-nous ce que vous construisez. KEM vous accompagne de l’esquisse à la mise en service."
+        }
+      },
+      "legend": "Nomenclature des systèmes MEP",
+      "clashPanel": {
+        "title": "Détection des conflits · Niveau {floor}",
+        "items": {
+          "PL": "Canalisation d’eau × gaine de soufflage",
+          "FF": "Collecteur sprinkler × gaine de soufflage",
+          "EL": "Chemin de câbles × gaine de soufflage"
+        },
+        "detected": "Conflit",
+        "rerouting": "Nouveau tracé",
+        "resolved": "Résolu",
+        "summaryOpen": "{count, plural, one {# conflit ouvert} other {# conflits ouverts}}",
+        "summaryDone": "0 conflit · prêt pour le chantier"
+      }
+    },
+    "ctaExplore": "Découvrir ce que fait KEM"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Cet étage n’est pas encore construit.",
+    "lead": "La page que vous cherchez a été déplacée ou n’a jamais existé.",
+    "cta": "Retour à l’accueil"
+  },
+  "search": {
+    "open": "Rechercher sur le site",
+    "placeholder": "Systèmes, codes, normes… ex. HV-02, groupe froid, NFPA 13",
+    "disciplines": "Disciplines",
+    "empty": "Aucun résultat pour « {q} ».",
+    "hint": "Astuce : appuyez sur / ou Ctrl K pour chercher depuis n’importe quelle page."
+  },
+  "thankYou": {
+    "meta": "Merci",
+    "eyebrow": "Bien reçu",
+    "title": "Merci. Votre demande est entre les mains de KEM.",
+    "lead": "Un ingénieur KEM vous répondra sous un jour ouvré. Une confirmation a été envoyée à votre adresse e-mail.",
+    "ref": "Référence : {ref}",
+    "home": "Retour à l’accueil",
+    "whatsapp": "Urgent ? Écrivez-nous sur WhatsApp",
+    "types": {
+      "careers": {
+        "title": "Merci. Votre candidature est bien arrivée chez KEM.",
+        "lead": "Notre équipe étudie chaque candidature. Si votre profil correspond à un poste, nous vous contacterons pour un entretien."
+      },
+      "start-project": {
+        "title": "Merci. Votre demande de projet est entre les mains de KEM.",
+        "lead": "Un ingénieur KEM étudiera votre projet et vous répondra sous un jour ouvré avec les prochaines étapes."
+      },
+      "check-design": {
+        "title": "Merci. Votre demande de vérification est entre les mains de KEM.",
+        "lead": "Un ingénieur KEM examinera vos fichiers et vous répondra sous un jour ouvré avec le périmètre, les honoraires et le délai."
+      },
+      "tender": {
+        "title": "Merci. Votre demande d’analyse des offres est entre les mains de KEM.",
+        "lead": "Un ingénieur KEM examinera les documents et vous répondra sous un jour ouvré avec les honoraires et la date du rapport."
+      },
+      "report": {
+        "title": "Merci. Votre demande de rapport est entre les mains de KEM.",
+        "lead": "Un ingénieur senior de KEM étudiera votre demande et vous répondra sous un jour ouvré avec le périmètre, les honoraires et le délai."
+      },
+      "submittals": {
+        "title": "Merci. Votre demande de visa est entre les mains de KEM.",
+        "lead": "Un ingénieur KEM examinera le dossier et vous répondra sous un jour ouvré avec les honoraires et la date de nouvelle soumission."
+      }
+    }
+  },
+  "calc": {
+    "projectType": "Type de projet",
+    "area": "Surface bâtie",
+    "areaUnit": "m²",
+    "location": "Localisation",
+    "scope": "Mission de conception",
+    "spec": "Niveau de prestation",
+    "disciplines": "Disciplines",
+    "types": {
+      "residential": "Résidentiel",
+      "office": "Bureaux / commerce",
+      "hotel": "Hôtel / hôtellerie",
+      "hospital": "Hôpital / santé",
+      "retail": "Commerce / centre commercial",
+      "industrial": "Industriel / entrepôt",
+      "education": "École / université",
+      "mixedUse": "Usage mixte"
+    },
+    "locations": {
+      "lebanon": "Liban",
+      "gulf": "Golfe",
+      "africa": "Afrique"
+    },
+    "scopes": {
+      "concept": "Esquisse",
+      "full": "Conception MEP complète",
+      "fullBim": "Conception + plans d’exécution BIM",
+      "fullSupervision": "Conception + suivi de chantier"
+    },
+    "specs": {
+      "standard": "Standard",
+      "premium": "Supérieur",
+      "luxury": "Luxe"
+    },
+    "feeRange": "Honoraires de conception estimés",
+    "costRange": "Fourniture et pose MEP estimées",
+    "perM2": "par m²",
+    "between": "{low} – {high}",
+    "disclaimer": "Estimation budgétaire uniquement, basée sur des tarifs courants. Ce n’est ni un devis, ni une offre, ni un conseil d’ingénierie. Les honoraires et coûts réels dépendent de la conception, du site, des prix du marché et du périmètre final. KEM ne confirme des chiffres que dans une proposition signée, après étude de votre projet.",
+    "sampleRates": "Tarifs d’exemple : à confirmer par KEM",
+    "areaHint": "Surface bâtie brute, sous-sols et locaux techniques compris.",
+    "selectAll": "Tout sélectionner",
+    "selectOne": "Effacer",
+    "byDiscipline": "Par discipline",
+    "requestProposal": "Demander une proposition",
+    "downloadPdf": "PDF",
+    "whatsapp": "WhatsApp",
+    "generated": "Établi le {date}",
+    "inputs": "Vos données",
+    "feeCalc": {
+      "meta": {
+        "title": "Calculateur d’honoraires de conception MEP",
+        "description": "Estimez les honoraires de conception MEP de votre bâtiment au Liban, dans le Golfe ou en Afrique : par type de projet, surface, mission et discipline."
+      },
+      "eyebrow": "Calculateur d’honoraires",
+      "title": "Combien coûtera la conception MEP ?",
+      "lead": "Une fourchette budgétaire pour les honoraires d’ingénierie MEP, selon le type et la taille du bâtiment, sa localisation et la mission souhaitée. Modifiez une donnée : l’estimation se met à jour aussitôt.",
+      "scopeText": {
+        "concept": "Esquisse et avant-projet, choix des systèmes et surfaces techniques.",
+        "full": "De l’esquisse à l’appel d’offres : plans, notes de calcul, CCTP et DQE.",
+        "fullBim": "Conception complète, maquette BIM coordonnée et plans d’exécution.",
+        "fullSupervision": "Conception complète, suivi de chantier, essais et mise en service."
+      },
+      "includes": {
+        "concept": [
+          "Note de conception MEP et choix des systèmes",
+          "Réservation des locaux techniques et gaines",
+          "Estimation préliminaire des charges",
+          "Estimation budgétaire"
+        ],
+        "full": [
+          "Notes de calcul et nomenclatures d’équipements",
+          "Plans de conception et de consultation",
+          "CCTP et DQE",
+          "Assistance à l’appel d’offres et analyse des offres"
+        ],
+        "fullBim": [
+          "Tout le contenu de la conception MEP complète",
+          "Maquette BIM coordonnée (LOD 300–350)",
+          "Rapports de détection des conflits",
+          "Plans d’exécution et de réservations MEP"
+        ],
+        "fullSupervision": [
+          "Tout le contenu de la conception MEP complète",
+          "Visa des documents et plans d’exécution",
+          "Visites de chantier régulières et comptes rendus",
+          "Essais, mise en service et réception"
+        ]
+      },
+      "includedTitle": "Compris dans cette mission",
+      "esNote": "Les services d’ingénierie (ES), comme les études énergétiques et les autorisations administratives, sont inclus dans les honoraires ci-dessus.",
+      "whatsappText": "Bonjour KEM, j’ai utilisé le calculateur d’honoraires : {type}, {area} m². Estimation : {range}. Je souhaite une proposition.",
+      "howTitle": "Comment l’estimation est calculée",
+      "how": [
+        "Nous estimons le budget des travaux MEP selon le type, la surface et la localisation du bâtiment.",
+        "Les honoraires sont une part courante de ce budget pour la mission choisie, avec un minimum pour les petits projets.",
+        "La répartition par discipline suit la ventilation habituelle des budgets MEP pour ce type de bâtiment."
+      ],
+      "pdfTitle": "Estimation des honoraires de conception MEP"
+    },
+    "prefill": {
+      "notice": "Nous avons repris les éléments de votre estimation. Vérifiez-les, ajoutez ce que nous devons savoir et envoyez.",
+      "fee": "Estimation d’honoraires depuis le site : {scope}, {range}. Merci de m’envoyer une proposition.",
+      "cost": "Estimation du budget des travaux MEP depuis le site : prestation {spec}, {range}. Merci de me contacter pour la conception."
+    },
+    "costCalc": {
+      "meta": {
+        "title": "Calculateur de coût des travaux MEP",
+        "description": "Estimez le budget de fourniture et pose MEP de votre bâtiment au Liban, dans le Golfe ou en Afrique, réparti par discipline."
+      },
+      "eyebrow": "Calculateur de coût des travaux",
+      "title": "Budgétez les lots techniques avant le premier plan.",
+      "lead": "Un budget prévisionnel pour la fourniture et la pose MEP : CVC, plomberie, protection incendie, électricité, courants faibles, GTB et systèmes spéciaux. Pour planifier le financement et comparer les offres.",
+      "specText": {
+        "standard": "Systèmes fiables, marques locales et régionales, finitions conformes aux normes.",
+        "premium": "Équipements plus performants, marques européennes, plus d’automatisation.",
+        "luxury": "Équipements haut de gamme, redondance complète, pilotage intelligent partout."
+      },
+      "includedTitle": "Compris",
+      "included": [
+        "Fourniture des équipements MEP",
+        "Pose et essais",
+        "Frais généraux courants de l’entreprise"
+      ],
+      "excludedTitle": "Non compris",
+      "excluded": [
+        "Gros œuvre et finitions",
+        "Frais de raccordement aux réseaux publics",
+        "Honoraires de conception et TVA"
+      ],
+      "whatsappText": "Bonjour KEM, j’ai utilisé le calculateur de coût des travaux : {type}, {area} m². Budget MEP : {range}. J’aimerais en parler.",
+      "howTitle": "Comment l’estimation est calculée",
+      "how": [
+        "Des prix courants de fourniture et pose MEP au m² pour votre type de bâtiment.",
+        "Ajustés selon la localisation et le niveau de prestation choisi.",
+        "Répartis par discipline selon la ventilation habituelle des budgets MEP pour ce type de bâtiment."
+      ],
+      "pdfTitle": "Estimation du coût des travaux MEP"
+    }
+  },
+  "hub": {
+    "eyebrow": "Outils clients",
+    "title": "Préparez votre projet avant la première réunion.",
+    "lead": "Obtenez un budget rapide pour la conception et les travaux, envoyez vos plans pour vérification ou demandez un second avis à KEM.",
+    "tabs": {
+      "fee": "Honoraires",
+      "cost": "Coût des travaux"
+    },
+    "quickNote": "Estimation rapide",
+    "fullCalc": "Ouvrir le calculateur complet",
+    "talk": "En parler avec KEM",
+    "services": {
+      "title": "Demander un service",
+      "checkDesign": {
+        "title": "Check My Design",
+        "text": "Déposez vos plans DWG ou PDF sous accord de confidentialité. KEM vous renvoie des remarques claires."
+      },
+      "tender": {
+        "title": "Analyse des offres",
+        "text": "Envoyez le dossier de consultation et les offres. KEM les compare et recommande la meilleure."
+      },
+      "report": {
+        "title": "Rapport d’expertise indépendant",
+        "text": "Un second avis qui ne travaille que pour vous : conformité, dimensionnement, prix, risques."
+      },
+      "submittals": {
+        "title": "Visas et approbations",
+        "text": "Bloqué au visa du maître d’œuvre ? KEM prépare vos documents et les suit jusqu’au code A."
+      },
+      "request": "Demander"
+    },
+    "trust": {
+      "partners": "Partenaires technologiques",
+      "standards": "Conçu selon les normes internationales"
+    },
+    "portal": {
+      "title": "Espace client",
+      "text": "Les clients de KEM suivent l’avancement par phase et par discipline, téléchargent les plans et suivent leurs visas en un seul endroit.",
+      "access": "Demander un accès",
+      "signIn": "Se connecter"
+    }
+  },
+  "forms": {
+    "optional": "facultatif",
+    "name": "Nom complet",
+    "email": "E-mail",
+    "phone": "Téléphone / WhatsApp",
+    "company": "Société",
+    "topic": "À quel sujet ?",
+    "message": "Message",
+    "topics": {
+      "project": "Un nouveau projet",
+      "service": "Un service ou outil KEM",
+      "portal": "Accès à l’espace client",
+      "careers": "Carrières",
+      "other": "Autre chose"
+    },
+    "consent": "J’accepte que KEM utilise ces informations pour répondre à ma demande, comme décrit dans la <link>politique de confidentialité</link>.",
+    "send": "Envoyer le message",
+    "sending": "Envoi…",
+    "whatsappFallback": "Ou écrivez à KEM sur WhatsApp.",
+    "errors": {
+      "required": "Ce champ est obligatoire.",
+      "email": "Saisissez une adresse e-mail valide.",
+      "phone": "Chiffres, espaces et + uniquement.",
+      "tooLong": "Ce texte est trop long.",
+      "consent": "Veuillez accepter pour continuer.",
+      "invalid": "Veuillez vérifier ce champ.",
+      "nda": "Veuillez accepter les conditions de confidentialité.",
+      "files": "Veuillez ajouter au moins un fichier.",
+      "number": "Saisissez un nombre."
+    },
+    "submitErrors": {
+      "server": "Une erreur est survenue et votre message n’a pas été envoyé.",
+      "rateLimited": "Trop de messages en peu de temps. Réessayez dans quelques minutes.",
+      "captcha": "La vérification anti-spam a échoué. Veuillez réessayer.",
+      "invalid": "Certains champs sont à vérifier."
+    }
+  },
+  "emails": {
+    "received": {
+      "subject": "KEM Engineering a bien reçu votre demande",
+      "title": "Merci, {name}",
+      "body": "Nous avons bien reçu votre demande ; un ingénieur KEM vous répondra sous un jour ouvré. En cas d’urgence, répondez à cet e-mail ou écrivez-nous sur WhatsApp.",
+      "reference": "Votre demande : {summary}"
+    },
+    "portal": {
+      "open": "Ouvrir l’espace client",
+      "status": {
+        "preparing": "En préparation",
+        "submitted": "Soumis",
+        "underReview": "En cours d’examen",
+        "returned": "Retourné"
+      },
+      "codes": {
+        "A": "Approuvé",
+        "B": "Approuvé avec observations",
+        "C": "À reprendre et resoumettre",
+        "D": "Refusé"
+      },
+      "submittal": {
+        "title": "Mise à jour d’un document soumis",
+        "subjectCode": "{project} : document {number} retourné, code {code} ({codeName})",
+        "subjectStatus": "{project} : document {number} – {status}",
+        "statusLine": "Statut : {status}"
+      },
+      "document": {
+        "title": "Nouveau document partagé",
+        "subject": "{project} : nouveau document « {title} »",
+        "body": "KEM a partagé un nouveau document pour {project}. Vous pouvez le consulter et le télécharger dans l’espace client."
+      }
+    }
+  },
+  "about": {
+    "meta": {
+      "title": "À propos de KEM",
+      "description": "KEM Engineering est un bureau d’études MEP basé à Beyrouth, avec plus de 19 ans d’expérience et plus de 85 projets au Liban, en Afrique et dans le Golfe."
+    },
+    "eyebrow": "À propos de KEM Engineering",
+    "title": "Une seule équipe MEP, du premier croquis au dernier essai.",
+    "lead": "KEM Engineering est un bureau d’études MEP basé à Beyrouth, au Liban. Depuis plus de 19 ans, nous concevons, coordonnons et mettons en service les systèmes qui font fonctionner les bâtiments, au Liban, en Afrique et dans le Golfe.",
+    "story": {
+      "title": "Pourquoi KEM",
+      "p1": "Les installations mécaniques, électriques et de plomberie sont le système nerveux d’un bâtiment. C’est aussi là que naissent la plupart des retards de chantier, des dépassements de budget et des problèmes de réception.",
+      "p2": "KEM a été créé pour y remédier. Une seule équipe couvre les 8 disciplines MEP : CVC, plomberie, incendie, énergie, courants faibles, GTB et systèmes spéciaux sont conçus ensemble, coordonnés en BIM et vérifiés avant d’arriver sur le chantier.",
+      "p3": "Nos clients nous confient des conceptions neuves, des seconds avis indépendants, des analyses d’offres et l’obtention des visas."
+    },
+    "approach": {
+      "title": "Notre méthode",
+      "steps": {
+        "s1": {
+          "title": "Comprendre",
+          "text": "Programme, visite du site, réglementation et budget. Nous définissons ce que le bâtiment doit faire avant de dimensionner quoi que ce soit."
+        },
+        "s2": {
+          "title": "Concevoir",
+          "text": "Notes de calcul et plans pour les 8 disciplines, selon ASHRAE, NFPA, BS EN et IEC."
+        },
+        "s3": {
+          "title": "Coordonner",
+          "text": "Une maquette BIM unique. Les conflits sont détectés à l’écran et résolus avant l’appel d’offres."
+        },
+        "s4": {
+          "title": "Réaliser",
+          "text": "DQE, assistance à l’appel d’offres, plans d’exécution, visas et suivi de chantier."
+        },
+        "s5": {
+          "title": "Mettre en service",
+          "text": "Essais, mise en service et réception, pour que les systèmes fonctionnent dès le premier jour."
+        }
+      }
+    },
+    "regions": {
+      "title": "Où nous intervenons",
+      "lebanon": "Liban",
+      "lebanonText": "Siège à Beyrouth. Projets résidentiels, tertiaires, de santé et hôteliers.",
+      "africa": "Afrique",
+      "africaText": "Conception et assistance chantier pour promoteurs et entreprises sur tout le continent.",
+      "gulf": "Golfe",
+      "gulfText": "Conception, BIM et plans d’exécution pour des projets dans les pays du CCG."
+    },
+    "values": {
+      "title": "Ce que nos clients peuvent attendre",
+      "v1": {
+        "title": "Des ingénieurs, pas seulement des plans",
+        "text": "Chaque système est calculé et justifié, jamais copié du projet précédent."
+      },
+      "v2": {
+        "title": "Du côté du client",
+        "text": "Nos rapports indépendants ne travaillent que pour le client. Aucune commission de fournisseur."
+      },
+      "v3": {
+        "title": "Clairs et dans les délais",
+        "text": "Missions définies, points d’avancement réguliers et un espace en ligne pour suivre chaque phase."
+      }
+    },
+    "cta": {
+      "title": "Un projet en tête ?",
+      "text": "Parlez-nous-en. Nous répondons sous un jour ouvré.",
+      "button": "Contacter KEM"
+    },
+    "systemsCount": "{count, plural, one {# système} other {# systèmes}}"
+  },
+  "contact": {
+    "meta": {
+      "title": "Contact",
+      "description": "Contactez KEM Engineering à Beyrouth par formulaire, WhatsApp, e-mail ou téléphone."
+    },
+    "eyebrow": "Contact",
+    "title": "Parlons de votre bâtiment.",
+    "lead": "Envoyez-nous un message, appelez-nous ou écrivez-nous sur WhatsApp. Un ingénieur KEM répond sous un jour ouvré.",
+    "formTitle": "Envoyer un message",
+    "direct": "Contact direct",
+    "person": "Interlocuteur",
+    "hours": "Horaires",
+    "hoursValue": "Du lundi au vendredi, de 8 h 30 à 17 h 30 (heure de Beyrouth)",
+    "whatsappCta": "Discuter sur WhatsApp",
+    "map": {
+      "title": "Localisation de KEM Engineering",
+      "notice": "La carte est fournie par Google et ne se charge que si vous le demandez.",
+      "load": "Afficher la carte",
+      "open": "Ouvrir dans Google Maps"
+    }
+  },
+  "uploads": {
+    "drop": "Déposez vos fichiers ici ou cliquez pour choisir",
+    "hint": "{types} · {max} Mo max. par fichier · {count} fichiers max.",
+    "tooMany": "Vous pouvez ajouter jusqu’à {max} fichiers.",
+    "type": "{name} : ce type de fichier n’est pas accepté ({types}).",
+    "size": "{name} : le fichier dépasse {max} Mo.",
+    "unavailable": "Le dépôt de fichiers est indisponible pour le moment. Envoyez vos fichiers à KEM par e-mail ou WhatsApp.",
+    "failed": "L’envoi a échoué. Veuillez réessayer.",
+    "error": "Échec",
+    "remove": "Retirer {name}"
+  },
+  "startProject": {
+    "meta": {
+      "title": "Lancer un projet",
+      "description": "Présentez votre projet à KEM Engineering et recevez une réponse sous un jour ouvré."
+    },
+    "eyebrow": "Lancer un projet",
+    "title": "Dites-nous ce que vous construisez.",
+    "lead": "Trois étapes courtes. Un ingénieur KEM étudie chaque demande et répond sous un jour ouvré avec les prochaines étapes et, si possible, une proposition d’honoraires.",
+    "steps": {
+      "project": "Projet",
+      "services": "Mission",
+      "contact": "Vos coordonnées"
+    },
+    "next": "Continuer",
+    "back": "Retour",
+    "submit": "Envoyer la demande",
+    "projectName": "Nom du projet",
+    "city": "Ville / quartier",
+    "floors": "Nombre d’étages",
+    "stage": "Où en est le projet ?",
+    "stages": {
+      "idea": "Idée / faisabilité",
+      "concept": "Esquisse",
+      "design": "Conception détaillée",
+      "tender": "Appel d’offres",
+      "construction": "En chantier",
+      "operation": "Bâtiment existant"
+    },
+    "services": "De quels services avez-vous besoin ?",
+    "serviceOptions": {
+      "design": "Conception MEP",
+      "bim": "BIM et plans d’exécution",
+      "boq": "DQE et estimation",
+      "supervision": "Suivi de chantier",
+      "commissioning": "Essais et mise en service",
+      "review": "Vérification / second avis",
+      "tender": "Analyse des offres",
+      "submittals": "Visas et approbations"
+    },
+    "disciplinesHint": "Cochez tout ce qui s’applique.",
+    "budget": "Budget travaux approximatif",
+    "startDate": "Démarrage prévu",
+    "description": "Décrivez le projet",
+    "descriptionHint": "Usage, taille, exigences particulières, tout ce que nous devons savoir.",
+    "files": "Plans ou programme",
+    "role": "Votre rôle",
+    "preferredContact": "Moyen de contact préféré",
+    "contactMethods": {
+      "whatsapp": "WhatsApp",
+      "email": "E-mail",
+      "phone": "Appel téléphonique"
+    },
+    "summary": "Récapitulatif"
+  },
+  "careers": {
+    "meta": {
+      "title": "Carrières",
+      "description": "Rejoignez l’équipe MEP de KEM Engineering à Beyrouth : ingénieurs d’études, coordinateurs BIM et ingénieurs travaux."
+    },
+    "eyebrow": "Carrières chez KEM",
+    "title": "Concevez des bâtiments qui fonctionnent.",
+    "lead": "Nous sommes une équipe MEP resserrée qui conçoit, coordonne et met en service des projets au Liban, en Afrique et dans le Golfe. Si l’ingénierie bien faite vous tient à cœur, écrivez-nous.",
+    "why": {
+      "title": "Pourquoi KEM",
+      "w1": {
+        "title": "De la vraie ingénierie",
+        "text": "Calculs, coordination et chantier sur chaque projet, pas seulement du dessin."
+      },
+      "w2": {
+        "title": "Les 8 disciplines",
+        "text": "Travaillez aux côtés d’ingénieurs CVC, plomberie, incendie, électricité, courants faibles, GTB et systèmes spéciaux."
+      },
+      "w3": {
+        "title": "Le BIM d’abord",
+        "text": "Revit MEP, détection des conflits et plans d’exécution font partie du quotidien."
+      },
+      "w4": {
+        "title": "Des projets régionaux",
+        "text": "Liban, Afrique et Golfe : normes, climats et clients différents."
+      }
+    },
+    "openings": "Postes ouverts",
+    "noOpenings": "Aucun poste ouvert pour le moment. Envoyez une candidature spontanée ci-dessous.",
+    "apply": "Postuler",
+    "formTitle": "Postuler chez KEM",
+    "position": "Poste",
+    "openApplication": "Candidature spontanée",
+    "discipline": "Discipline principale",
+    "otherDiscipline": "Autre",
+    "experience": "Années d’expérience",
+    "experienceOptions": {
+      "0-2": "0 à 2 ans",
+      "3-5": "3 à 5 ans",
+      "6-10": "6 à 10 ans",
+      "10+": "Plus de 10 ans"
+    },
+    "linkedin": "Profil LinkedIn",
+    "coverLetter": "Message",
+    "cv": "CV",
+    "cvMissingUploads": "Le dépôt de fichiers est indisponible : envoyez votre CV à {email} en mentionnant cette candidature.",
+    "submit": "Envoyer la candidature",
+    "fullTime": "Temps plein",
+    "location": "Beyrouth"
+  },
+  "services": {
+    "meta": {
+      "title": "Services d’ingénierie MEP",
+      "description": "8 disciplines MEP et 49 systèmes conçus par KEM Engineering : CVC, plomberie, protection incendie, électricité, courants faibles, GTB, systèmes spéciaux et services d’ingénierie."
+    },
+    "eyebrow": "Services",
+    "title": "8 disciplines. 49 systèmes. Une conception coordonnée.",
+    "lead": "Chaque système de la nomenclature MEP de KEM a un code, une méthode de conception et un ingénieur responsable. Choisissez une discipline pour voir ce que nous concevons.",
+    "systemsCount": "{count, plural, one {# système} other {# systèmes}}",
+    "breadcrumb": "Fil d’Ariane",
+    "systemsTitle": "Les systèmes que nous concevons",
+    "scopeTitle": "Ce que couvre KEM",
+    "deliverablesTitle": "Livrables courants",
+    "standardsTitle": "Normes et codes",
+    "disciplineCta": "Besoin d’une conception {name} ou d’un second avis ?",
+    "moreDisciplines": "Autres disciplines",
+    "ctaTitle": "Vous ne savez pas quelles disciplines il vous faut ?",
+    "ctaText": "Parlez-nous du bâtiment. KEM vous proposera la bonne mission.",
+    "systemDesignTitle": "Ce que KEM conçoit",
+    "applicationsTitle": "Applications courantes",
+    "systemCta": "Besoin de {name} sur votre projet ?",
+    "otherSystems": "Autres systèmes {name}",
+    "searchLabel": "Rechercher parmi 49 systèmes, codes et normes"
+  },
+  "projects": {
+    "meta": {
+      "title": "Projets",
+      "description": "Projets d’ingénierie MEP de KEM Engineering au Liban, en Afrique et dans le Golfe : résidentiel, santé, hôtellerie, bureaux, commerce et industrie."
+    },
+    "eyebrow": "Projets",
+    "title": "Plus de {count} projets, une même exigence.",
+    "lead": "Tours, hôpitaux, resorts, centres commerciaux et usines au Liban, en Afrique et dans le Golfe. Filtrez par secteur, région ou discipline.",
+    "filters": "Filtrer les projets",
+    "allSectors": "Tous les secteurs",
+    "allDisciplines": "Toutes les disciplines",
+    "allStatuses": "Tous les statuts",
+    "allRegions": "Toutes",
+    "reset": "Réinitialiser",
+    "count": "{count, plural, one {# projet} other {# projets}}",
+    "none": "Aucun projet ne correspond à ces filtres.",
+    "status": {
+      "label": "Statut",
+      "completed": "Livré",
+      "construction": "En chantier",
+      "design": "En conception"
+    },
+    "has3d": "Étude de cas 3D",
+    "detail": {
+      "location": "Localisation",
+      "sector": "Secteur",
+      "year": "Année",
+      "area": "Surface bâtie",
+      "areaValue": "{area} m²",
+      "floors": "Étages",
+      "overview": "Présentation",
+      "disciplines": "Disciplines MEP",
+      "services": "Rôle de KEM",
+      "explore3d": "Explorer l’étude de cas 3D",
+      "video": "Vidéo",
+      "gallery": "Galerie",
+      "playVideo": "Lire la vidéo",
+      "openImage": "Ouvrir la photo {n}",
+      "closeImage": "Fermer",
+      "previousImage": "Photo précédente",
+      "nextImage": "Photo suivante",
+      "ctaTitle": "Vous préparez un projet similaire ?",
+      "ctaText": "Parlez-nous du bâtiment, de sa localisation et de son avancement. KEM vous répondra avec une proposition pour la mission MEP.",
+      "allProjects": "Tous les projets",
+      "related": "Projets similaires"
+    }
+  },
+  "serviceForms": {
+    "sections": {
+      "project": "Le projet",
+      "files": "Plans et documents",
+      "contact": "Vos coordonnées"
+    },
+    "files": "Déposer des fichiers",
+    "ndaFirst": "Je souhaite que KEM signe un accord de confidentialité avant tout partage de fichiers",
+    "ndaFirstNote": "Aucun problème. Envoyez la demande sans fichiers : KEM vous enverra par e-mail un accord à signer, puis un lien de dépôt privé.",
+    "uploadsOff": "Le dépôt en ligne est indisponible pour le moment. Envoyez la demande et KEM vous répondra avec un lien sécurisé, ou envoyez vos fichiers à {email}.",
+    "ndaAccept": "J’accepte les <link>conditions de confidentialité des fichiers déposés</link> : KEM garde mes fichiers privés et ne les utilise que pour cette demande.",
+    "submit": "Envoyer la demande",
+    "fields": {
+      "projectName": {
+        "label": "Nom du projet"
+      },
+      "stage": {
+        "label": "Phase de conception",
+        "options": {
+          "concept": "Esquisse",
+          "schematic": "Avant-projet",
+          "detailed": "Projet / conception détaillée",
+          "tender": "Dossier de consultation",
+          "construction": "En chantier",
+          "asBuilt": "Livré / DOE"
+        }
+      },
+      "disciplines": {
+        "label": "Disciplines concernées"
+      },
+      "packages": {
+        "label": "Lots de l’appel d’offres",
+        "hint": "Les lots MEP couverts par les offres."
+      },
+      "focus": {
+        "label": "Sur quoi doit porter la vérification ?",
+        "options": {
+          "compliance": "Conformité aux normes (NFPA, ASHRAE, BS EN…)",
+          "sizing": "Dimensionnement des équipements et réseaux",
+          "coordination": "Coordination et conflits",
+          "value": "Coûts et optimisation",
+          "constructability": "Constructibilité",
+          "energy": "Efficacité énergétique"
+        }
+      },
+      "bidders": {
+        "label": "Nombre d’offres",
+        "options": {
+          "2": "2",
+          "3": "3",
+          "4-5": "4 à 5",
+          "6+": "6 ou plus"
+        }
+      },
+      "scope": {
+        "label": "De quoi avez-vous besoin ?",
+        "options": {
+          "technical": "Vérification de la conformité technique",
+          "commercial": "Comparaison financière",
+          "clarifications": "Questions de clarification aux soumissionnaires",
+          "recommendation": "Recommandation d’attribution",
+          "negotiation": "Assistance à la négociation"
+        }
+      },
+      "purpose": {
+        "label": "À quoi servira le rapport ?",
+        "options": {
+          "secondOpinion": "Second avis sur une conception",
+          "financing": "Financement bancaire ou investisseur",
+          "purchase": "Acquisition d’un bâtiment (due diligence)",
+          "dispute": "Litige ou réclamation",
+          "insurance": "Assurance",
+          "handover": "Réception",
+          "other": "Autre"
+        }
+      },
+      "coverage": {
+        "label": "Que doit couvrir le rapport ?",
+        "options": {
+          "compliance": "Conformité aux normes et au contrat",
+          "sizing": "Dimensionnement et capacité",
+          "pricing": "Prix et quantités",
+          "quality": "Qualité d’installation",
+          "risks": "Risques et recommandations",
+          "siteVisit": "Visite du site"
+        }
+      },
+      "consultant": {
+        "label": "Maître d’œuvre ou bureau de contrôle",
+        "hint": "Celui qui examine et vise vos documents."
+      },
+      "items": {
+        "label": "Que faut-il faire approuver ?",
+        "options": {
+          "materials": "Fiches matériaux",
+          "shopDrawings": "Plans d’exécution",
+          "calculations": "Notes de calcul",
+          "methodStatements": "Procédures d’exécution",
+          "samples": "Échantillons et prototypes",
+          "asBuilt": "Plans de récolement",
+          "omManuals": "Manuels d’exploitation et maintenance"
+        }
+      },
+      "currentCode": {
+        "label": "Dernière réponse du maître d’œuvre",
+        "options": {
+          "none": "Pas encore soumis",
+          "B": "B · Approuvé avec observations",
+          "C": "C · À reprendre et resoumettre",
+          "D": "D · Refusé"
+        }
+      },
+      "count": {
+        "label": "Nombre de documents"
+      },
+      "deadline": {
+        "label": "Échéance"
+      },
+      "message": {
+        "label": "Autre chose que KEM devrait savoir ?"
+      }
+    }
+  },
+  "servicePages": {
+    "common": {
+      "codeLabel": "Service {code}",
+      "how": "Comment ça marche",
+      "deliverables": "Ce que vous recevez",
+      "confidential": {
+        "title": "Vos fichiers restent confidentiels",
+        "points": [
+          "Les fichiers vont directement dans un stockage privé et chiffré : jamais par e-mail ni via un lien public.",
+          "Seuls les ingénieurs KEM affectés à votre demande peuvent les ouvrir.",
+          "Ils ne servent qu’à cette demande et sont supprimés sur simple demande à sa clôture.",
+          "KEM signe votre accord de confidentialité avant tout partage, si vous le souhaitez."
+        ]
+      },
+      "formTitle": "Envoyer votre demande",
+      "formLead": "KEM répond sous un jour ouvré avec le périmètre, les honoraires et le délai.",
+      "questions": "Des questions avant ?",
+      "otherServices": "Autres services clients"
+    },
+    "checkDesign": {
+      "meta": {
+        "title": "Check My Design : vérification indépendante de conception MEP",
+        "description": "Déposez vos plans MEP sous accord de confidentialité. KEM vérifie conformité, dimensionnement et coordination et vous renvoie des remarques claires et hiérarchisées."
+      },
+      "eyebrow": "Check My Design",
+      "title": "Un regard extérieur sur vos plans MEP.",
+      "lead": "Déposez vos fichiers DWG, PDF ou Revit sous accord de confidentialité. Les ingénieurs de KEM vérifient la conformité aux normes, le dimensionnement et la coordination, et vous renvoient des remarques claires et exploitables.",
+      "steps": [
+        {
+          "title": "Dépôt sous confidentialité",
+          "text": "Envoyez vos plans, notes de calcul et CCTP via un lien de dépôt privé."
+        },
+        {
+          "title": "Devis ferme",
+          "text": "KEM confirme le périmètre, les honoraires et le délai avant de commencer."
+        },
+        {
+          "title": "Vérification technique",
+          "text": "Les responsables de discipline contrôlent chaque planche au regard des normes, du programme et des règles de l’art."
+        },
+        {
+          "title": "Rapport de vérification",
+          "text": "Vous recevez des plans annotés et un tableau de remarques classées par priorité."
+        }
+      ],
+      "deliverables": [
+        "Tableau de remarques : critiques, majeures, mineures",
+        "Plans PDF annotés",
+        "Références normatives pour chaque point",
+        "Un échange avec les ingénieurs vérificateurs"
+      ]
+    },
+    "tender": {
+      "meta": {
+        "title": "Analyse des offres MEP",
+        "description": "KEM compare les offres MEP ligne par ligne : conformité technique, prix, quantités et exclusions, puis recommande la meilleure."
+      },
+      "eyebrow": "Analyse des offres",
+      "title": "Choisissez la bonne entreprise MEP, pas seulement la moins chère.",
+      "lead": "Envoyez le dossier de consultation et les offres reçues. KEM vérifie chaque offre au regard du CCTP, homogénéise les prix et vous dit quelle offre présente le meilleur rapport qualité-prix, et pourquoi.",
+      "steps": [
+        {
+          "title": "Partagez la consultation",
+          "text": "Déposez plans, CCTP, DQE et toutes les offres reçues."
+        },
+        {
+          "title": "Devis ferme",
+          "text": "KEM confirme les honoraires et la date du rapport d’analyse."
+        },
+        {
+          "title": "Analyse technique et financière",
+          "text": "Chaque offre est vérifiée : conformité, omissions, quantités et prix unitaires."
+        },
+        {
+          "title": "Recommandation",
+          "text": "Vous recevez une comparaison homogénéisée et une recommandation d’attribution claire."
+        }
+      ],
+      "deliverables": [
+        "Matrice de conformité technique par soumissionnaire",
+        "Comparaison des prix homogénéisée par rapport au DQE",
+        "Liste des exclusions, écarts et risques",
+        "Questions de clarification à envoyer aux soumissionnaires",
+        "Recommandation d’attribution écrite"
+      ]
+    },
+    "report": {
+      "meta": {
+        "title": "Rapport d’expertise MEP indépendant",
+        "description": "Un rapport MEP indépendant qui ne travaille que pour vous : conformité de la conception et des installations, dimensionnement, prix et risques, pour propriétaires, acquéreurs, banques et assureurs."
+      },
+      "eyebrow": "Rapport d’expertise indépendant",
+      "title": "Un ingénieur qui ne travaille que pour vous.",
+      "lead": "Besoin d’un avis indépendant sur une conception, un bâtiment ou le travail d’une entreprise ? KEM examine les installations MEP au regard des normes, du contrat et des règles de l’art, et signe un rapport clair sur lequel vous pouvez vous appuyer.",
+      "steps": [
+        {
+          "title": "Précisez l’objectif",
+          "text": "Second avis, acquisition, financement, litige ou réception : l’objectif détermine le rapport."
+        },
+        {
+          "title": "Devis ferme",
+          "text": "KEM confirme le périmètre, l’éventuelle visite, les honoraires et le délai."
+        },
+        {
+          "title": "Analyse et visite",
+          "text": "Des ingénieurs seniors examinent les documents et, si nécessaire, inspectent les installations sur site."
+        },
+        {
+          "title": "Rapport signé",
+          "text": "Vous recevez un rapport structuré : constats, risques et recommandations."
+        }
+      ],
+      "deliverables": [
+        "Rapport indépendant signé par un ingénieur senior de KEM",
+        "Constats par discipline avec références normatives",
+        "Cotation des risques et impact financier le cas échéant",
+        "Photos et observations de la visite",
+        "Recommandations claires et prochaines étapes"
+      ]
+    },
+    "submittals": {
+      "meta": {
+        "title": "Service de visas et approbations MEP",
+        "description": "Bloqué en code C ou D ? KEM prépare vos fiches matériaux, plans d’exécution et notes de calcul MEP, répond aux observations du maître d’œuvre et suit jusqu’à l’approbation."
+      },
+      "eyebrow": "Visas et approbations",
+      "title": "Du code C au code A, sans perdre des semaines de chantier.",
+      "lead": "Entreprises et fournisseurs : KEM prépare vos documents MEP comme les maîtres d’œuvre les attendent, répond à chaque observation et suit le dossier jusqu’à son approbation.",
+      "steps": [
+        {
+          "title": "Envoyez le dossier",
+          "text": "Déposez le CCTP, les observations du maître d’œuvre et ce que vous avez déjà préparé."
+        },
+        {
+          "title": "Devis ferme",
+          "text": "KEM confirme les honoraires par dossier et la date de nouvelle soumission."
+        },
+        {
+          "title": "Préparation et correction",
+          "text": "Fiches techniques, notes de conformité, notes de calcul et plans d’exécution, conformes au CCTP."
+        },
+        {
+          "title": "Suivi jusqu’à l’approbation",
+          "text": "KEM répond à chaque observation et relance le maître d’œuvre jusqu’à l’approbation."
+        }
+      ],
+      "deliverables": [
+        "Dossier complet avec note de conformité",
+        "Réponse point par point aux observations",
+        "Notes de calcul et plans d’exécution si nécessaire",
+        "Tableau de suivi de chaque document et de son statut",
+        "Suivi jusqu’au code A ou B"
+      ],
+      "codesTitle": "Codes de visa du maître d’œuvre",
+      "codesLead": "Chaque document revient avec l’un de ces quatre codes. Le rôle de KEM : obtenir A ou B dès la première fois, ou la suivante.",
+      "codes": {
+        "A": {
+          "name": "Approuvé",
+          "text": "Commande ou pose possible."
+        },
+        "B": {
+          "name": "Approuvé avec observations",
+          "text": "Poursuivre en intégrant les observations."
+        },
+        "C": {
+          "name": "À reprendre et resoumettre",
+          "text": "Corriger et soumettre à nouveau avant de poursuivre."
+        },
+        "D": {
+          "name": "Refusé",
+          "text": "Non accepté : une nouvelle proposition est nécessaire."
+        }
+      }
+    }
+  },
+  "portal": {
+    "title": "Espace client",
+    "signOut": "Se déconnecter",
+    "allProjects": "Tous les projets",
+    "unavailable": "L’espace client est indisponible pour le moment. Contactez KEM à {email}.",
+    "login": {
+      "title": "Vos projets, au même endroit.",
+      "lead": "Suivez votre projet par phase et par discipline, téléchargez les derniers plans et rapports et voyez ce sur quoi KEM travaille.",
+      "features": [
+        "Avancement par phase et par discipline",
+        "Derniers plans, rapports et comptes rendus",
+        "Nouvelles de votre chef de projet KEM"
+      ],
+      "modes": {
+        "password": "Mot de passe",
+        "link": "Recevoir un lien"
+      },
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "submit": {
+        "password": "Se connecter",
+        "link": "Envoyer le lien de connexion",
+        "reset": "Envoyer le lien de réinitialisation"
+      },
+      "wait": "Veuillez patienter…",
+      "forgot": "Mot de passe oublié ?",
+      "backToPassword": "Retour à la connexion",
+      "resetHelp": "Saisissez votre e-mail : nous vous enverrons un lien pour choisir un nouveau mot de passe.",
+      "linkHelp": "Nous vous enverrons un lien de connexion à usage unique, sans mot de passe.",
+      "linkSent": "Si cet e-mail correspond à un compte client KEM, un lien est en route. Vérifiez votre boîte de réception et vos indésirables.",
+      "noAccount": "Pas encore de compte client ? <link>Demandez un accès à KEM</link>.",
+      "accessSubject": "Accès à l’espace client",
+      "errors": {
+        "email": "Saisissez une adresse e-mail valide.",
+        "credentials": "E-mail ou mot de passe incorrect.",
+        "tooMany": "Trop de tentatives. Patientez quelques minutes et réessayez.",
+        "server": "Une erreur est survenue. Veuillez réessayer."
+      }
+    },
+    "auth": {
+      "checking": "Connexion en cours…",
+      "invalid": "Ce lien n’est plus valide. Les liens expirent rapidement et ne fonctionnent qu’une fois.",
+      "backToLogin": "Retour à la connexion",
+      "setTitle": "Choisissez votre mot de passe",
+      "setHelp": "Au moins 10 caractères. Vous l’utiliserez avec votre e-mail pour vous connecter la prochaine fois.",
+      "password": "Nouveau mot de passe",
+      "confirm": "Confirmez le mot de passe",
+      "save": "Enregistrer et continuer",
+      "saving": "Enregistrement…",
+      "errors": {
+        "short": "Au moins 10 caractères.",
+        "match": "Les deux mots de passe ne correspondent pas.",
+        "same": "Choisissez un mot de passe que vous n’avez pas encore utilisé.",
+        "weak": "Ce mot de passe est trop facile à deviner. Choisissez-en un plus robuste.",
+        "server": "Le mot de passe n’a pas pu être enregistré. Veuillez réessayer."
+      }
+    },
+    "dashboard": {
+      "title": "Vos projets",
+      "lead": "{count, plural, one {# projet} other {# projets}} avec KEM Engineering.",
+      "empty": "Aucun projet n’a encore été ajouté à votre compte. Votre chef de projet KEM l’ajoutera prochainement.",
+      "notLinkedTitle": "Votre compte est presque prêt",
+      "notLinked": "Vous êtes connecté, mais votre e-mail n’est pas encore rattaché à une société cliente. Contactez KEM à {email} et nous le rattacherons.",
+      "currentPhase": "Phase en cours",
+      "overall": "Avancement global"
+    },
+    "project": {
+      "phases": "Phases du projet",
+      "disciplines": "Avancement par discipline",
+      "documents": "Documents",
+      "download": "Télécharger",
+      "noDisciplines": "L’avancement par discipline apparaîtra ici dès le début de la conception.",
+      "noDocuments": "Aucun document partagé pour le moment.",
+      "updates": "Dernières nouvelles",
+      "noUpdates": "Aucune nouvelle pour le moment.",
+      "contact": "Votre interlocuteur KEM"
+    },
+    "status": {
+      "active": "En cours",
+      "onHold": "En pause",
+      "completed": "Terminé"
+    },
+    "phaseStatus": {
+      "pending": "Non commencée",
+      "active": "En cours",
+      "done": "Terminée"
+    },
+    "phases": {
+      "concept": "Esquisse",
+      "schematic": "Avant-projet",
+      "detailed": "Projet",
+      "tender": "Appel d’offres",
+      "construction": "Chantier",
+      "handover": "Réception"
+    },
+    "categories": {
+      "drawings": "Plans",
+      "calculations": "Notes de calcul",
+      "specifications": "CCTP",
+      "boq": "DQE",
+      "reports": "Rapports",
+      "minutes": "Comptes rendus",
+      "other": "Autres"
+    },
+    "submittals": {
+      "title": "Visas",
+      "none": "Aucun document suivi pour ce projet pour le moment.",
+      "number": "N°",
+      "item": "Document",
+      "discipline": "Disc.",
+      "revision": "Ind.",
+      "status": "Statut",
+      "code": "Code",
+      "dates": "Dates",
+      "submitted": "Soumis le {date}",
+      "due": "Réponse attendue le {date}",
+      "returned": "Retourné le {date}",
+      "awaiting": "En attente de code",
+      "history": "Historique",
+      "comments": "Observations",
+      "documents": "Documents",
+      "pending": "{count, plural, one {# en attente d’examen} other {# en attente d’examen}}",
+      "statuses": {
+        "preparing": "En préparation",
+        "submitted": "Soumis",
+        "underReview": "En cours d’examen",
+        "returned": "Retourné"
+      },
+      "kinds": {
+        "materials": "Fiche matériau",
+        "shopDrawings": "Plans d’exécution",
+        "calculations": "Notes de calcul",
+        "methodStatements": "Procédure d’exécution",
+        "samples": "Échantillons",
+        "asBuilt": "Plans de récolement",
+        "omManuals": "Manuels d’exploitation"
+      },
+      "codes": {
+        "A": "Approuvé",
+        "B": "Approuvé avec observations",
+        "C": "À reprendre et resoumettre",
+        "D": "Refusé"
+      },
+      "overdue": "En retard"
+    }
+  },
+  "assistant": {
+    "open": "Demander à KEM",
+    "openLabel": "Ouvrir l’assistant KEM",
+    "close": "Fermer l’assistant",
+    "title": "Demander à KEM",
+    "subtitle": "Assistant IA pour vos questions MEP",
+    "intro": "Bonjour ! Je réponds aux questions générales sur le MEP et vous aide à trouver le bon service KEM. Sur quoi travaillez-vous ?",
+    "suggestions": {
+      "one": "Que comprend une conception MEP ?",
+      "two": "Quel service pour faire vérifier une conception ?",
+      "three": "Comment les documents sont-ils visés ?"
+    },
+    "placeholder": "Posez votre question…",
+    "send": "Envoyer",
+    "thinking": "Réflexion…",
+    "clear": "Nouvelle conversation",
+    "disclaimer": "Les réponses de l’IA sont des indications générales, pas un conseil d’ingénierie. Toute décision de conception doit être vérifiée par un ingénieur KEM. Les conversations ne sont pas conservées ; ne partagez pas d’informations confidentielles.",
+    "errors": {
+      "off": "L’assistant est indisponible pour le moment.",
+      "limit": "L’assistant a atteint sa limite pour ce mois-ci.",
+      "rateLimited": "Vous avez envoyé beaucoup de messages. Patientez un peu et réessayez.",
+      "busy": "L’assistant est occupé. Réessayez dans un instant.",
+      "refused": "Je ne peux pas vous aider sur ce point ici.",
+      "failed": "Une erreur est survenue.",
+      "invalid": "Raccourcissez votre message et réessayez."
+    },
+    "fallback": "Vous pouvez joindre KEM directement :",
+    "whatsapp": "WhatsApp",
+    "contactForm": "Formulaire de contact",
+    "tooLong": "Les messages sont limités à {max} caractères."
+  },
+  "academy": {
+    "meta": {
+      "title": "KEM Academy : de courtes leçons MEP",
+      "description": "De courtes vidéos des ingénieurs de KEM sur le CVC, la plomberie, la protection incendie, l’électricité et le bâtiment intelligent, classées par discipline et par thème."
+    },
+    "eyebrow": "KEM Academy",
+    "title": "Le MEP expliqué en moins d’une minute",
+    "lead": "De courtes vidéos des ingénieurs de KEM sur la conception, la réalisation et l’exploitation des installations techniques. Choisissez une discipline ou un thème.",
+    "filters": "Filtrer les vidéos",
+    "allDisciplines": "Toutes les disciplines",
+    "allTopics": "Tous les thèmes",
+    "topics": {
+      "basics": "Les bases",
+      "design": "Conseils de conception",
+      "site": "Sur le chantier",
+      "codes": "Normes et codes",
+      "products": "Produits et systèmes",
+      "maintenance": "Exploitation et maintenance"
+    },
+    "count": "{count, plural, =0 {Aucune vidéo} one {# vidéo} other {# vidéos}}",
+    "none": "Aucune vidéo ne correspond encore à ces filtres.",
+    "play": "Lire : {title}",
+    "sample": "Exemple",
+    "comingSoon": "Thème d’exemple : la vidéo arrive bientôt.",
+    "openInstagram": "Voir sur Instagram",
+    "close": "Fermer la vidéo",
+    "embedNote": "Lue depuis Instagram, qui peut déposer ses propres cookies.",
+    "follow": {
+      "title": "Suivez KEM sur Instagram",
+      "text": "Les nouvelles leçons sont publiées d’abord sur Instagram.",
+      "cta": "Suivre"
+    }
+  },
+  "caseStudy": {
+    "metaTitle": "{title} : étude de cas 3D interactive",
+    "eyebrow": "Étude de cas 3D interactive",
+    "illustrative": "Maquette illustrative : géométrie simplifiée pour expliquer les systèmes, pas des plans d’exécution.",
+    "back": "Retour au projet",
+    "hint": "Faites glisser pour tourner · molette ou pincement pour zoomer",
+    "canvasLabel": "Maquette 3D interactive de {title}",
+    "noWebgl": "Votre navigateur ne peut pas afficher la 3D ici. Les étapes de cette page décrivent chaque système.",
+    "layers": "Systèmes affichés",
+    "xray": "Rayons X",
+    "section": "Coupe",
+    "sectionValue": "{level} % de la hauteur affichée",
+    "steps": "Étapes de la visite",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "stepOf": "{n} sur {total}",
+    "cta": {
+      "text": "Vous préparez un bâtiment comme celui-ci ? KEM conçoit chacun des systèmes visibles ici, coordonnés dans une seule maquette."
+    }
+  },
+  "insights": {
+    "meta": {
+      "title": "Articles : ingénierie MEP",
+      "description": "Guides, normes et repères de coûts sur le CVC, l’électricité, la plomberie, la protection incendie et le bâtiment intelligent, par l’équipe de KEM Engineering."
+    },
+    "eyebrow": "Articles",
+    "title": "Notes de l’équipe d’ingénierie",
+    "lead": "Des guides pratiques sur la conception MEP, les normes et les coûts, écrits pour les maîtres d’ouvrage, architectes et entreprises.",
+    "filter": "Filtrer les articles par catégorie",
+    "all": "Tous",
+    "categories": {
+      "guides": "Guides",
+      "standards": "Normes et codes",
+      "costs": "Coûts et budgets",
+      "projects": "Récits de projets",
+      "news": "Actualités"
+    },
+    "readTime": "{minutes, plural, one {# min de lecture} other {# min de lecture}}",
+    "breadcrumb": "Fil d’Ariane",
+    "related": "Autres articles",
+    "cta": {
+      "title": "Un projet en tête ?",
+      "text": "Parlez-nous de votre bâtiment : nous reviendrons vers vous avec une mission et une proposition d’honoraires.",
+      "button": "Lancer un projet"
+    },
+    "faqCta": {
+      "title": "Besoin d’une réponse rapide ?",
+      "text": "Honoraires, méthode, normes et espace client : les questions fréquentes au même endroit.",
+      "cta": "Lire la FAQ"
+    }
+  },
+  "faq": {
+    "meta": {
+      "title": "Questions fréquentes",
+      "description": "Réponses sur les services MEP de KEM Engineering, les honoraires, la méthode, les outils en ligne et l’espace client."
+    },
+    "eyebrow": "FAQ",
+    "title": "Questions fréquentes",
+    "lead": "Notre façon de travailler, ce que nous facturons et à quoi vous attendre. Si votre question n’y figure pas, posez-la-nous directement.",
+    "search": "Rechercher une question",
+    "filter": "Filtrer les questions par thème",
+    "all": "Tous les thèmes",
+    "count": "{count, plural, =0 {Aucune question trouvée} one {# question} other {# questions}}",
+    "none": "Aucune question ne correspond à votre recherche. Essayez d’autres mots ou posez-la-nous directement.",
+    "categories": {
+      "general": "À propos de KEM",
+      "services": "Services",
+      "fees": "Honoraires",
+      "process": "Travailler ensemble",
+      "tools": "Outils en ligne",
+      "portal": "Espace client"
+    },
+    "more": {
+      "title": "Une autre question ?",
+      "text": "Nos ingénieurs répondent sur WhatsApp et par e-mail aux heures de bureau.",
+      "whatsapp": "Demander sur WhatsApp",
+      "whatsappText": "Bonjour KEM, j’ai une question :",
+      "contact": "Nous contacter",
+      "assistant": "Demander à l’assistant KEM"
+    }
+  }
+}

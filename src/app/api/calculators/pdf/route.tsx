@@ -6,7 +6,7 @@ import '@/content/i18n'
 import { tr } from '@/content/types'
 import { hasLocale } from 'next-intl'
 import { routing } from '@/i18n/routing'
-import { estimateConstruction, estimateDesignFee, formatMoney } from '@/lib/calculators/estimate'
+import { estimateConstruction, estimateDesignFee, formatMoney, formatNumber } from '@/lib/calculators/estimate'
 import { getRates } from '@/lib/calculators/getRates'
 import { parseCostQuery, parseFeeQuery } from '@/lib/calculators/params'
 import { EstimatePdf, type EstimatePdfProps } from '@/lib/pdf/EstimatePdf'
@@ -48,7 +48,7 @@ export async function GET(req: Request) {
       title: t('feeCalc.pdfTitle'),
       inputs: [
         { label: t('projectType'), value: t(`types.${input.type}`) },
-        { label: t('area'), value: `${input.area.toLocaleString('en')} m²` },
+        { label: t('area'), value: `${formatNumber(input.area, locale)} m²` },
         { label: t('location'), value: t(`locations.${input.location}`) },
         { label: t('scope'), value: t(`scopes.${input.scope}`) },
         { label: t('disciplines'), value: input.disciplines.join(', ') },
@@ -74,7 +74,7 @@ export async function GET(req: Request) {
       title: t('costCalc.pdfTitle'),
       inputs: [
         { label: t('projectType'), value: t(`types.${input.type}`) },
-        { label: t('area'), value: `${input.area.toLocaleString('en')} m²` },
+        { label: t('area'), value: `${formatNumber(input.area, locale)} m²` },
         { label: t('location'), value: t(`locations.${input.location}`) },
         { label: t('spec'), value: t(`specs.${input.spec}`) },
         { label: t('disciplines'), value: input.disciplines.join(', ') },

@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useMemo, useState } from 'react'
 import { disciplineByCode } from '@/content/disciplines'
 import { tr } from '@/content/types'
-import { type CostInput, estimateConstruction, formatMoney } from '@/lib/calculators/estimate'
+import { type CostInput, estimateConstruction, formatMoney, formatNumber } from '@/lib/calculators/estimate'
 import { costQuery } from '@/lib/calculators/params'
 import { costDisciplines, type CostDiscipline, type Rates, specLevels } from '@/lib/calculators/rates'
 import { AreaInput, Breakdown, DisciplineToggles, LocationPicker, OptionCards, TypeSelect } from './controls'
@@ -96,7 +96,7 @@ export function ConstructionCostCalculator({ rates, initial, sampleRates }: { ra
             </div>
           </div>
 
-          <ResultActions kind="cost" query={query} summary={t('costCalc.whatsappText', { type: t(`types.${input.type}`), area: input.area.toLocaleString('en'), range })} />
+          <ResultActions kind="cost" query={query} summary={t('costCalc.whatsappText', { type: t(`types.${input.type}`), area: formatNumber(input.area, locale), range })} />
           <Disclaimer />
         </div>
       </aside>

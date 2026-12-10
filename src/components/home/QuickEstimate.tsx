@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from 'next-intl'
 import { useId, useMemo, useState } from 'react'
 import { cn } from '@/lib/cn'
-import { estimateConstruction, estimateDesignFee, formatMoney } from '@/lib/calculators/estimate'
+import { estimateConstruction, estimateDesignFee, formatMoney, formatNumber } from '@/lib/calculators/estimate'
 import { type LocationKey, locations, type ProjectType, projectTypes, type Rates } from '@/lib/calculators/rates'
 import { disciplines } from '@/content/disciplines'
 
@@ -69,7 +69,7 @@ export function QuickEstimate({ rates, fullCalcLinks }: { rates: Rates; fullCalc
           <span className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-mist">
             {t('calc.area')}
             <span className="font-display text-base normal-case tracking-normal text-white" dir="ltr">
-              {area.toLocaleString('en')} {t('calc.areaUnit')}
+              {formatNumber(area, locale)} {t('calc.areaUnit')}
             </span>
           </span>
           <input

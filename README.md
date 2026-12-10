@@ -128,7 +128,3 @@ The assistant button appears on every page once `ANTHROPIC_API_KEY` is set (serv
 | Content editor | Projects gallery, media and site settings |
 
 Only administrators create staff accounts and change roles. Everyone can change their own name and password.
-
-## Languages
-
-All interface text lives in `messages/en.json`, `messages/ar.json` and `messages/fr.json`. Missing keys in Arabic or French fall back to English. A language appears in the language switcher once it is listed in `publishedLocales` in `src/i18n/routing.ts`.

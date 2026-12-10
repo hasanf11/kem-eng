@@ -81,6 +81,11 @@ export function roundTo(v: number) {
   return Math.round(v / step) * step
 }
 
+/** Plain number in the visitor's locale (Western digits in Arabic, like the money figures). */
+export function formatNumber(v: number, locale: string) {
+  return new Intl.NumberFormat(locale === 'ar' ? 'ar-LB-u-nu-latn' : locale).format(v)
+}
+
 export function formatMoney(v: number, currency: string, locale: string) {
   return new Intl.NumberFormat(locale === 'ar' ? 'ar-LB-u-nu-latn' : locale, {
     style: 'currency',

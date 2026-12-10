@@ -7,7 +7,7 @@ export type Locale = (typeof locales)[number]
  * Languages offered in the language switcher.
  * A language is listed here once its translation is complete.
  */
-export const publishedLocales: readonly Locale[] = ['en', 'ar']
+export const publishedLocales: readonly Locale[] = ['en', 'ar', 'fr']
 
 export const rtlLocales: readonly Locale[] = ['ar']
 

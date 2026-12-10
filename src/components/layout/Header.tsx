@@ -44,7 +44,7 @@ export function Header({ searchIndex }: { searchIndex: SearchItem[] }) {
         scrolled || open ? 'border-b border-white/5 bg-night/75 backdrop-blur-xl' : 'bg-transparent',
       )}
     >
-      <div className="container-kem flex h-16 items-center justify-between gap-6 lg:h-20">
+      <div className="container-kem flex h-16 items-center justify-between gap-4 lg:h-20 xl:gap-6">
         <Link href="/" aria-label="KEM Engineering" className="shrink-0">
           <Logo />
         </Link>
@@ -56,7 +56,7 @@ export function Header({ searchIndex }: { searchIndex: SearchItem[] }) {
               href={item.href}
               aria-current={isActive(item.href) ? 'page' : undefined}
               className={cn(
-                'rounded-full px-3.5 py-2 text-sm font-medium transition-colors',
+                'whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-medium transition-colors xl:px-3.5',
                 isActive(item.href) ? 'text-white' : 'text-mist hover:text-white',
               )}
             >
@@ -65,7 +65,7 @@ export function Header({ searchIndex }: { searchIndex: SearchItem[] }) {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden shrink-0 items-center gap-2 lg:flex xl:gap-3">
           <SearchPalette shortcut items={searchIndex} triggerClassName="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-mist transition hover:border-teal-bright hover:text-white" />
           <LanguageSwitcher />
           <HeaderActions />
