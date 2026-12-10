@@ -132,7 +132,7 @@ The site is built in English, Arabic (right to left) and French. Interface text 
 
 ## Light and dark theme
 
-The site opens in the light theme. Visitors can switch to the dark theme with the sun and moon button in the header (or in the mobile menu); the choice is saved in the browser (`kem-theme` in local storage) and applied before the page is drawn, so there is no flash. The 3D city on the home page, the 3D case study viewer and the project covers always stay dark.
+The site opens in the light theme. Visitors can switch to the dark theme with the sun and moon switch in the header; the choice is saved in the browser (`kem-theme` in local storage) and applied before the page is drawn, so there is no flash. The 3D city on the home page follows the theme: a sunny day in the light theme and the lit night city in the dark theme. The 3D case study viewer and the project covers always stay dark.
 
 Colours are set in `src/app/(frontend)/globals.css`: the `[data-theme='light']` and `[data-theme='dark']` blocks hold the two palettes. Text on solid teal uses `text-on-teal`, and text on bright discipline colours uses `text-on-color`, so both stay readable in either theme. Mark any new always-dark area with `data-theme="dark"`.
 
@@ -143,9 +143,14 @@ A few components come from [React Bits](https://reactbits.dev) (MIT + Commons Cl
 - **CountUp**: the headline figures (years, projects, disciplines, systems) roll up like a counter when they scroll into view.
 - **SpotlightCard**: service, discipline and process cards light up softly under the cursor or keyboard focus, in the discipline's colour.
 - **BlurText**: section headings on the home and About pages come into focus word by word (whole words, so Arabic stays joined).
-- **LogoLoop**: the technology partners and standards scroll slowly; the strip pauses on hover.
+- **LogoLoop**: the technology partners and standards scroll slowly in two full-width rows; the strips pause on hover.
+- **SquishSwitch**: the light/dark switch in the header, with a sun and a moon. Its spring animation loads after the page is shown, so it never slows the first view.
 
-They were adapted to use the site's theme colours and to add as little weight as possible (no extra animation library). Everything respects the visitor's "reduce motion" setting: counters show the final number, headings appear at once and the strips stand still.
+They were adapted to use the site's theme colours and to add as little weight as possible. Everything respects the visitor's "reduce motion" setting: counters show the final number, headings appear at once and the strips stand still.
+
+## Header and client tools
+
+The header is a floating frosted-glass bar. Its **Tools** button opens a panel listing everything a client can use on their own: the design fee and construction cost calculators, Check My Design, tender evaluation, the independent engineering report, submittals and approval, and the client portal. The list lives in `src/lib/toolsNav.ts`, and the one-line descriptions in the `toolsMenu` section of the language files. On tablets and phones the same tools appear in the menu.
 
 ## Legal pages and cookies
 

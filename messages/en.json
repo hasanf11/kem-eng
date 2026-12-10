@@ -35,7 +35,8 @@
     "portal": "Client portal",
     "academy": "Academy",
     "insights": "Insights",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "tools": "Tools"
   },
   "footer": {
     "tagline": "MEP engineering for buildings that work: designed, coordinated and commissioned by one team.",
@@ -1350,5 +1351,18 @@
     "toggle": "Switch theme",
     "toDark": "Dark theme",
     "toLight": "Light theme"
+  },
+  "toolsMenu": {
+    "title": "Client tools",
+    "estimate": "Estimate",
+    "review": "Reviews",
+    "clients": "Clients",
+    "feeCalculator": "Budget range for the MEP design fee",
+    "costCalculator": "MEP construction budget by discipline",
+    "checkDesign": "Upload drawings for an engineering review",
+    "tenderEvaluation": "Compare bids and pick the best offer",
+    "engineeringReport": "An independent second opinion",
+    "submittalsApproval": "Get submittals approved faster",
+    "portal": "Follow your project, drawings and submittals"
   }
 }

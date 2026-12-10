@@ -11,6 +11,9 @@ import { Logo } from './Logo'
 import { HeaderActions } from './HeaderActions'
 import { ThemeToggle } from '@/components/theme/ThemeToggle'
 import { SearchPalette } from '@/components/search/SearchPalette'
+import { Icon } from '@/components/ui/Icon'
+import { toolGroups } from '@/lib/toolsNav'
+import { ToolsMenu } from './ToolsMenu'
 import type { SearchItem } from '@/lib/content/searchIndex'
 
 export function Header({ searchIndex }: { searchIndex: SearchItem[] }) {
@@ -57,82 +60,106 @@ export function Header({ searchIndex }: { searchIndex: SearchItem[] }) {
   return (
     <header
       data-theme={overStage && !open ? 'dark' : undefined}
-      className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-all duration-500',
-        open ? 'border-b border-white/5 bg-night' : scrolled ? 'border-b border-white/5 bg-night/75 backdrop-blur-xl' : 'bg-transparent',
-      )}
+      className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4 lg:pt-4"
     >
-      <div className="container-kem flex h-16 items-center justify-between gap-3 lg:h-20 xl:gap-6">
-        <Link href="/" aria-label="KEM Engineering" className="shrink-0">
-          <Logo />
-        </Link>
-
-        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
-          {mainNav.map((item) => (
-            <Link
-              key={item.key}
-              href={item.href}
-              aria-current={isActive(item.href) ? 'page' : undefined}
-              className={cn(
-                'whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-medium transition-colors xl:px-3.5',
-                isActive(item.href) ? 'text-white' : 'text-mist hover:text-white',
-              )}
-            >
-              {t(`nav.${item.key}`)}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="hidden shrink-0 items-center gap-1.5 lg:flex xl:gap-3">
-          <SearchPalette shortcut items={searchIndex} triggerClassName="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 xl:h-10 xl:w-10 text-mist transition hover:border-teal-bright hover:text-white" />
-          <ThemeToggle className="border-white/10 xl:h-10 xl:w-10" />
-          <LanguageSwitcher />
-          <HeaderActions />
-        </div>
-
-        <div className="flex items-center gap-2 lg:hidden">
-        <SearchPalette items={searchIndex} triggerClassName="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-mist" />
-        <button
-          type="button"
-          className="relative flex h-11 w-11 items-center justify-center rounded-full border border-white/10"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span className="sr-only">{open ? t('common.close') : t('common.menu')}</span>
-          <span className={cn('absolute h-0.5 w-5 bg-white transition-transform', open ? 'rotate-45' : '-translate-y-1.5')} />
-          <span className={cn('absolute h-0.5 w-5 bg-white transition-opacity', open && 'opacity-0')} />
-          <span className={cn('absolute h-0.5 w-5 bg-white transition-transform', open ? '-rotate-45' : 'translate-y-1.5')} />
-        </button>
-        </div>
-      </div>
-
       <div
-        id="mobile-menu"
-        hidden={!open}
-        className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/5 bg-night/95 backdrop-blur-xl lg:hidden"
+        data-solid={scrolled || open ? '' : undefined}
+        className="glass-bar pointer-events-auto mx-auto max-w-7xl rounded-2xl transition-[background-color,box-shadow] duration-500"
       >
-        <nav aria-label="Mobile" className="container-kem flex flex-col gap-1 py-6">
-          {mainNav.map((item) => (
-            <Link
-              key={item.key}
-              href={item.href}
-              className="border-b border-white/5 py-4 font-display text-2xl font-semibold text-white"
-            >
-              {t(`nav.${item.key}`)}
-            </Link>
-          ))}
-          <div className="mt-6 flex flex-col gap-3">
-            <HeaderActions stacked />
-            <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="text-center text-sm text-mist underline">
-              {t('common.whatsapp')}
-            </a>
-          </div>
-          <div className="mt-6 flex items-center justify-between gap-3">
+        <div className="flex h-14 items-center justify-between gap-3 ps-4 pe-2 sm:ps-5 lg:h-16 lg:pe-3 2xl:gap-6">
+          <Link href="/" aria-label="KEM Engineering" className="shrink-0">
+            <Logo />
+          </Link>
+
+          <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex">
+            {mainNav.map((item) => (
+              <Link
+                key={item.key}
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                className={cn(
+                  'whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition-colors',
+                  isActive(item.href) ? 'bg-teal/10 text-white' : 'text-mist hover:text-white',
+                )}
+              >
+                {t(`nav.${item.key}`)}
+              </Link>
+            ))}
+            <span aria-hidden className="mx-1.5 h-5 w-px bg-line" />
+            <ToolsMenu />
+          </nav>
+
+          <div className="hidden shrink-0 items-center gap-2 xl:flex 2xl:gap-3">
+            <SearchPalette shortcut items={searchIndex} triggerClassName="flex h-10 w-10 items-center justify-center rounded-full border border-line text-mist transition hover:border-teal-bright hover:text-white" />
+            <ThemeToggle />
             <LanguageSwitcher />
-            <ThemeToggle withLabel />
+            <HeaderActions />
           </div>
-        </nav>
+
+          <div className="flex items-center gap-2 xl:hidden">
+            <ThemeToggle />
+            <SearchPalette items={searchIndex} triggerClassName="flex h-10 w-10 items-center justify-center rounded-full border border-line text-mist" />
+            <button
+              type="button"
+              className="relative flex h-10 w-10 items-center justify-center rounded-full border border-line"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen((v) => !v)}
+            >
+              <span className="sr-only">{open ? t('common.close') : t('common.menu')}</span>
+              <span className={cn('absolute h-0.5 w-5 bg-white transition-transform', open ? 'rotate-45' : '-translate-y-1.5')} />
+              <span className={cn('absolute h-0.5 w-5 bg-white transition-opacity', open && 'opacity-0')} />
+              <span className={cn('absolute h-0.5 w-5 bg-white transition-transform', open ? '-rotate-45' : 'translate-y-1.5')} />
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="mobile-menu"
+          hidden={!open}
+          className="max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain border-t border-line xl:hidden"
+        >
+          <nav aria-label="Mobile" className="grid gap-6 p-4 sm:p-6 md:grid-cols-2 md:gap-8">
+            <div className="flex flex-col">
+              {mainNav.map((item) => (
+                <Link
+                  key={item.key}
+                  href={item.href}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                  className="border-b border-line py-3.5 font-display text-xl font-semibold text-white aria-[current=page]:text-teal-bright"
+                >
+                  {t(`nav.${item.key}`)}
+                </Link>
+              ))}
+            </div>
+            <div>
+              <p className="pb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-mist">{t('toolsMenu.title')}</p>
+              <div className="grid gap-1">
+                {toolGroups.flatMap((g) => g.items).map((item) => (
+                  <Link
+                    key={item.key}
+                    href={item.href}
+                    className="flex items-center gap-3 rounded-xl px-2 py-2.5 text-sm font-medium text-white transition hover:bg-teal/10"
+                  >
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal/12 text-teal-bright">
+                      <Icon name={item.icon} className="h-4 w-4" />
+                    </span>
+                    {t(`nav.${item.key}`)}
+                  </Link>
+                ))}
+              </div>
+            </div>
+            <div className="flex flex-col gap-3 md:col-span-2">
+              <HeaderActions stacked />
+              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="text-center text-sm text-mist underline">
+                {t('common.whatsapp')}
+              </a>
+              <div className="mt-2 flex justify-center border-t border-line pt-4">
+                <LanguageSwitcher />
+              </div>
+            </div>
+          </nav>
+        </div>
       </div>
     </header>
   )

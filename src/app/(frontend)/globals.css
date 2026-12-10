@@ -70,6 +70,12 @@
     --color-sky-300: oklch(82.8% 0.111 230.318);
     --surface-shadow: 0 0 0 transparent;
     --disc-filter: none;
+    --glass-bg: rgb(15 23 32 / 0.55);
+    --glass-bg-strong: rgb(12 19 27 / 0.82);
+    --glass-panel: #0d141c;
+    --glass-border: rgb(255 255 255 / 0.09);
+    --glass-highlight: rgb(255 255 255 / 0.06);
+    --glass-shadow: 0 10px 40px -12px rgb(0 0 0 / 0.6);
   }
   [data-theme='light'] {
     color-scheme: light;
@@ -95,6 +101,12 @@
     /* Discipline colours are tuned for dark backgrounds; deepen them on light ones. */
     --disc-filter: brightness(0.6) saturate(1.25);
     --surface-shadow: 0 1px 2px rgb(15 23 32 / 0.04), 0 8px 24px -12px rgb(15 23 32 / 0.12);
+    --glass-bg: rgb(255 255 255 / 0.55);
+    --glass-bg-strong: rgb(255 255 255 / 0.86);
+    --glass-panel: #ffffff;
+    --glass-border: rgb(15 23 32 / 0.08);
+    --glass-highlight: rgb(255 255 255 / 0.7);
+    --glass-shadow: 0 10px 34px -14px rgb(15 23 32 / 0.28);
   }
   html {
     background: var(--color-night);
@@ -146,6 +158,30 @@
   }
   .glass {
     @apply border border-white/10 bg-white/[0.04] backdrop-blur-xl;
+  }
+  /* Frosted header bar, and the solid panels that open from it. */
+  .glass-bar,
+  .glass-panel {
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+  }
+  .glass-bar {
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    backdrop-filter: blur(18px) saturate(1.6);
+  }
+  .glass-bar {
+    background: var(--glass-bg);
+  }
+  .glass-bar[data-solid] {
+    background: var(--glass-bg-strong);
+  }
+  .glass-panel {
+    background: var(--glass-panel);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass-bar {
+      background: var(--color-ink);
+    }
   }
   .grid-bg {
     background-image:

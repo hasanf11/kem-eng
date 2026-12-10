@@ -35,7 +35,8 @@
     "portal": "Espace client",
     "academy": "Académie",
     "insights": "Articles",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "tools": "Outils"
   },
   "footer": {
     "tagline": "L’ingénierie MEP de bâtiments qui fonctionnent : conçus, coordonnés et mis en service par une seule équipe.",
@@ -1350,5 +1351,18 @@
     "toggle": "Changer de thème",
     "toDark": "Thème sombre",
     "toLight": "Thème clair"
+  },
+  "toolsMenu": {
+    "title": "Outils clients",
+    "estimate": "Estimer",
+    "review": "Revues",
+    "clients": "Clients",
+    "feeCalculator": "Fourchette d’honoraires de conception MEP",
+    "costCalculator": "Budget des travaux MEP par discipline",
+    "checkDesign": "Envoyez vos plans pour une revue technique",
+    "tenderEvaluation": "Comparez les offres et choisissez la meilleure",
+    "engineeringReport": "Un second avis indépendant",
+    "submittalsApproval": "Faites approuver vos soumissions plus vite",
+    "portal": "Suivez votre projet, vos plans et vos soumissions"
   }
 }

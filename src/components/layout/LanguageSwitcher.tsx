@@ -15,7 +15,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
   const options = publishedLocales.includes(locale) ? publishedLocales : [...publishedLocales, locale]
 
   return (
-    <div role="group" aria-label={t('language')} className={cn('flex items-center gap-1 rounded-full border border-white/10 p-1', className)}>
+    <div role="group" aria-label={t('language')} className={cn('flex items-center gap-1 rounded-full border border-line p-1', className)}>
       {options.map((code) => (
         <button
           key={code}
