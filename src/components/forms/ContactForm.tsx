@@ -46,7 +46,7 @@ export function ContactForm({ defaultTopic = 'project' }: { defaultTopic?: (type
       <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" {...register('website')} />
       <Checkbox
         error={errors.consent}
-        label={t.rich('consent', { link: (c) => (legalPagesLive ? <Link href="/privacy" className="underline">{c}</Link> : c) })}
+        label={t.rich('consent', { link: (c) => (legalPagesLive ? <Link href="/legal/privacy" className="underline">{c}</Link> : c) })}
         {...register('consent')}
       />
       <FormFooter state={state} error={error} resetKey={resetKey} onToken={onToken} label={t('send')} />

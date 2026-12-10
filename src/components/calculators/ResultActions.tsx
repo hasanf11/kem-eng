@@ -33,7 +33,10 @@ export function Disclaimer() {
   return (
     <div className="flex gap-3 rounded-xl border border-amber-300/25 bg-amber-300/5 p-4 text-xs leading-relaxed text-amber-100/90" role="note">
       <span aria-hidden className="mt-0.5 font-bold text-amber-300">!</span>
-      <p>{t('disclaimer')}</p>
+      <p>
+        {t('disclaimer')}{' '}
+        <Link href="/legal/disclaimer" className="underline hover:text-white">{t('disclaimerMore')}</Link>
+      </p>
     </div>
   )
 }

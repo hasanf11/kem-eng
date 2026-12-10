@@ -2,7 +2,7 @@ import { Fragment, type ReactNode } from 'react'
 import { Link } from '@/i18n/navigation'
 
 /** Paths the assistant may link to; anything else is shown as plain text. */
-const allowed = /^\/(services|projects|tools|start-project|contact|about|careers|portal|insights|faq|academy)(\/[a-z0-9-/]*)?$/
+const allowed = /^\/(services|projects|tools|start-project|contact|about|careers|portal|insights|faq|academy|legal)(\/[a-z0-9-/]*)?$/
 
 function inline(text: string, key: string): ReactNode[] {
   const out: ReactNode[] = []

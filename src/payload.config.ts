@@ -15,6 +15,7 @@ import { Requests } from './payload/collections/Requests'
 import { Submittals } from './payload/collections/Submittals'
 import { Users } from './payload/collections/Users'
 import { AcademyReels } from './payload/collections/AcademyReels'
+import { LegalPages } from './payload/collections/LegalPages'
 import { Faqs } from './payload/collections/Faqs'
 import { Insights } from './payload/collections/Insights'
 import { AssistantUsage } from './payload/collections/AssistantUsage'
@@ -38,7 +39,7 @@ export default buildConfig({
     },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Requests, Clients, ClientProjects, Submittals, ClientFiles, Portfolio, Insights, Faqs, AcademyReels, Users, Media, AssistantUsage],
+  collections: [Requests, Clients, ClientProjects, Submittals, ClientFiles, Portfolio, Insights, Faqs, LegalPages, AcademyReels, Users, Media, AssistantUsage],
   globals: [SiteSettings, CalculatorRates, AssistantSettings],
   editor: lexicalEditor(),
   localization: {

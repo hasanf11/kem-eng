@@ -19,6 +19,9 @@ export const assistantLinks = [
   { path: '/academy', about: 'short video lessons on MEP topics' },
   { path: '/about', about: 'about KEM' },
   { path: '/careers', about: 'careers' },
+  { path: '/legal/privacy', about: 'privacy policy: what data KEM collects and how to ask for deletion' },
+  { path: '/legal/upload-terms', about: 'how uploaded drawings and documents are kept confidential' },
+  { path: '/legal/disclaimer', about: 'limits of the calculators and of these AI answers' },
   { path: '/portal/login', about: 'client portal for existing clients' },
 ] as const
 

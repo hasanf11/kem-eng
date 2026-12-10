@@ -311,7 +311,8 @@
         "Répartis par discipline selon la ventilation habituelle des budgets MEP pour ce type de bâtiment."
       ],
       "pdfTitle": "Estimation du coût des travaux MEP"
-    }
+    },
+    "disclaimerMore": "Avertissement complet"
   },
   "hub": {
     "eyebrow": "Outils clients",
@@ -1176,7 +1177,8 @@
     "fallback": "Vous pouvez joindre KEM directement :",
     "whatsapp": "WhatsApp",
     "contactForm": "Formulaire de contact",
-    "tooLong": "Les messages sont limités à {max} caractères."
+    "tooLong": "Les messages sont limités à {max} caractères.",
+    "disclaimerMore": "Avertissement complet"
   },
   "academy": {
     "meta": {
@@ -1209,7 +1211,9 @@
       "title": "Suivez KEM sur Instagram",
       "text": "Les nouvelles leçons sont publiées d’abord sur Instagram.",
       "cta": "Suivre"
-    }
+    },
+    "mediaConsent": "Cette vidéo est lue depuis Instagram, qui peut déposer ses propres cookies. Autorisez Instagram pour la lire ici, ou ouvrez-la sur Instagram.",
+    "allowPlay": "Autoriser Instagram et lire"
   },
   "caseStudy": {
     "metaTitle": "{title} : étude de cas 3D interactive",
@@ -1290,6 +1294,49 @@
       "whatsappText": "Bonjour KEM, j’ai une question :",
       "contact": "Nous contacter",
       "assistant": "Demander à l’assistant KEM"
+    }
+  },
+  "legal": {
+    "eyebrow": "Mentions légales",
+    "nav": "Pages légales",
+    "template": "Texte type, à valider par KEM",
+    "updated": "Dernière mise à jour : {date}",
+    "pages": {
+      "terms": "Conditions d’utilisation",
+      "privacy": "Politique de confidentialité",
+      "cookies": "Politique relative aux cookies",
+      "disclaimer": "Avertissement sur les calculateurs et l’IA",
+      "uploadTerms": "Conditions de confidentialité des fichiers"
+    },
+    "short": {
+      "terms": "Conditions",
+      "privacy": "Confidentialité",
+      "cookies": "Cookies",
+      "disclaimer": "Avertissement",
+      "uploadTerms": "Fichiers téléversés"
+    }
+  },
+  "consent": {
+    "title": "Cookies sur ce site",
+    "text": "Nous utilisons des cookies nécessaires au fonctionnement du site. Avec votre accord, nous utilisons aussi des cookies de mesure d’audience pour l’améliorer, et Instagram peut déposer des cookies lorsque vous lisez les vidéos de l’académie.",
+    "policy": "Politique relative aux cookies",
+    "settings": "Paramètres des cookies",
+    "acceptAll": "Tout accepter",
+    "necessaryOnly": "Nécessaires uniquement",
+    "customize": "Choisir",
+    "save": "Enregistrer mes choix",
+    "alwaysOn": "Toujours actifs",
+    "necessary": {
+      "title": "Nécessaires",
+      "text": "Langue, connexion, protection des formulaires et vos choix de cookies."
+    },
+    "analytics": {
+      "title": "Mesure d’audience",
+      "text": "Google Analytics, pour savoir quelles pages sont utiles. Données agrégées."
+    },
+    "media": {
+      "title": "Médias",
+      "text": "Vidéos de l’académie lues depuis Instagram, qui peut déposer ses propres cookies."
     }
   }
 }

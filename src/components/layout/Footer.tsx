@@ -2,7 +2,8 @@ import { getLocale, getTranslations } from 'next-intl/server'
 import { disciplines } from '@/content/disciplines'
 import { tr } from '@/content/types'
 import { Link } from '@/i18n/navigation'
-import { footerNav } from '@/lib/nav'
+import { footerNav, legalNav } from '@/lib/nav'
+import { CookieSettingsButton } from '../consent/CookieBanner'
 import { whatsappUrl } from '@/lib/site'
 import { getSite } from '@/lib/server/siteSettings'
 import { Icon } from '../ui/Icon'
@@ -81,8 +82,16 @@ export async function Footer() {
         </div>
       </div>
       <div className="border-t border-white/5">
-        <div className="container-kem flex flex-col items-start justify-between gap-3 py-6 text-xs text-mist/70 sm:flex-row sm:items-center">
+        <div className="container-kem flex flex-col items-start gap-3 py-6 text-xs text-mist/70 [[data-assistant]_&]:pb-24">
           <p>{t('footer.rights', { year })}</p>
+          <nav aria-label={t('legal.nav')} className="flex flex-wrap gap-x-4 gap-y-1">
+            {legalNav.map((item) => (
+              <Link key={item.key} href={item.href} className="hover:text-white">
+                {t(`legal.short.${item.key}`)}
+              </Link>
+            ))}
+            <CookieSettingsButton className="hover:text-white" />
+          </nav>
           <p className="flex flex-wrap gap-x-4 gap-y-1">
             {site.standards.map((s) => (
               <span key={s}>{s}</span>

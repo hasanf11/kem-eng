@@ -269,7 +269,8 @@
         "Split by discipline the way MEP budgets usually divide for that building type."
       ],
       "pdfTitle": "MEP construction cost estimate"
-    }
+    },
+    "disclaimerMore": "Full disclaimer"
   },
   "hub": {
     "eyebrow": "Client tools",
@@ -1176,7 +1177,8 @@
     "fallback": "You can reach KEM directly:",
     "whatsapp": "WhatsApp",
     "contactForm": "Contact form",
-    "tooLong": "Messages are limited to {max} characters."
+    "tooLong": "Messages are limited to {max} characters.",
+    "disclaimerMore": "Full disclaimer"
   },
   "academy": {
     "meta": {
@@ -1209,7 +1211,9 @@
       "title": "Follow KEM on Instagram",
       "text": "New lessons are posted on Instagram first.",
       "cta": "Follow"
-    }
+    },
+    "mediaConsent": "This video plays from Instagram, which may set its own cookies. Allow Instagram to play it here, or open it on Instagram.",
+    "allowPlay": "Allow Instagram and play"
   },
   "caseStudy": {
     "metaTitle": "{title}: interactive 3D case study",
@@ -1290,6 +1294,49 @@
       "whatsappText": "Hello KEM, I have a question:",
       "contact": "Contact us",
       "assistant": "Ask KEM assistant"
+    }
+  },
+  "legal": {
+    "eyebrow": "Legal",
+    "nav": "Legal pages",
+    "template": "Template text, to be reviewed by KEM",
+    "updated": "Last updated {date}",
+    "pages": {
+      "terms": "Terms of Use",
+      "privacy": "Privacy Policy",
+      "cookies": "Cookie Policy",
+      "disclaimer": "Calculator and AI Disclaimer",
+      "uploadTerms": "Upload Confidentiality Terms"
+    },
+    "short": {
+      "terms": "Terms",
+      "privacy": "Privacy",
+      "cookies": "Cookies",
+      "disclaimer": "Disclaimer",
+      "uploadTerms": "Upload terms"
+    }
+  },
+  "consent": {
+    "title": "Cookies on this site",
+    "text": "We use necessary cookies to make the site work. With your consent, we also use analytics cookies to improve the site, and Instagram may set cookies when you play academy videos.",
+    "policy": "Cookie policy",
+    "settings": "Cookie settings",
+    "acceptAll": "Accept all",
+    "necessaryOnly": "Necessary only",
+    "customize": "Choose",
+    "save": "Save choices",
+    "alwaysOn": "Always on",
+    "necessary": {
+      "title": "Necessary",
+      "text": "Language, sign-in, form protection and your cookie choices."
+    },
+    "analytics": {
+      "title": "Analytics",
+      "text": "Google Analytics, to see which pages are useful. Data is aggregated."
+    },
+    "media": {
+      "title": "Media",
+      "text": "Academy videos played from Instagram, which may set its own cookies."
     }
   }
 }

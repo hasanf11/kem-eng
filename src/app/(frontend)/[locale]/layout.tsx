@@ -5,6 +5,7 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import type { ReactNode } from 'react'
 import { Assistant } from '@/components/assistant/Assistant'
+import { CookieBanner } from '@/components/consent/CookieBanner'
 import { Footer } from '@/components/layout/Footer'
 import { Header } from '@/components/layout/Header'
 import { ContentDictionary } from '@/components/providers/ContentDictionary'
@@ -97,6 +98,7 @@ export default async function LocaleLayout({
           <main id="main">{children}</main>
           <Footer />
           {showAssistant && <Assistant />}
+          <CookieBanner />
           </SiteProvider>
         </NextIntlClientProvider>
       </body>

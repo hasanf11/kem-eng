@@ -100,6 +100,12 @@ Pages refresh straight away after either is saved.
 
 The site is built in English, Arabic (right to left) and French. Interface text lives in `messages/<language>.json`; a missing key falls back to English. Site content in `src/content` (disciplines, systems, sample projects, case studies, samples) is translated in `src/content/i18n/<language>.ts`, keyed by the English text: when an English sentence changes, update its entry there, otherwise the English is shown. Content written in the admin is translated in the admin itself, with the language switcher at the top of each entry. A language appears in the site's language switcher once it is listed in `publishedLocales` in `src/i18n/routing.ts`. Calculator PDFs use IBM Plex Sans Arabic (SIL Open Font License) for Arabic.
 
+## Legal pages and cookies
+
+The Terms of Use, Privacy Policy, Cookie Policy, Calculator and AI Disclaimer and Upload Confidentiality Terms live at `/legal/<page>` and are linked at the bottom of every page and from the forms. The site ships with template text in English, Arabic and French, marked "Template text, to be reviewed by KEM". KEM should have it reviewed by its legal adviser, then publish its own wording in the admin under Content › Legal pages (one entry per page, translated with the language switcher at the top of the entry); a published entry replaces the template. The contact email in the templates comes from the site settings.
+
+Visitors choose which cookies they allow in the cookie banner, and can change their choice at any time with "Cookie settings" in the footer. The choice is kept in the `kem_consent` cookie for six months. Necessary cookies are always on; analytics cookies and Instagram videos in the academy load only with consent.
+
 ## Insights and FAQ
 
 Articles are written in the admin under Content › Insights (rich text, cover image, category and disciplines) and questions under Content › FAQ. Both have drafts: only published entries appear on `/insights` and `/faq`. Until the first article or question is published, the site shows clearly marked sample content. Managers and editors can write both.

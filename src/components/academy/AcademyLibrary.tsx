@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { disciplineByCode, disciplines } from '@/content/disciplines'
 import { tr } from '@/content/types'
 import { Icon } from '@/components/ui/Icon'
+import { setConsent, useConsent } from '@/lib/consent'
 import { academyTopics, type Reel, reelEmbedUrl, reelPageUrl } from '@/lib/academy/reels'
 import { cn } from '@/lib/cn'
 
@@ -112,9 +113,11 @@ function ReelCard({ reel, onPlay }: { reel: Reel; onPlay: () => void }) {
   )
 }
 
-/** Instagram's public embed, loaded only when the visitor asks to play. */
+/** Instagram's public embed, loaded only when the visitor asks to play and allows media cookies. */
 function Player({ reel, onClose }: { reel: Reel; onClose: () => void }) {
   const t = useTranslations('academy')
+  const consent = useConsent()
+  const allowed = Boolean(consent?.media)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', onKey)
@@ -134,18 +137,32 @@ function Player({ reel, onClose }: { reel: Reel; onClose: () => void }) {
             <Icon name="x" className="h-5 w-5" />
           </button>
         </div>
-        <div className="min-h-0 flex-1 overflow-hidden rounded-2xl bg-white">
-          <iframe
-            src={reelEmbedUrl(reel)}
-            title={reel.title}
-            className="h-[min(720px,calc(100dvh-9rem))] w-full"
-            loading="lazy"
-            allow="autoplay; encrypted-media; picture-in-picture; clipboard-write"
-            allowFullScreen
-          />
-        </div>
+        {allowed ? (
+          <div className="min-h-0 flex-1 overflow-hidden rounded-2xl bg-white">
+            <iframe
+              src={reelEmbedUrl(reel)}
+              title={reel.title}
+              className="h-[min(720px,calc(100dvh-9rem))] w-full"
+              loading="lazy"
+              allow="autoplay; encrypted-media; picture-in-picture; clipboard-write"
+              allowFullScreen
+            />
+          </div>
+        ) : (
+          <div className="flex flex-col items-center gap-4 rounded-2xl border border-white/10 bg-ink p-8 text-center">
+            <Icon name="instagram" className="h-8 w-8 text-teal-bright" />
+            <p className="text-sm leading-relaxed text-mist">{t('mediaConsent')}</p>
+            <button
+              type="button"
+              className="rounded-full bg-teal px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-bright"
+              onClick={() => setConsent({ analytics: consent?.analytics ?? false, media: true })}
+            >
+              {t('allowPlay')}
+            </button>
+          </div>
+        )}
         <p className="mt-3 text-center text-xs text-mist">
-          {t('embedNote')}{' '}
+          {allowed && <>{t('embedNote')} </>}
           <a href={reelPageUrl(reel)} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
             {t('openInstagram')}
           </a>

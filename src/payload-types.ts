@@ -75,6 +75,7 @@ export interface Config {
     portfolio: Portfolio;
     insights: Insight;
     faqs: Faq;
+    'legal-pages': LegalPage;
     'academy-reels': AcademyReel;
     users: User;
     media: Media;
@@ -102,6 +103,7 @@ export interface Config {
     portfolio: PortfolioSelect<false> | PortfolioSelect<true>;
     insights: InsightsSelect<false> | InsightsSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
+    'legal-pages': LegalPagesSelect<false> | LegalPagesSelect<true>;
     'academy-reels': AcademyReelsSelect<false> | AcademyReelsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -569,6 +571,39 @@ export interface Faq {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Until a page is published here, the site shows built-in template text marked for review.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-pages".
+ */
+export interface LegalPage {
+  id: number;
+  page: 'terms' | 'privacy' | 'cookies' | 'disclaimer' | 'upload-terms';
+  title: string;
+  /**
+   * One or two sentences shown under the title.
+   */
+  summary?: string | null;
+  body: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * Paste the public link of a KEM Instagram reel or post (Share → Copy link). No Instagram login is used.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -670,6 +705,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'faqs';
         value: number | Faq;
+      } | null)
+    | ({
+        relationTo: 'legal-pages';
+        value: number | LegalPage;
       } | null)
     | ({
         relationTo: 'academy-reels';
@@ -951,6 +990,19 @@ export interface FaqsSelect<T extends boolean = true> {
   answer?: T;
   category?: T;
   order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-pages_select".
+ */
+export interface LegalPagesSelect<T extends boolean = true> {
+  page?: T;
+  title?: T;
+  summary?: T;
+  body?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;

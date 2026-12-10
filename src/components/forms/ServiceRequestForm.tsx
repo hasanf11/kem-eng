@@ -165,7 +165,7 @@ export function ServiceRequestForm({ service, uploadsEnabled }: { service: Servi
       <div className="grid gap-4">
         <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" {...register('website')} />
         <Checkbox error={err('ndaAccepted')} label={t.rich('serviceForms.ndaAccept', { link: legal('/legal/upload-terms') })} {...register('ndaAccepted')} />
-        <Checkbox error={err('consent')} label={t.rich('forms.consent', { link: legal('/privacy') })} {...register('consent')} />
+        <Checkbox error={err('consent')} label={t.rich('forms.consent', { link: legal('/legal/privacy') })} {...register('consent')} />
       </div>
       <FormFooter state={uploading ? 'sending' : state} error={error} resetKey={resetKey} onToken={onToken} label={t('serviceForms.submit')} />
     </form>
