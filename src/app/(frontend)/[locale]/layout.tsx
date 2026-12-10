@@ -57,6 +57,7 @@ export default async function LocaleLayout({
     { title: tn('services'), href: '/services' },
     { title: tn('projects'), href: '/projects' },
     { title: tn('tenderEvaluation'), href: '/tools/tender-evaluation' },
+    { title: tn('engineeringReport'), href: '/tools/independent-engineering-report' },
     { title: tn('about'), href: '/about' },
     { title: tn('startProject'), href: '/start-project' },
     { title: tn('careers'), href: '/careers' },

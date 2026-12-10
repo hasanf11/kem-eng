@@ -29,7 +29,8 @@
     "feeCalculator": "Design fee calculator",
     "costCalculator": "Construction cost calculator",
     "checkDesign": "Check My Design",
-    "tenderEvaluation": "Tender evaluation"
+    "tenderEvaluation": "Tender evaluation",
+    "engineeringReport": "Independent engineering report"
   },
   "footer": {
     "tagline": "MEP engineering for buildings that work: designed, coordinated and commissioned by one team.",
@@ -375,6 +376,10 @@
       "tender": {
         "title": "Thank you. Your tender evaluation request is with KEM.",
         "lead": "A KEM engineer will review the documents and reply within one working day with the fee and the report date."
+      },
+      "report": {
+        "title": "Thank you. Your report request is with KEM.",
+        "lead": "A senior KEM engineer will review your request and reply within one working day with the scope, fee and delivery date."
       }
     }
   },
@@ -869,6 +874,40 @@
         "List of exclusions, deviations and risks",
         "Clarification questions to send to bidders",
         "Written award recommendation"
+      ]
+    },
+    "report": {
+      "meta": {
+        "title": "Independent MEP engineering report",
+        "description": "An independent MEP report working only for you: design and installation compliance, sizing, pricing and risks, for owners, buyers, banks and insurers."
+      },
+      "eyebrow": "Independent engineering report",
+      "title": "An engineer who works only for you.",
+      "lead": "Need an independent opinion on a design, a building or a contractor’s work? KEM reviews the MEP systems against codes, the contract and good practice, and signs a clear report you can rely on.",
+      "steps": [
+        {
+          "title": "Tell us the purpose",
+          "text": "A second opinion, a purchase, financing, a dispute or a handover: the purpose shapes the report."
+        },
+        {
+          "title": "Fixed quote",
+          "text": "KEM confirms the scope, any site visit, the fee and the delivery date."
+        },
+        {
+          "title": "Review and site visit",
+          "text": "Senior engineers review documents and, where needed, inspect the installation on site."
+        },
+        {
+          "title": "Signed report",
+          "text": "You receive a structured report with findings, risks and recommendations."
+        }
+      ],
+      "deliverables": [
+        "Signed independent report by a senior KEM engineer",
+        "Findings by discipline with code references",
+        "Risk rating and cost impact where relevant",
+        "Photos and observations from the site visit",
+        "Clear recommendations and next steps"
       ]
     }
   }
