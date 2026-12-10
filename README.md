@@ -176,6 +176,10 @@ The assistant button appears on every page once `ANTHROPIC_API_KEY` is set (serv
 - Every answer carries a disclaimer: general guidance, not engineering advice.
 - Also set a spend limit on KEM's Anthropic Console account as a second safeguard.
 
+## Admin look
+
+The admin uses KEM's colours (teal accents on slate greys) in both its light and dark modes; each person picks the mode under their account settings. The home screen greets the signed-in person and shows what needs attention: new requests, overdue submittals, active client projects, the latest requests and quick links. Content editors see shortcuts to the website content instead. The styling lives in `src/app/(payload)/custom.scss` and the home screen in `src/payload/admin/Dashboard.tsx`.
+
 ## Staff roles
 
 | Role | Can do |
