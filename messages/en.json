@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "title": "KEM Engineering · MEP Engineering Consultants",
+    "description": "KEM Engineering designs, reviews and delivers mechanical, electrical and plumbing systems for buildings in Lebanon, Africa and the Gulf. 19+ years, 85+ projects, 8 disciplines, 49 systems."
+  },
+  "common": {
+    "skipToContent": "Skip to content",
+    "menu": "Menu",
+    "close": "Close",
+    "language": "Language",
+    "sample": "Sample content",
+    "learnMore": "Learn more",
+    "back": "Back",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "phone": "Phone",
+    "callUs": "Call us"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "contact": "Contact",
+    "startProject": "Start a project",
+    "clientPortal": "Client portal"
+  },
+  "footer": {
+    "tagline": "MEP engineering for buildings that work: designed, coordinated and commissioned by one team.",
+    "company": "Company",
+    "services": "Services",
+    "tools": "Client tools",
+    "reach": "Reach KEM",
+    "regions": "Lebanon · Africa · Gulf",
+    "rights": "© {year} KEM Engineering. All rights reserved.",
+    "builtFor": "Beirut, Lebanon"
+  },
+  "home": {
+    "eyebrow": "MEP engineering consultants · Beirut",
+    "title": "Engineering the systems that bring buildings to life.",
+    "lead": "HVAC, plumbing, firefighting, electrical, low current, BMS and special systems, designed and coordinated by one team across Lebanon, Africa and the Gulf.",
+    "ctaPrimary": "Talk to KEM",
+    "ctaSecondary": "WhatsApp us",
+    "stats": {
+      "years": "Years of experience",
+      "projects": "Projects delivered",
+      "disciplines": "Disciplines",
+      "systems": "Systems"
+    }
+  },
+  "notFound": {
+    "code": "404",
+    "title": "This floor isn't built yet.",
+    "lead": "The page you are looking for has moved or never existed.",
+    "cta": "Back to the homepage"
+  }
+}

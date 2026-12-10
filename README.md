@@ -1,0 +1,74 @@
+# KEM Engineering website
+
+The public website, client tools, client portal and admin dashboard for KEM Engineering (MEP engineering consultants, Beirut).
+
+## Stack
+
+- Next.js (App Router), TypeScript, Tailwind CSS
+- `next-intl`: English (main), Arabic (right-to-left) and French
+- Payload CMS (admin at `/admin`) on Supabase Postgres
+- Supabase: client portal authentication and file storage
+- React Three Fiber, GSAP ScrollTrigger and Lenis for the 3D homepage
+- Resend, Cloudflare Turnstile, GA4, Vercel Analytics, Sentry, `@react-pdf/renderer`
+- Anthropic TypeScript SDK for the "Ask KEM AI" assistant (server only)
+
+## Environments
+
+| | Development | Production |
+|---|---|---|
+| Git branch | `dev` and every preview branch | `main` only |
+| Vercel | developer's test project | KEM's Vercel Pro account |
+| Supabase | developer's test project | KEM's Supabase Pro account |
+| Keys | test keys | KEM's live keys |
+
+Never copy keys or data from one environment to the other.
+
+## Local setup
+
+1. Install Node.js 20.9 or newer.
+2. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+3. Copy the environment template and fill in your development values:
+
+   ```bash
+   cp .env.example .env.local
+   ```
+
+   For local work you only need `PAYLOAD_SECRET` (any long random string) and `DATABASE_URI` (a local Postgres database or the development Supabase database). Every other service switches itself off when its key is empty.
+
+4. Start the site:
+
+   ```bash
+   npm run dev
+   ```
+
+   - Website: http://localhost:3000
+   - Admin: http://localhost:3000/admin (create the first admin user on first visit)
+
+   In development, Payload creates and updates the database tables automatically.
+
+## Database migrations
+
+Production does not change the database schema automatically. After changing a Payload collection:
+
+```bash
+npm run payload migrate:create
+```
+
+Commit the new file in `src/migrations`. Run `npm run payload migrate` against the target database before or during deployment.
+
+## Release branches
+
+Work happens on `dev`. Each finished release unit is marked with a `release/NN-<name>` branch. Release branches are merged into `main` in order with "Squash and merge". Never push to `main` directly and never rewrite a release branch.
+
+## Content
+
+Where KEM's final content has not arrived, the site shows sample content marked as such. Replace it from the admin dashboard.
+
+## Languages
+
+All interface text lives in `messages/en.json`, `messages/ar.json` and `messages/fr.json`. Missing keys in Arabic or French fall back to English. A language appears in the language switcher once it is listed in `publishedLocales` in `src/i18n/routing.ts`.

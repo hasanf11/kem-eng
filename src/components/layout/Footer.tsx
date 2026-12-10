@@ -1,0 +1,81 @@
+import { getTranslations } from 'next-intl/server'
+import { Link } from '@/i18n/navigation'
+import { footerNav } from '@/lib/nav'
+import { site, whatsappUrl } from '@/lib/site'
+import { Icon } from '../ui/Icon'
+import { Logo } from './Logo'
+
+export async function Footer() {
+  const t = await getTranslations()
+  const year = new Date().getFullYear()
+
+  return (
+    <footer className="relative mt-24 border-t border-white/5 bg-ink/40">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-teal-bright/60 to-transparent" />
+      <div className="container-kem grid gap-12 py-16 md:grid-cols-12">
+        <div className="md:col-span-4">
+          <Logo />
+          <p className="mt-5 max-w-sm text-sm leading-relaxed text-mist">{t('footer.tagline')}</p>
+          <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-teal-bright">{t('footer.regions')}</p>
+        </div>
+
+        {footerNav.map((group) => (
+          <nav key={group.group} aria-label={t(`footer.${group.group}`)} className="md:col-span-2">
+            <h2 className="text-sm font-semibold text-white">{t(`footer.${group.group}`)}</h2>
+            <ul className="mt-4 space-y-2.5">
+              {group.items.map((item) => (
+                <li key={item.key}>
+                  <Link href={item.href} className="text-sm text-mist transition hover:text-white">
+                    {t(`nav.${item.key}`)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+
+        <div className="md:col-span-4 md:ms-auto">
+          <h2 className="text-sm font-semibold text-white">{t('footer.reach')}</h2>
+          <ul className="mt-4 space-y-3 text-sm text-mist">
+            <li>
+              <a href={`mailto:${site.email}`} className="flex items-center gap-3 hover:text-white">
+                <Icon name="mail" className="h-4 w-4 text-teal-bright" /> {site.email}
+              </a>
+            </li>
+            <li>
+              <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="flex items-center gap-3 hover:text-white" dir="ltr">
+                <Icon name="phone" className="h-4 w-4 text-teal-bright" /> {site.phone}
+              </a>
+            </li>
+            <li>
+              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-white">
+                <Icon name="whatsapp" className="h-4 w-4 text-teal-bright" /> {t('common.whatsapp')}
+              </a>
+            </li>
+            <li className="flex items-center gap-3">
+              <Icon name="pin" className="h-4 w-4 text-teal-bright" /> {t('footer.builtFor')}
+            </li>
+          </ul>
+          <div className="mt-6 flex gap-3">
+            <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="rounded-full border border-white/10 p-2.5 text-mist hover:border-teal-bright hover:text-white">
+              <Icon name="linkedin" className="h-4 w-4" />
+            </a>
+            <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="rounded-full border border-white/10 p-2.5 text-mist hover:border-teal-bright hover:text-white">
+              <Icon name="instagram" className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+      </div>
+      <div className="border-t border-white/5">
+        <div className="container-kem flex flex-col items-start justify-between gap-3 py-6 text-xs text-mist/70 sm:flex-row sm:items-center">
+          <p>{t('footer.rights', { year })}</p>
+          <p className="flex flex-wrap gap-x-4 gap-y-1">
+            {site.standards.map((s) => (
+              <span key={s}>{s}</span>
+            ))}
+          </p>
+        </div>
+      </div>
+    </footer>
+  )
+}

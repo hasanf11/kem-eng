@@ -1,0 +1,110 @@
+'use client'
+
+import { useTranslations } from 'next-intl'
+import { useEffect, useState } from 'react'
+import { Link, usePathname } from '@/i18n/navigation'
+import { cn } from '@/lib/cn'
+import { mainNav } from '@/lib/nav'
+import { whatsappUrl } from '@/lib/site'
+import { LanguageSwitcher } from './LanguageSwitcher'
+import { Logo } from './Logo'
+import { HeaderActions } from './HeaderActions'
+
+export function Header() {
+  const t = useTranslations()
+  const pathname = usePathname()
+  const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => setOpen(false), [pathname])
+
+  useEffect(() => {
+    document.documentElement.style.overflow = open ? 'hidden' : ''
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
+  const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href))
+
+  return (
+    <header
+      className={cn(
+        'fixed inset-x-0 top-0 z-50 transition-all duration-500',
+        scrolled || open ? 'border-b border-white/5 bg-night/75 backdrop-blur-xl' : 'bg-transparent',
+      )}
+    >
+      <div className="container-kem flex h-16 items-center justify-between gap-6 lg:h-20">
+        <Link href="/" aria-label="KEM Engineering" className="shrink-0">
+          <Logo />
+        </Link>
+
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+          {mainNav.map((item) => (
+            <Link
+              key={item.key}
+              href={item.href}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              className={cn(
+                'rounded-full px-3.5 py-2 text-sm font-medium transition-colors',
+                isActive(item.href) ? 'text-white' : 'text-mist hover:text-white',
+              )}
+            >
+              {t(`nav.${item.key}`)}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="hidden items-center gap-3 lg:flex">
+          <LanguageSwitcher />
+          <HeaderActions />
+        </div>
+
+        <button
+          type="button"
+          className="relative flex h-11 w-11 items-center justify-center rounded-full border border-white/10 lg:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          onClick={() => setOpen((v) => !v)}
+        >
+          <span className="sr-only">{open ? t('common.close') : t('common.menu')}</span>
+          <span className={cn('absolute h-0.5 w-5 bg-white transition-transform', open ? 'rotate-45' : '-translate-y-1.5')} />
+          <span className={cn('absolute h-0.5 w-5 bg-white transition-opacity', open && 'opacity-0')} />
+          <span className={cn('absolute h-0.5 w-5 bg-white transition-transform', open ? '-rotate-45' : 'translate-y-1.5')} />
+        </button>
+      </div>
+
+      <div
+        id="mobile-menu"
+        hidden={!open}
+        className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/5 bg-night/95 backdrop-blur-xl lg:hidden"
+      >
+        <nav aria-label="Mobile" className="container-kem flex flex-col gap-1 py-6">
+          {mainNav.map((item) => (
+            <Link
+              key={item.key}
+              href={item.href}
+              className="border-b border-white/5 py-4 font-display text-2xl font-semibold text-white"
+            >
+              {t(`nav.${item.key}`)}
+            </Link>
+          ))}
+          <div className="mt-6 flex flex-col gap-3">
+            <HeaderActions stacked />
+            <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="text-center text-sm text-mist underline">
+              {t('common.whatsapp')}
+            </a>
+          </div>
+          <LanguageSwitcher className="mt-6 self-start" />
+        </nav>
+      </div>
+    </header>
+  )
+}

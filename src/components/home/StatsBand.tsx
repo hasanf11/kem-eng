@@ -1,0 +1,22 @@
+import { getTranslations } from 'next-intl/server'
+import { site } from '@/lib/site'
+
+export async function StatsBand() {
+  const t = await getTranslations('home.stats')
+  const stats = [
+    { value: `${site.yearsExperience}+`, label: t('years') },
+    { value: `${site.projectsCount}+`, label: t('projects') },
+    { value: site.disciplinesCount, label: t('disciplines') },
+    { value: site.systemsCount, label: t('systems') },
+  ]
+  return (
+    <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line md:grid-cols-4">
+      {stats.map((s) => (
+        <div key={s.label} className="bg-night/90 p-6 sm:p-8">
+          <dt className="text-xs uppercase tracking-[0.18em] text-mist">{s.label}</dt>
+          <dd className="mt-3 font-display text-4xl font-semibold text-white sm:text-5xl">{s.value}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
