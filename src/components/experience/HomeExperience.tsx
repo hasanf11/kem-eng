@@ -1,5 +1,6 @@
 'use client'
 
+import { PerformanceMonitor } from '@react-three/drei'
 import { Canvas, useFrame } from '@react-three/fiber'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -51,6 +52,8 @@ export function HomeExperience({ fallback, finale }: Props) {
   const [progress, setProgress] = useState(0)
   const [ready, setReady] = useState<'pending' | 'webgl' | 'none'>('pending')
   const [lite, setLite] = useState(false)
+  const [visible, setVisible] = useState(true)
+  const [dpr, setDpr] = useState(1.5)
   const stateRef = useRef<ExperienceState>({ progress: 0, phases: getPhases(0), lite: false })
 
   useEffect(() => {
@@ -59,10 +62,20 @@ export function HomeExperience({ fallback, finale }: Props) {
       window.matchMedia('(max-width: 767px)').matches ||
       (navigator as Navigator & { deviceMemory?: number }).deviceMemory! <= 4 ||
       navigator.hardwareConcurrency <= 2
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     stateRef.current.lite = isLite
     setLite(isLite)
-    setReady(ok ? 'webgl' : 'none')
+    setDpr(isLite ? 1 : Math.min(window.devicePixelRatio, 1.75))
+    setReady(ok && !reduced ? 'webgl' : 'none')
   }, [])
+
+  // Stop rendering while the sequence is off screen.
+  useEffect(() => {
+    if (ready !== 'webgl' || !section.current) return
+    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { rootMargin: '100px' })
+    io.observe(section.current)
+    return () => io.disconnect()
+  }, [ready])
 
   useEffect(() => {
     if (ready !== 'webgl' || !section.current) return
@@ -78,7 +91,7 @@ export function HomeExperience({ fallback, finale }: Props) {
       },
     })
     return () => st.kill()
-  }, [ready])
+  }, [ready, lite])
 
   const goTo = (id: ChapterId | 'skip') => {
     const el = section.current
@@ -95,17 +108,22 @@ export function HomeExperience({ fallback, finale }: Props) {
   if (ready === 'none') return <>{fallback}</>
 
   return (
-    <section ref={section} aria-label={t('label')} className="relative" style={{ height: `${SCROLL_LENGTH_VH}vh` }}>
+    <section ref={section} aria-label={t('label')} className="relative" style={{ height: `${lite ? SCROLL_LENGTH_VH * 0.75 : SCROLL_LENGTH_VH}vh` }}>
       <div className="sticky top-0 h-dvh w-full overflow-hidden">
         <ExperienceContext.Provider value={stateRef}>
           {ready === 'webgl' && (
             <Canvas
               className="!absolute inset-0"
-              dpr={lite ? [1, 1.25] : [1, 1.75]}
+              dpr={dpr}
+              frameloop={visible ? 'always' : 'never'}
               gl={{ antialias: !lite, powerPreference: 'high-performance', alpha: false }}
               camera={{ fov: 42, near: 0.5, far: 2000, position: [190, 140, 230] }}
               onCreated={({ gl }) => gl.setClearColor('#070a0f')}
             >
+              <PerformanceMonitor
+                onDecline={() => setDpr((d) => Math.max(0.75, d - 0.25))}
+                onIncline={() => setDpr((d) => Math.min(lite ? 1.25 : 1.75, d + 0.25))}
+              />
               <Suspense fallback={null}>
                 <ProgressDriver target={target} />
                 <Scene />
@@ -149,7 +167,7 @@ export function HomeExperience({ fallback, finale }: Props) {
         <div
           aria-hidden={chapter !== 'xray'}
           className={cn(
-            'pointer-events-none absolute end-4 top-24 z-10 w-56 rounded-2xl border border-white/10 bg-night/70 p-4 backdrop-blur-md transition-all duration-700 sm:end-20 sm:top-28',
+            'pointer-events-none absolute end-4 top-24 z-10 hidden w-56 rounded-2xl border border-white/10 bg-night/70 p-4 backdrop-blur-md transition-all duration-700 sm:end-20 sm:top-28 sm:block',
             chapter === 'xray' ? 'opacity-100' : 'translate-y-3 opacity-0',
           )}
         >
@@ -170,11 +188,27 @@ export function HomeExperience({ fallback, finale }: Props) {
           </ul>
         </div>
 
+        <ul
+          aria-hidden="true"
+          className={cn('pointer-events-none absolute inset-x-4 top-28 z-10 flex flex-wrap justify-center gap-1.5 transition-opacity duration-700 sm:hidden', chapter === 'xray' ? 'opacity-100' : 'opacity-0')}
+        >
+          {disciplines.map((d, i) => (
+            <li
+              key={d.code}
+              className={cn('rounded-full border px-2 py-0.5 font-mono text-[10px] font-bold transition-opacity', disciplineReveal(i, phases.reveal) > 0.5 ? 'opacity-100' : 'opacity-30')}
+              style={{ color: d.color, borderColor: `${d.color}66` }}
+              dir="ltr"
+            >
+              {d.code}
+            </li>
+          ))}
+        </ul>
+
         {/* BIM clash panel */}
         <div
           aria-hidden={chapter !== 'clash'}
           className={cn(
-            'pointer-events-none absolute end-4 top-24 z-10 w-72 rounded-2xl border border-white/10 bg-night/75 p-4 backdrop-blur-md transition-all duration-700 sm:end-20 sm:top-28',
+            'pointer-events-none absolute inset-x-4 top-28 z-10 rounded-2xl sm:inset-x-auto sm:w-72 border border-white/10 bg-night/75 p-4 backdrop-blur-md transition-all duration-700 sm:end-20 sm:top-28',
             chapter === 'clash' ? 'opacity-100' : 'translate-y-3 opacity-0',
           )}
         >

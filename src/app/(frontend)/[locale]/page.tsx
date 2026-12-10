@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server'
 import { HomeExperience } from '@/components/experience/HomeExperience'
-import { StatsBand } from '@/components/home/StatsBand'
+import { ToolsHub } from '@/components/home/ToolsHub'
 import { buttonClass } from '@/components/ui/Button'
 import { Icon } from '@/components/ui/Icon'
 import { resolveLocale, type LocaleParams } from '@/i18n/params'
@@ -37,16 +37,7 @@ export default async function HomePage({ params }: LocaleParams) {
   return (
     <>
       <HomeExperience fallback={staticHero} finale={actions} />
-      <section id="after-experience" className="relative py-24">
-        <div className="container-kem">
-          <p className="eyebrow">{t('eyebrow')}</p>
-          <h2 className="heading-lg mt-4 max-w-3xl">{t('title')}</h2>
-          <p className="lead mt-5 max-w-2xl">{t('lead')}</p>
-          <div className="mt-12">
-            <StatsBand />
-          </div>
-        </div>
-      </section>
+      <ToolsHub />
     </>
   )
 }

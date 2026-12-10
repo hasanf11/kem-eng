@@ -116,5 +116,87 @@
     "title": "This floor isn't built yet.",
     "lead": "The page you are looking for has moved or never existed.",
     "cta": "Back to the homepage"
+  },
+  "calc": {
+    "projectType": "Project type",
+    "area": "Built-up area",
+    "areaUnit": "m²",
+    "location": "Location",
+    "scope": "Design scope",
+    "spec": "Specification",
+    "disciplines": "Disciplines",
+    "types": {
+      "residential": "Residential",
+      "office": "Office / commercial",
+      "hotel": "Hotel / hospitality",
+      "hospital": "Hospital / healthcare",
+      "retail": "Retail / mall",
+      "industrial": "Industrial / warehouse",
+      "education": "School / university",
+      "mixedUse": "Mixed use"
+    },
+    "locations": {
+      "lebanon": "Lebanon",
+      "gulf": "Gulf",
+      "africa": "Africa"
+    },
+    "scopes": {
+      "concept": "Concept design",
+      "full": "Full MEP design",
+      "fullBim": "Design + BIM shop drawings",
+      "fullSupervision": "Design + site supervision"
+    },
+    "specs": {
+      "standard": "Standard",
+      "premium": "Premium",
+      "luxury": "Luxury"
+    },
+    "feeRange": "Estimated design fee",
+    "costRange": "Estimated MEP supply and installation",
+    "perM2": "per m²",
+    "between": "{low} – {high}",
+    "disclaimer": "Budget estimate only, based on typical rates. It is not a quotation or an offer. KEM confirms fees and costs after reviewing your project.",
+    "sampleRates": "Sample rates: KEM will confirm"
+  },
+  "hub": {
+    "eyebrow": "Client tools",
+    "title": "Plan your project before the first meeting.",
+    "lead": "Get a quick budget for design and construction, send your drawings for review, or ask KEM for a second opinion.",
+    "tabs": {
+      "fee": "Design fee",
+      "cost": "Construction cost"
+    },
+    "quickNote": "Quick estimate",
+    "fullCalc": "Open the full calculator",
+    "talk": "Discuss it with KEM",
+    "services": {
+      "title": "Request a service",
+      "checkDesign": {
+        "title": "Check My Design",
+        "text": "Upload your DWG or PDF drawings under NDA. KEM returns clear review points."
+      },
+      "tender": {
+        "title": "Tender evaluation",
+        "text": "Send tender documents and bids. KEM compares them and recommends the best offer."
+      },
+      "report": {
+        "title": "Independent engineering report",
+        "text": "A second opinion working only for you: compliance, sizing, pricing, risks."
+      },
+      "submittals": {
+        "title": "Submittals & approval",
+        "text": "Stuck with consultant approval? KEM prepares submittals and follows up to code A."
+      },
+      "request": "Request"
+    },
+    "trust": {
+      "partners": "Technology partners",
+      "standards": "Designed to international standards"
+    },
+    "portal": {
+      "title": "Client portal",
+      "text": "KEM clients follow progress by phase and discipline, download drawings and track submittals in one place.",
+      "access": "Request access"
+    }
   }
 }
