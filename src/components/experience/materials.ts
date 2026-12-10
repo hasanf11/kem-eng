@@ -74,11 +74,16 @@ export function buildingMaterial(u: SharedUniforms) {
       varying vec3 vWorld;
       varying vec3 vNormal;
       varying float vViewDepth;
-      varying float vSeed;
+      flat varying float vSeed;
       varying vec2 vCenter;
+      varying vec3 vLocal;
+      varying vec3 vSize;
       void main() {
         vec4 world = modelMatrix * instanceMatrix * vec4(position, 1.0);
         vCenter = (modelMatrix * vec4(instanceMatrix[3].xyz, 1.0)).xz;
+        vSize = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz));
+        // metres from the building's lower corner, so windows line up with its edges
+        vLocal = (position + 0.5) * vSize;
         vWorld = world.xyz;
         vNormal = normalize(mat3(modelMatrix * instanceMatrix) * normal);
         vSeed = fract(sin(dot(instanceMatrix[3].xz, vec2(12.9898, 78.233))) * 43758.5453);
@@ -96,8 +101,10 @@ export function buildingMaterial(u: SharedUniforms) {
       varying vec3 vWorld;
       varying vec3 vNormal;
       varying float vViewDepth;
-      varying float vSeed;
+      flat varying float vSeed;
       varying vec2 vCenter;
+      varying vec3 vLocal;
+      varying vec3 vSize;
       ${hash}
       void main() {
         vec3 n = normalize(vNormal);
@@ -109,22 +116,47 @@ export function buildingMaterial(u: SharedUniforms) {
         col += base * vec3(0.3, 0.32, 0.5) * (0.4 + 0.6 * n.y) * (1.0 - 0.7 * uNight);
 
         if (abs(n.y) < 0.5) {
-          float u = abs(n.x) > 0.5 ? vWorld.z : vWorld.x;
-          vec2 g = vec2(u / 2.4, vWorld.y / 3.2);
+          bool xFace = abs(n.x) > 0.5;
+          float along = xFace ? vLocal.z : vLocal.x;
+          float faceW = xFace ? vSize.z : vSize.x;
+          float cols = max(1.0, floor(faceW / 2.6));
+          float floors = max(1.0, floor(vSize.y / 3.2));
+          vec2 g = vec2(along / faceW * cols, vLocal.y / 3.2);
           vec2 cell = floor(g);
           vec2 f = fract(g);
-          float win = step(0.18, f.x) * step(f.x, 0.82) * step(0.28, f.y) * step(f.y, 0.78);
-          float r = hash(cell + vSeed * 91.0);
-          float lit = step(r, mix(0.06, 0.42, uNight));
-          vec3 warm = mix(vec3(1.0, 0.62, 0.3), vec3(0.55, 0.75, 1.0), step(0.75, hash(cell * 1.7 + 3.0)));
-          col = mix(col, vec3(0.008, 0.01, 0.016) + sunCol * 0.03, win * 0.7);
-          col += win * lit * warm * (0.18 + 0.9 * uNight) * (0.35 + 0.65 * fract(r * 13.7));
+          // Anti-aliased window: edges are softened by the size of one pixel.
+          vec2 aa = max(fwidth(g), vec2(0.0001));
+          vec2 lo = vec2(0.2, 0.3);
+          vec2 hi = vec2(0.8, 0.8);
+          vec2 inside = smoothstep(lo - aa, lo + aa, f) - smoothstep(hi - aa, hi + aa, f);
+          float win = clamp(inside.x * inside.y, 0.0, 1.0);
+          // No windows on the shop floor or the roof parapet.
+          float band = step(1.0, cell.y) * step(cell.y, floors - 1.0);
+          // Far away, a window is smaller than a pixel: show its average glow instead of noise.
+          float detail = 1.0 - smoothstep(0.2, 0.5, max(aa.x, aa.y));
+          float cover = (hi.x - lo.x) * (hi.y - lo.y);
+          float face = xFace ? sign(n.x) * 3.0 : sign(n.z) * 7.0;
+          float r = hash(cell + vec2(vSeed * 91.0 + face, face));
+          float share = mix(0.06, 0.42, uNight);
+          // Each window fades in as night falls, instead of switching abruptly.
+          float litNear = smoothstep(r - 0.025, r + 0.025, share);
+          vec3 warm = vec3(1.0, 0.62, 0.3);
+          vec3 cool = vec3(0.55, 0.75, 1.0);
+          vec3 tint = mix(warm, cool, step(0.78, hash(cell * 1.7 + vec2(3.0 + face, vSeed * 13.0))));
+          float level = 0.35 + 0.65 * fract(r * 13.7);
+          vec3 glowNear = win * litNear * tint * level;
+          vec3 glowFar = cover * share * mix(warm, cool, 0.22) * 0.675;
+          vec3 glow = mix(glowFar, glowNear, detail) * band;
+          float pane = mix(cover, win, detail) * band;
+          col = mix(col, vec3(0.008, 0.01, 0.016) + sunCol * 0.03, pane * 0.7);
+          col += glow * (0.18 + 0.9 * uNight);
           // ground floor shop glow
           col += vec3(1.0, 0.6, 0.3) * smoothstep(4.0, 0.0, vWorld.y) * 0.12 * uNight;
         } else {
-          // roofs
+          // roofs, with a softly pulsing aircraft warning light on the tallest
           col *= 0.6;
-          float beacon = step(0.93, vSeed) * step(0.5, sin(uTime * 3.0 + vSeed * 20.0)) * smoothstep(0.9, 0.3, length(vWorld.xz - vCenter));
+          float pulse = pow(0.5 + 0.5 * sin(uTime * 1.6 + vSeed * 20.0), 3.0);
+          float beacon = step(0.93, vSeed) * pulse * smoothstep(0.9, 0.3, length(vWorld.xz - vCenter));
           col += vec3(3.0, 0.1, 0.05) * beacon * uNight * step(0.5, n.y);
         }
         col *= 1.0 - 0.7 * uFocus;
@@ -178,9 +210,13 @@ export function glassMaterial(u: SharedUniforms, extra: { uLit: { value: number 
         float u = abs(n.x) > 0.5 ? vWorld.z : vWorld.x;
         vec2 g = vec2(u / 2.0, vWorld.y / 3.4);
         vec2 f = fract(g);
-        float mull = 1.0 - step(0.04, f.x) * step(f.x, 0.96) * step(0.05, f.y) * step(f.y, 0.95);
+        vec2 aa = max(fwidth(g), vec2(0.0001));
+        vec2 lo = vec2(0.04, 0.05);
+        vec2 hi = vec2(0.96, 0.95);
+        vec2 inside = smoothstep(lo - aa, lo + aa, f) - smoothstep(hi - aa, hi + aa, f);
+        float mull = 1.0 - clamp(inside.x * inside.y, 0.0, 1.0);
         float rr = hash(floor(g));
-        float lit = step(rr, 0.35 + 0.55 * uLit) * uNight;
+        float lit = smoothstep(rr - 0.03, rr + 0.03, 0.35 + 0.55 * uLit) * uNight;
         col += vec3(0.9, 0.75, 0.5) * lit * (0.08 + 0.9 * uLit) * (0.6 + 0.4 * fract(rr * 7.3)) * (1.0 - mull);
         col = mix(col, vec3(0.05, 0.08, 0.1), mull * 0.9);
         col += vec3(0.05, 0.6, 0.75) * mull * uLit * uNight * 1.6;

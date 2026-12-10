@@ -102,7 +102,7 @@ export function Scene() {
       <Systems />
       <Clash />
       {!lite && (
-        <EffectComposer multisampling={0}>
+        <EffectComposer multisampling={4}>
           <Bloom mipmapBlur intensity={0.9} luminanceThreshold={0.85} luminanceSmoothing={0.2} />
           <Vignette eskil={false} offset={0.2} darkness={0.75} />
         </EffectComposer>
