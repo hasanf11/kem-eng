@@ -526,6 +526,29 @@
       "construction": "Under construction",
       "design": "In design"
     },
-    "has3d": "3D case study"
+    "has3d": "3D case study",
+    "detail": {
+      "location": "Location",
+      "sector": "Sector",
+      "year": "Year",
+      "area": "Built-up area",
+      "areaValue": "{area} m²",
+      "floors": "Floors",
+      "overview": "Overview",
+      "disciplines": "MEP disciplines",
+      "services": "KEM's role",
+      "explore3d": "Explore the 3D case study",
+      "video": "Video",
+      "gallery": "Gallery",
+      "playVideo": "Play video",
+      "openImage": "Open photo {n}",
+      "closeImage": "Close",
+      "previousImage": "Previous photo",
+      "nextImage": "Next photo",
+      "ctaTitle": "Planning a similar project?",
+      "ctaText": "Tell us about the building, its location and its stage. KEM will reply with a proposal for the MEP scope.",
+      "allProjects": "All projects",
+      "related": "Related projects"
+    }
   }
 }

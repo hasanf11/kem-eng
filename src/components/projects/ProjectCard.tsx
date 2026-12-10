@@ -9,12 +9,7 @@ import { Link } from '@/i18n/navigation'
 import { cn } from '@/lib/cn'
 import { caseStudiesLive } from '@/lib/nav'
 import { ProjectCover } from './ProjectCover'
-
-export const statusStyles: Record<Project['status'], string> = {
-  completed: 'bg-emerald-500/15 text-emerald-300',
-  construction: 'bg-amber-400/15 text-amber-200',
-  design: 'bg-sky-400/15 text-sky-200',
-}
+import { statusStyles } from './statusStyles'
 
 export function ProjectCard({ project, href }: { project: Project; href?: string }) {
   const t = useTranslations()

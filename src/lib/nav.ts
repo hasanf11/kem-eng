@@ -32,7 +32,7 @@ export const footerNav: { group: 'company' | 'services' | 'tools'; items: NavIte
 export const legalPagesLive = false
 
 /** Project cards link to project pages once those pages are published. */
-export const projectLinksLive = false
+export const projectLinksLive = true
 
 /** Interactive 3D case studies are linked once published. */
 export const caseStudiesLive = false
