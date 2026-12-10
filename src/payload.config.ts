@@ -6,6 +6,9 @@ import { buildConfig } from 'payload'
 import sharp from 'sharp'
 import { migrations } from './migrations'
 import { s3Storage } from '@payloadcms/storage-s3'
+import { ClientFiles } from './payload/collections/ClientFiles'
+import { ClientProjects } from './payload/collections/ClientProjects'
+import { Clients } from './payload/collections/Clients'
 import { Media } from './payload/collections/Media'
 import { Portfolio } from './payload/collections/Portfolio'
 import { Requests } from './payload/collections/Requests'
@@ -21,7 +24,7 @@ export default buildConfig({
     meta: { titleSuffix: ' · KEM Admin' },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Requests, Portfolio, Users, Media],
+  collections: [Requests, Clients, ClientProjects, ClientFiles, Portfolio, Users, Media],
   globals: [],
   editor: lexicalEditor(),
   localization: {
@@ -43,6 +46,22 @@ export default buildConfig({
   }),
   sharp,
   plugins: [
+    // Client documents live in the private uploads bucket; the portal hands out short-lived links.
+    s3Storage({
+      enabled: Boolean(process.env.S3_BUCKET),
+      bucket: process.env.SUPABASE_UPLOADS_BUCKET || 'uploads',
+      clientUploads: true,
+      collections: { 'client-files': { prefix: 'portal', signedDownloads: { shouldUseSignedURL: () => true } } },
+      config: {
+        endpoint: process.env.S3_ENDPOINT,
+        region: process.env.S3_REGION || 'auto',
+        forcePathStyle: true,
+        credentials: {
+          accessKeyId: process.env.S3_ACCESS_KEY_ID || '',
+          secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || '',
+        },
+      },
+    }),
     // Media files live in a public Supabase Storage bucket (S3 protocol) so they survive deployments.
     s3Storage({
       enabled: Boolean(process.env.S3_BUCKET),

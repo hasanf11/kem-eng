@@ -110,9 +110,14 @@ export async function ToolsHub() {
               <p className="mt-1 max-w-xl text-sm text-mist">{t('hub.portal.text')}</p>
             </div>
           </div>
-          <a href={`mailto:${site.email}?subject=${encodeURIComponent(t('hub.portal.title'))}`} className="shrink-0 rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-teal-bright">
-            {t('hub.portal.access')}
-          </a>
+          <div className="flex shrink-0 flex-wrap gap-2">
+            <Link href="/portal/login" className="rounded-full bg-teal px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-bright">
+              {t('hub.portal.signIn')}
+            </Link>
+            <a href={`mailto:${site.email}?subject=${encodeURIComponent(t('hub.portal.title'))}`} className="rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-white transition hover:border-teal-bright">
+              {t('hub.portal.access')}
+            </a>
+          </div>
         </div>
       </div>
     </section>

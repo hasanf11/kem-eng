@@ -1,5 +1,6 @@
 import * as migration_001_initial from './001_initial'
 import * as migration_002_service_requests from './002_service_requests'
+import * as migration_003_client_portal from './003_client_portal'
 
 export const migrations = [
   {
@@ -11,5 +12,10 @@ export const migrations = [
     up: migration_002_service_requests.up,
     down: migration_002_service_requests.down,
     name: '002_service_requests',
+  },
+  {
+    up: migration_003_client_portal.up,
+    down: migration_003_client_portal.down,
+    name: '003_client_portal',
   },
 ]

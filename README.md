@@ -63,6 +63,14 @@ Each environment's Supabase project needs two Storage buckets:
 Set the private bucket's file size limit to at least **500 MB** (Storage › Bucket settings, and the project-wide upload limit under Storage settings), since design review uploads accept files up to that size.
 The S3 keys for the media bucket are created under Project settings › Storage › S3 access keys.
 
+## Client portal (Supabase Auth)
+
+Clients sign in at `/portal` with the Supabase Auth of the same environment. In each Supabase project:
+
+1. **Authentication › Sign In / Providers**: keep Email enabled and turn **off** "Allow new users to sign up" (KEM creates every account).
+2. **Authentication › URL Configuration**: set the Site URL to the site address and add `https://<site>/**` to the redirect URLs (for Development, also the Vercel preview domain, e.g. `https://*-<team>.vercel.app/**`).
+3. To give a client access: in the admin, add the person's email to the client under **Client portal › Clients › Portal users**, then invite the same email from Supabase (**Authentication › Users › Invite user**). The invitation opens `/portal/auth`, where they choose a password.
+
 ## Database migrations
 
 Production does not change the database schema automatically. After changing a Payload collection:

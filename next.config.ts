@@ -14,6 +14,7 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
@@ -26,4 +27,23 @@ const nextConfig: NextConfig = {
   },
 }
 
-export default withPayload(withNextIntl(nextConfig), { devBundleServerPackages: false })
+const withAll = withPayload(withNextIntl(nextConfig), { devBundleServerPackages: false })
+
+/**
+ * Payload asks every page for the colour-scheme client hint with Critical-CH.
+ * Browsers answer by restarting the navigation, which follows redirect chains a second time
+ * and burns one-time links (portal invitations, sign-in and reset emails).
+ * The hint is only used by the admin, so it is limited to the admin here.
+ */
+const baseHeaders = withAll.headers
+withAll.headers = async () => {
+  const all = (await baseHeaders?.()) ?? []
+  return all.flatMap((rule) => {
+    const hint = rule.headers.filter((h) => ['Accept-CH', 'Critical-CH'].includes(h.key) || (h.key === 'Vary' && h.value === 'Sec-CH-Prefers-Color-Scheme'))
+    if (!hint.length) return [rule]
+    const rest = rule.headers.filter((h) => !hint.includes(h))
+    return [...(rest.length ? [{ ...rule, headers: rest }] : []), { ...rule, source: '/admin/:path*', headers: hint }]
+  })
+}
+
+export default withAll

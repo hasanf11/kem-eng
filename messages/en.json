@@ -31,7 +31,8 @@
     "checkDesign": "Check My Design",
     "tenderEvaluation": "Tender evaluation",
     "engineeringReport": "Independent engineering report",
-    "submittalsApproval": "Submittals & approval"
+    "submittalsApproval": "Submittals & approval",
+    "portal": "Client portal"
   },
   "footer": {
     "tagline": "MEP engineering for buildings that work: designed, coordinated and commissioned by one team.",
@@ -305,7 +306,8 @@
     "portal": {
       "title": "Client portal",
       "text": "KEM clients follow progress by phase and discipline, download drawings and track submittals in one place.",
-      "access": "Request access"
+      "access": "Request access",
+      "signIn": "Sign in"
     }
   },
   "forms": {
@@ -968,6 +970,111 @@
           "text": "Not accepted: a new proposal is needed."
         }
       }
+    }
+  },
+  "portal": {
+    "title": "Client portal",
+    "signOut": "Sign out",
+    "allProjects": "All projects",
+    "unavailable": "The client portal is not available right now. Please contact KEM at {email}.",
+    "login": {
+      "title": "Your projects, in one place.",
+      "lead": "Follow your project by phase and discipline, download the latest drawings and reports, and see what KEM is working on.",
+      "features": [
+        "Progress by phase and by discipline",
+        "Latest drawings, reports and minutes",
+        "Updates from your KEM project manager"
+      ],
+      "modes": {
+        "password": "Password",
+        "link": "Email me a link"
+      },
+      "email": "Email",
+      "password": "Password",
+      "submit": {
+        "password": "Sign in",
+        "link": "Send the sign-in link",
+        "reset": "Send the reset link"
+      },
+      "wait": "Please wait…",
+      "forgot": "Forgot your password?",
+      "backToPassword": "Back to sign in",
+      "resetHelp": "Enter your email and we will send you a link to choose a new password.",
+      "linkHelp": "We will email you a one-time link to sign in, no password needed.",
+      "linkSent": "If this email belongs to a KEM client account, a link is on its way. Check your inbox and spam folder.",
+      "noAccount": "Not a client account yet? <link>Ask KEM for access</link>.",
+      "accessSubject": "Client portal access",
+      "errors": {
+        "email": "Enter a valid email address.",
+        "credentials": "Email or password is not correct.",
+        "tooMany": "Too many attempts. Please wait a few minutes and try again.",
+        "server": "Something went wrong. Please try again."
+      }
+    },
+    "auth": {
+      "checking": "Signing you in…",
+      "invalid": "This link is not valid any more. Links expire after a short time and work only once.",
+      "backToLogin": "Back to sign in",
+      "setTitle": "Choose your password",
+      "setHelp": "Use at least 10 characters. You will use it with your email to sign in next time.",
+      "password": "New password",
+      "confirm": "Confirm the password",
+      "save": "Save and continue",
+      "saving": "Saving…",
+      "errors": {
+        "short": "Use at least 10 characters.",
+        "match": "The two passwords do not match.",
+        "same": "Choose a password you have not used before.",
+        "weak": "This password is too easy to guess. Choose a stronger one.",
+        "server": "The password could not be saved. Please try again."
+      }
+    },
+    "dashboard": {
+      "title": "Your projects",
+      "lead": "{count, plural, one {# project} other {# projects}} with KEM Engineering.",
+      "empty": "No project has been added to your account yet. Your KEM project manager will add it shortly.",
+      "notLinkedTitle": "Your account is almost ready",
+      "notLinked": "You are signed in, but your email is not linked to a client company yet. Contact KEM at {email} and we will link it.",
+      "currentPhase": "Current phase",
+      "overall": "Overall progress"
+    },
+    "project": {
+      "phases": "Project phases",
+      "disciplines": "Progress by discipline",
+      "documents": "Documents",
+      "download": "Download",
+      "noDisciplines": "Discipline progress will appear here once design starts.",
+      "noDocuments": "No documents shared yet.",
+      "updates": "Latest updates",
+      "noUpdates": "No updates yet.",
+      "contact": "Your KEM contact"
+    },
+    "status": {
+      "active": "In progress",
+      "onHold": "On hold",
+      "completed": "Completed"
+    },
+    "phaseStatus": {
+      "pending": "Not started",
+      "active": "In progress",
+      "done": "Done"
+    },
+    "phases": {
+      "concept": "Concept",
+      "schematic": "Schematic design",
+      "detailed": "Detailed design",
+      "tender": "Tender",
+      "construction": "Construction",
+      "handover": "Handover"
+    },
+    "categories": {
+      "drawings": "Drawings",
+      "calculations": "Calculations",
+      "specifications": "Specifications",
+      "boq": "Bills of quantities",
+      "reports": "Reports",
+      "minutes": "Meeting minutes",
+      "other": "Other"
     }
   }
 }

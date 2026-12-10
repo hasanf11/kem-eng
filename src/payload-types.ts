@@ -68,6 +68,9 @@ export interface Config {
   blocks: {};
   collections: {
     requests: Request;
+    clients: Client;
+    'client-projects': ClientProject;
+    'client-files': ClientFile;
     portfolio: Portfolio;
     users: User;
     media: Media;
@@ -79,6 +82,9 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     requests: RequestsSelect<false> | RequestsSelect<true>;
+    clients: ClientsSelect<false> | ClientsSelect<true>;
+    'client-projects': ClientProjectsSelect<false> | ClientProjectsSelect<true>;
+    'client-files': ClientFilesSelect<false> | ClientFilesSelect<true>;
     portfolio: PortfolioSelect<false> | PortfolioSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -166,6 +172,116 @@ export interface Request {
   internalNotes?: string | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * A person signs in to the portal with an email listed here. Create their sign-in from the Supabase dashboard (Authentication › Invite user).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clients".
+ */
+export interface Client {
+  id: number;
+  name: string;
+  contactName?: string | null;
+  contactPhone?: string | null;
+  portalUsers?:
+    | {
+        email: string;
+        name?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Internal, never shown to the client.
+   */
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "client-projects".
+ */
+export interface ClientProject {
+  id: number;
+  title: string;
+  /**
+   * KEM project number
+   */
+  reference?: string | null;
+  client: number | Client;
+  location?: string | null;
+  status: 'active' | 'onHold' | 'completed';
+  currentPhase: 'concept' | 'schematic' | 'detailed' | 'tender' | 'construction' | 'handover';
+  /**
+   * One row per phase, in order. Progress is a percentage.
+   */
+  phases?:
+    | {
+        phase: 'concept' | 'schematic' | 'detailed' | 'tender' | 'construction' | 'handover';
+        status: 'pending' | 'active' | 'done';
+        progress?: number | null;
+        start?: string | null;
+        end?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Design progress per discipline, in percent.
+   */
+  disciplines?:
+    | {
+        code: 'HV' | 'PL' | 'FF' | 'EL' | 'LC' | 'BM' | 'SP' | 'ES';
+        progress?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Short notes the client sees on the project page, newest first.
+   */
+  updates?:
+    | {
+        date: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  managerName?: string | null;
+  managerEmail?: string | null;
+  managerPhone?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "client-files".
+ */
+export interface ClientFile {
+  id: number;
+  title: string;
+  project: number | ClientProject;
+  category: 'drawings' | 'calculations' | 'specifications' | 'boq' | 'reports' | 'minutes' | 'other';
+  discipline?: ('HV' | 'PL' | 'FF' | 'EL' | 'LC' | 'BM' | 'SP' | 'ES') | null;
+  phase?: ('concept' | 'schematic' | 'detailed' | 'tender' | 'construction' | 'handover') | null;
+  /**
+   * e.g. Rev 02
+   */
+  revision?: string | null;
+  /**
+   * Untick to keep the file internal.
+   */
+  visibleToClient?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -324,6 +440,18 @@ export interface PayloadLockedDocument {
         value: number | Request;
       } | null)
     | ({
+        relationTo: 'clients';
+        value: number | Client;
+      } | null)
+    | ({
+        relationTo: 'client-projects';
+        value: number | ClientProject;
+      } | null)
+    | ({
+        relationTo: 'client-files';
+        value: number | ClientFile;
+      } | null)
+    | ({
         relationTo: 'portfolio';
         value: number | Portfolio;
       } | null)
@@ -404,6 +532,90 @@ export interface RequestsSelect<T extends boolean = true> {
   internalNotes?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "clients_select".
+ */
+export interface ClientsSelect<T extends boolean = true> {
+  name?: T;
+  contactName?: T;
+  contactPhone?: T;
+  portalUsers?:
+    | T
+    | {
+        email?: T;
+        name?: T;
+        id?: T;
+      };
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "client-projects_select".
+ */
+export interface ClientProjectsSelect<T extends boolean = true> {
+  title?: T;
+  reference?: T;
+  client?: T;
+  location?: T;
+  status?: T;
+  currentPhase?: T;
+  phases?:
+    | T
+    | {
+        phase?: T;
+        status?: T;
+        progress?: T;
+        start?: T;
+        end?: T;
+        id?: T;
+      };
+  disciplines?:
+    | T
+    | {
+        code?: T;
+        progress?: T;
+        id?: T;
+      };
+  updates?:
+    | T
+    | {
+        date?: T;
+        text?: T;
+        id?: T;
+      };
+  managerName?: T;
+  managerEmail?: T;
+  managerPhone?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "client-files_select".
+ */
+export interface ClientFilesSelect<T extends boolean = true> {
+  title?: T;
+  project?: T;
+  category?: T;
+  discipline?: T;
+  phase?: T;
+  revision?: T;
+  visibleToClient?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
