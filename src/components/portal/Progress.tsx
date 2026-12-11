@@ -14,8 +14,8 @@ export function ProgressRing({ value, size = 88 }: { value: number; size?: numbe
   const c = 2 * Math.PI * r
   return (
     <svg viewBox="0 0 100 100" width={size} height={size} role="img" aria-label={`${v}%`}>
-      <circle cx="50" cy="50" r={r} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="9" />
-      <circle cx="50" cy="50" r={r} fill="none" stroke="#1fa3b3" strokeWidth="9" strokeLinecap="round" strokeDasharray={`${(v / 100) * c} ${c}`} transform="rotate(-90 50 50)" />
+      <circle cx="50" cy="50" r={r} fill="none" stroke="var(--color-line)" strokeWidth="9" />
+      {v > 0 && <circle cx="50" cy="50" r={r} fill="none" stroke="#1fa3b3" strokeWidth="9" strokeLinecap="round" strokeDasharray={`${(v / 100) * c} ${c}`} transform="rotate(-90 50 50)" />}
       <text x="50" y="56" textAnchor="middle" className="fill-white font-display text-[20px] font-semibold">
         {v}%
       </text>

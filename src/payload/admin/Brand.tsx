@@ -26,7 +26,16 @@ export function AdminLogo() {
   )
 }
 
-/** Small mark in the admin navigation. */
+/** Small square mark in the admin top bar (Payload gives it an 18px slot): the monogram in white on the logo's teal. */
 export function AdminIcon() {
-  return <Monogram width={44} />
+  return (
+    <svg viewBox="0 0 64 64" width={18} height={18} aria-hidden="true" style={{ display: 'block' }}>
+      <rect width="64" height="64" rx="12" fill={BRAND_TEAL} />
+      <g transform="translate(8 22.6) scale(.1778)" fill="#fff" stroke="#fff" strokeWidth={5} strokeLinejoin="round">
+        {MONOGRAM_SHAPES.map((p) => (
+          <polygon key={p} points={p} />
+        ))}
+      </g>
+    </svg>
+  )
 }

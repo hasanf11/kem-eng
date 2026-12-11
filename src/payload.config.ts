@@ -3,6 +3,9 @@ import { fileURLToPath } from 'url'
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { buildConfig } from 'payload'
+import { ar } from '@payloadcms/translations/languages/ar'
+import { en } from '@payloadcms/translations/languages/en'
+import { fr } from '@payloadcms/translations/languages/fr'
 import sharp from 'sharp'
 import { migrations } from './migrations'
 import { s3Storage } from '@payloadcms/storage-s3'
@@ -35,10 +38,13 @@ export default buildConfig({
     avatar: 'default',
     components: {
       beforeDashboard: ['/payload/admin/Dashboard#Dashboard'],
+      actions: ['/payload/admin/AdminPrefs#AdminPrefs'],
       graphics: { Logo: '/payload/admin/Brand#AdminLogo', Icon: '/payload/admin/Brand#AdminIcon' },
     },
     importMap: { baseDir: path.resolve(dirname) },
   },
+  // Interface language of the admin (each person picks it in the top bar); content languages are set under `localization`.
+  i18n: { supportedLanguages: { en, ar, fr }, fallbackLanguage: 'en' },
   collections: [Requests, Clients, ClientProjects, Submittals, ClientFiles, Portfolio, Insights, Faqs, LegalPages, AcademyReels, Users, Media, AssistantUsage],
   globals: [SiteSettings, CalculatorRates, AssistantSettings],
   editor: lexicalEditor(),

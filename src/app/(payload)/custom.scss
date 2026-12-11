@@ -453,3 +453,81 @@ html[data-theme='dark'] {
     transform: none;
   }
 }
+
+// Theme switch and language in the top bar.
+.kem-prefs {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-end: 8px;
+}
+.kem-prefs__theme {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 999px;
+  background: #dfe8ee;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.kem-prefs__theme[aria-checked='true'] {
+  background: #1b2834;
+}
+.kem-prefs__thumb {
+  position: absolute;
+  top: 2px;
+  inset-inline-start: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.kem-prefs__theme[aria-checked='true'] .kem-prefs__thumb {
+  background: #34485a;
+  transform: translateX(20px);
+}
+[dir='rtl'] .kem-prefs__theme[aria-checked='true'] .kem-prefs__thumb {
+  transform: translateX(-20px);
+}
+.kem-prefs__lang {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 999px;
+}
+.kem-prefs__lang button {
+  min-width: 28px;
+  height: 22px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--theme-elevation-600);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.kem-prefs__lang button:hover {
+  color: var(--theme-text);
+}
+.kem-prefs__lang button[aria-pressed='true'] {
+  background: var(--kem-teal);
+  color: #fff;
+}
+.kem-prefs__lang button:disabled {
+  cursor: progress;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kem-prefs__thumb {
+    transition: none;
+  }
+}

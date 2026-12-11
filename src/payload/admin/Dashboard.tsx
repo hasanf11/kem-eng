@@ -1,14 +1,51 @@
 import type { ServerProps } from 'payload'
 import { roleOf } from '../access'
 
-const statusLabels: Record<string, string> = {
-  new: 'New',
-  review: 'In review',
-  quoted: 'Quoted',
-  progress: 'In progress',
-  done: 'Done',
-  closed: 'Closed',
+const copy = {
+  en: {
+    status: { new: 'New', review: 'In review', quoted: 'Quoted', progress: 'In progress', done: 'Done', closed: 'Closed' } as Record<string, string>,
+    morning: 'Good morning', afternoon: 'Good afternoon', evening: 'Good evening',
+    eyebrow: 'KEM Engineering · Admin', viewSite: 'View website',
+    note: 'Here is what needs your attention today.',
+    editorNote: "Keep the website's projects, photos and details up to date.",
+    fresh: 'New requests', overdue: 'Overdue submittals', active: 'Active client projects',
+    latest: 'Latest requests', all: 'All requests', empty: 'No requests yet. New ones from the website forms appear here.',
+    quick: 'Quick actions', content: 'Website content',
+    addProject: ['Add a project', 'Show new work on the website'], article: ['Write an article', 'Publish to Insights'],
+    settings: ['Site settings', 'Contact details and figures'], rates: ['Calculator rates', 'Fees and cost ranges'],
+    gallery: ['Projects gallery', 'Add or update the projects shown on the website'], media: ['Media', 'Photos and drawings used on the website'],
+    settingsEditor: ['Site settings', 'Contact details, figures and partners'],
+  },
+  ar: {
+    status: { new: 'جديد', review: 'قيد المراجعة', quoted: 'تم التسعير', progress: 'قيد التنفيذ', done: 'منجز', closed: 'مغلق' } as Record<string, string>,
+    morning: 'صباح الخير', afternoon: 'نهارك سعيد', evening: 'مساء الخير',
+    eyebrow: 'KEM Engineering · لوحة التحكم', viewSite: 'عرض الموقع',
+    note: 'هذا ما يحتاج إلى انتباهك اليوم.',
+    editorNote: 'حافظ على تحديث مشاريع الموقع وصوره وبياناته.',
+    fresh: 'طلبات جديدة', overdue: 'مستندات متأخرة', active: 'مشاريع عملاء جارية',
+    latest: 'أحدث الطلبات', all: 'كل الطلبات', empty: 'لا توجد طلبات بعد. ستظهر هنا الطلبات الجديدة من نماذج الموقع.',
+    quick: 'إجراءات سريعة', content: 'محتوى الموقع',
+    addProject: ['إضافة مشروع', 'اعرض عملًا جديدًا على الموقع'], article: ['كتابة مقال', 'انشر في المقالات'],
+    settings: ['إعدادات الموقع', 'بيانات التواصل والأرقام'], rates: ['أسعار الحاسبات', 'الأتعاب ونطاقات الكلفة'],
+    gallery: ['معرض المشاريع', 'أضف أو حدّث المشاريع المعروضة على الموقع'], media: ['الوسائط', 'الصور والمخططات المستخدمة على الموقع'],
+    settingsEditor: ['إعدادات الموقع', 'بيانات التواصل والأرقام والشركاء'],
+  },
+  fr: {
+    status: { new: 'Nouveau', review: 'En revue', quoted: 'Devis envoyé', progress: 'En cours', done: 'Terminé', closed: 'Clôturé' } as Record<string, string>,
+    morning: 'Bonjour', afternoon: 'Bon après-midi', evening: 'Bonsoir',
+    eyebrow: 'KEM Engineering · Administration', viewSite: 'Voir le site',
+    note: 'Voici ce qui demande votre attention aujourd’hui.',
+    editorNote: 'Tenez à jour les projets, photos et informations du site.',
+    fresh: 'Nouvelles demandes', overdue: 'Documents en retard', active: 'Projets clients en cours',
+    latest: 'Dernières demandes', all: 'Toutes les demandes', empty: 'Aucune demande pour l’instant. Les nouvelles demandes des formulaires du site apparaîtront ici.',
+    quick: 'Actions rapides', content: 'Contenu du site',
+    addProject: ['Ajouter un projet', 'Montrer un nouveau projet sur le site'], article: ['Écrire un article', 'Publier dans Articles'],
+    settings: ['Paramètres du site', 'Coordonnées et chiffres'], rates: ['Tarifs des calculateurs', 'Honoraires et fourchettes de coûts'],
+    gallery: ['Galerie de projets', 'Ajouter ou modifier les projets du site'], media: ['Médias', 'Photos et plans utilisés sur le site'],
+    settingsEditor: ['Paramètres du site', 'Coordonnées, chiffres et partenaires'],
+  },
 }
+type Copy = (typeof copy)['en']
 
 type IconName = 'inbox' | 'clock' | 'folder' | 'plus' | 'pen' | 'gear' | 'calc' | 'globe' | 'image' | 'arrow'
 
@@ -33,25 +70,25 @@ function Icon({ name }: { name: IconName }) {
   )
 }
 
-function greeting() {
+function greeting(c: Copy) {
   const hour = Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hour12: false, timeZone: 'Asia/Beirut' }).format(new Date()))
-  return hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening'
+  return hour < 12 ? c.morning : hour < 18 ? c.afternoon : c.evening
 }
 
-function Welcome({ name, note }: { name?: string | null; note: string }) {
+function Welcome({ name, note, c }: { name?: string | null; note: string; c: Copy }) {
   const first = name?.trim().split(/\s+/)[0]
   return (
     <div className="kem-dash__welcome">
       <div>
-        <p className="kem-dash__eyebrow">KEM Engineering · Admin</p>
+        <p className="kem-dash__eyebrow">{c.eyebrow}</p>
         <h1 className="kem-dash__title">
-          {greeting()}
-          {first ? `, ${first}` : ''}
+          {greeting(c)}
+          {first ? `${c === copy.ar ? '،' : ','} ${first}` : ''}
         </h1>
         <p className="kem-dash__note">{note}</p>
       </div>
       <a className="kem-dash__site" href="/" target="_blank" rel="noopener noreferrer">
-        View website <Icon name="arrow" />
+        {c.viewSite} <Icon name="arrow" />
       </a>
     </div>
   )
@@ -81,11 +118,13 @@ function Actions({ title, items }: { title: string; items: Action[] }) {
 }
 
 /** Admin home: a greeting, what needs attention today and quick links. */
-export async function Dashboard({ payload, user }: ServerProps) {
+export async function Dashboard({ payload, user, i18n }: ServerProps) {
   const role = roleOf(user)
   if (!role) return null
+  const lang = (i18n?.language ?? 'en') as keyof typeof copy
+  const c = copy[lang] ?? copy.en
   const name = (user as { name?: string | null } | undefined)?.name
-  if (role === 'editor') return <EditorHome name={name} />
+  if (role === 'editor') return <EditorHome name={name} c={c} />
 
   const today = new Date().toISOString()
   const as = { user, overrideAccess: false } as const
@@ -96,14 +135,14 @@ export async function Dashboard({ payload, user }: ServerProps) {
     payload.find({ collection: 'requests', sort: '-createdAt', limit: 6, depth: 0, select: { summary: true, type: true, status: true, createdAt: true }, ...as }),
   ])
   const stats: { label: string; value: number; href: string; icon: IconName; tone: 'teal' | 'amber' | 'slate' }[] = [
-    { label: 'New requests', value: fresh.totalDocs, href: '/admin/collections/requests?where[status][equals]=new', icon: 'inbox', tone: 'teal' },
-    { label: 'Overdue submittals', value: overdue.totalDocs, href: '/admin/collections/submittals?where[status][in]=submitted,underReview', icon: 'clock', tone: overdue.totalDocs > 0 ? 'amber' : 'slate' },
-    { label: 'Active client projects', value: active.totalDocs, href: '/admin/collections/client-projects?where[status][equals]=active', icon: 'folder', tone: 'slate' },
+    { label: c.fresh, value: fresh.totalDocs, href: '/admin/collections/requests?where[status][equals]=new', icon: 'inbox', tone: 'teal' },
+    { label: c.overdue, value: overdue.totalDocs, href: '/admin/collections/submittals?where[status][in]=submitted,underReview', icon: 'clock', tone: overdue.totalDocs > 0 ? 'amber' : 'slate' },
+    { label: c.active, value: active.totalDocs, href: '/admin/collections/client-projects?where[status][equals]=active', icon: 'folder', tone: 'slate' },
   ]
 
   return (
     <div className="kem-dash">
-      <Welcome name={name} note="Here is what needs your attention today." />
+      <Welcome name={name} note={c.note} c={c} />
 
       <div className="kem-dash__stats">
         {stats.map((s) => (
@@ -119,9 +158,9 @@ export async function Dashboard({ payload, user }: ServerProps) {
 
       <section className="kem-dash__section">
         <div className="kem-dash__row">
-          <h2 className="kem-dash__heading">Latest requests</h2>
+          <h2 className="kem-dash__heading">{c.latest}</h2>
           <a className="kem-dash__more" href="/admin/collections/requests">
-            All requests
+            {c.all}
           </a>
         </div>
         {latest.docs.length > 0 ? (
@@ -130,40 +169,40 @@ export async function Dashboard({ payload, user }: ServerProps) {
               <li key={r.id}>
                 <a href={`/admin/collections/requests/${r.id}`}>
                   <span className="kem-dash__summary">{r.summary}</span>
-                  <span className={`kem-dash__pill kem-dash__pill--${r.status}`}>{statusLabels[r.status] ?? r.status}</span>
-                  <span className="kem-dash__date">{new Date(r.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span>
+                  <span className={`kem-dash__pill kem-dash__pill--${r.status}`}>{c.status[r.status] ?? r.status}</span>
+                  <span className="kem-dash__date">{new Date(r.createdAt).toLocaleDateString(lang === 'ar' ? 'ar-LB' : lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short' })}</span>
                 </a>
               </li>
             ))}
           </ul>
         ) : (
-          <p className="kem-dash__empty">No requests yet. New ones from the website forms appear here.</p>
+          <p className="kem-dash__empty">{c.empty}</p>
         )}
       </section>
 
       <Actions
-        title="Quick actions"
+        title={c.quick}
         items={[
-          { label: 'Add a project', note: 'Show new work on the website', href: '/admin/collections/portfolio/create', icon: 'plus' },
-          { label: 'Write an article', note: 'Publish to Insights', href: '/admin/collections/insights/create', icon: 'pen' },
-          { label: 'Site settings', note: 'Contact details and figures', href: '/admin/globals/site-settings', icon: 'gear' },
-          { label: 'Calculator rates', note: 'Fees and cost ranges', href: '/admin/globals/calculator-rates', icon: 'calc' },
+          { label: c.addProject[0], note: c.addProject[1], href: '/admin/collections/portfolio/create', icon: 'plus' },
+          { label: c.article[0], note: c.article[1], href: '/admin/collections/insights/create', icon: 'pen' },
+          { label: c.settings[0], note: c.settings[1], href: '/admin/globals/site-settings', icon: 'gear' },
+          { label: c.rates[0], note: c.rates[1], href: '/admin/globals/calculator-rates', icon: 'calc' },
         ]}
       />
     </div>
   )
 }
 
-function EditorHome({ name }: { name?: string | null }) {
+function EditorHome({ name, c }: { name?: string | null; c: Copy }) {
   return (
     <div className="kem-dash">
-      <Welcome name={name} note="Keep the website's projects, photos and details up to date." />
+      <Welcome name={name} note={c.editorNote} c={c} />
       <Actions
-        title="Website content"
+        title={c.content}
         items={[
-          { label: 'Projects gallery', note: 'Add or update the projects shown on the website', href: '/admin/collections/portfolio', icon: 'globe' },
-          { label: 'Media', note: 'Photos and drawings used on the website', href: '/admin/collections/media', icon: 'image' },
-          { label: 'Site settings', note: 'Contact details, figures and partners', href: '/admin/globals/site-settings', icon: 'gear' },
+          { label: c.gallery[0], note: c.gallery[1], href: '/admin/collections/portfolio', icon: 'globe' },
+          { label: c.media[0], note: c.media[1], href: '/admin/collections/media', icon: 'image' },
+          { label: c.settingsEditor[0], note: c.settingsEditor[1], href: '/admin/globals/site-settings', icon: 'gear' },
         ]}
       />
     </div>

@@ -26,6 +26,7 @@ import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0
 import { AssistantUsage as AssistantUsage_5de6729078e6194c5c16069315ef516b } from '../../../payload/admin/AssistantUsage'
 import { AdminIcon as AdminIcon_fe32eb75d2e86cd142684d3b5ba68760 } from '../../../payload/admin/Brand'
 import { AdminLogo as AdminLogo_fe32eb75d2e86cd142684d3b5ba68760 } from '../../../payload/admin/Brand'
+import { AdminPrefs as AdminPrefs_52966641a3e951229d0b149f700f9382 } from '../../../payload/admin/AdminPrefs'
 import { Dashboard as Dashboard_fc7b3c28f7af7a7ce2ddde1f00b6dd10 } from '../../../payload/admin/Dashboard'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
@@ -60,6 +61,7 @@ export const importMap = {
   "/payload/admin/AssistantUsage#AssistantUsage": AssistantUsage_5de6729078e6194c5c16069315ef516b,
   "/payload/admin/Brand#AdminIcon": AdminIcon_fe32eb75d2e86cd142684d3b5ba68760,
   "/payload/admin/Brand#AdminLogo": AdminLogo_fe32eb75d2e86cd142684d3b5ba68760,
+  "/payload/admin/AdminPrefs#AdminPrefs": AdminPrefs_52966641a3e951229d0b149f700f9382,
   "/payload/admin/Dashboard#Dashboard": Dashboard_fc7b3c28f7af7a7ce2ddde1f00b6dd10,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24
