@@ -1,7 +1,8 @@
 import 'server-only'
 import { Resend } from 'resend'
+import { site } from '@/lib/site'
 
-const brand = { teal: '#167c8b', night: '#070a0f', ink: '#0f1720' }
+const brand = { teal: '#177e8d', night: '#070a0f', ink: '#0f1720' }
 
 export function escapeHtml(v: unknown) {
   return String(v ?? '')
@@ -16,7 +17,7 @@ export function emailLayout(title: string, bodyHtml: string, dir: 'ltr' | 'rtl' 
   return `<!doctype html><html dir="${dir}"><body style="margin:0;background:#eef3f6;font-family:Segoe UI,Arial,sans-serif;color:${brand.ink}">
   <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px">
   <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fff;border-radius:14px;overflow:hidden">
-  <tr><td style="background:${brand.night};padding:22px 28px;color:#fff;font-weight:700;letter-spacing:3px">KEM <span style="color:#1fa3b3;font-weight:400;letter-spacing:4px;font-size:11px">ENGINEERING</span></td></tr>
+  <tr><td style="background:${brand.night};padding:22px 28px"><img src="${site.url}/brand/kem-logo-white.png" width="139" height="80" alt="KEM Engineering" style="display:block;border:0;color:#fff;font-weight:700;letter-spacing:3px"></td></tr>
   <tr><td style="padding:28px"><h1 style="margin:0 0 16px;font-size:20px;color:${brand.ink}">${escapeHtml(title)}</h1>${bodyHtml}</td></tr>
   <tr><td style="padding:18px 28px;background:#f6f8fa;font-size:12px;color:#5b6b7a">KEM Engineering · MEP engineering consultants · Beirut, Lebanon</td></tr>
   </table></td></tr></table></body></html>`

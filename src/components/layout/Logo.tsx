@@ -1,26 +1,42 @@
 import { cn } from '@/lib/cn'
+import { MONOGRAM_SHAPES, MONOGRAM_VIEWBOX } from '@/lib/brand'
 
-/** KEM mark: a tower section with service risers. Replace with KEM's final logo files when supplied. */
-export function Logo({ className, withWordmark = true }: { className?: string; withWordmark?: boolean }) {
+/** The KEM monogram in the logo's teal (or the current text colour). */
+export function Monogram({ className, mono = false }: { className?: string; mono?: boolean }) {
   return (
-    <span className={cn('inline-flex items-center gap-2.5', className)}>
-      <svg viewBox="0 0 40 40" className="h-9 w-9 shrink-0" aria-hidden="true">
-        <defs>
-          <linearGradient id="kem-g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#1fa3b3" />
-            <stop offset="1" stopColor="#167c8b" />
-          </linearGradient>
-        </defs>
-        <rect x="1" y="1" width="38" height="38" rx="10" fill="url(#kem-g)" />
-        <path d="M12 30V10M12 20l10-10M15.5 16.5 24 30" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-        <path d="M28 10v20" stroke="#070a0f" strokeOpacity=".55" strokeWidth="3" strokeLinecap="round" />
-      </svg>
-      {withWordmark && (
-        <span className="flex flex-col leading-none" dir="ltr">
-          <span className="font-display text-lg font-bold tracking-[0.18em] text-white">KEM</span>
-          <span className="text-[9px] font-medium tracking-[0.32em] text-teal-soft">ENGINEERING</span>
+    <svg viewBox={MONOGRAM_VIEWBOX} className={cn('shrink-0 overflow-visible', !mono && 'text-brand', className)} fill="currentColor" stroke="currentColor" strokeWidth={3} strokeLinejoin="round" aria-hidden="true">
+      {MONOGRAM_SHAPES.map((p) => (
+        <polygon key={p} points={p} />
+      ))}
+    </svg>
+  )
+}
+
+/**
+ * KEM Engineering logo.
+ * `inline`: monogram beside the name (menu bar). `stacked`: name under the monogram, as in the logo file.
+ */
+export function Logo({ className, variant = 'inline' }: { className?: string; variant?: 'inline' | 'stacked' }) {
+  if (variant === 'stacked') {
+    return (
+      <span className={cn('inline-flex w-36 flex-col items-stretch gap-2', className)} dir="ltr">
+        <Monogram className="h-auto w-full" />
+        <span className="flex justify-between font-display text-[13.5px] leading-none font-bold text-white" aria-hidden="true">
+          {'KEM ENGINEERING'.split('').map((c, i) => (
+            c === ' ' ? <span key={i} className="w-1.5" /> : <span key={i}>{c}</span>
+          ))}
         </span>
-      )}
+        <span className="sr-only">KEM Engineering</span>
+      </span>
+    )
+  }
+  return (
+    <span className={cn('inline-flex items-center gap-3', className)} dir="ltr">
+      <Monogram className="h-7 w-auto" />
+      <span className="flex flex-col border-s border-line ps-3 leading-none">
+        <span className="font-display text-[15px] font-bold tracking-[0.2em] text-white">KEM</span>
+        <span className="mt-1 text-[8.5px] font-semibold tracking-[0.3em] text-mist">ENGINEERING</span>
+      </span>
     </span>
   )
 }

@@ -18,7 +18,7 @@ export async function AssistantUsage({ payload }: UIFieldServerProps) {
         {doc?.requests ?? 0} answers · ${cost.toFixed(2)} of ${limit.toFixed(2)} used
       </p>
       <div style={{ height: 8, borderRadius: 4, background: 'var(--theme-elevation-100)', overflow: 'hidden' }}>
-        <div style={{ width: `${share}%`, height: '100%', background: share >= 100 ? '#ef4444' : share >= 80 ? '#f59e0b' : '#167c8b' }} />
+        <div style={{ width: `${share}%`, height: '100%', background: share >= 100 ? '#ef4444' : share >= 80 ? '#f59e0b' : '#177e8d' }} />
       </div>
       <p style={{ margin: '8px 0 0', color: 'var(--theme-elevation-500)', fontSize: 13 }}>
         Set a matching spend limit in KEM&apos;s Anthropic Console account as a second safeguard.

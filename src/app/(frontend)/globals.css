@@ -2,7 +2,8 @@
 
 @theme {
   /* Brand */
-  --color-teal: #167c8b;
+  --color-teal: #177e8d;
+  --color-brand: #177e8d;
   --color-teal-bright: #1fa3b3;
   --color-teal-soft: #8fd6df;
   --color-night: #070a0f;

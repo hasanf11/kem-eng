@@ -28,7 +28,7 @@ export default function GlobalError({ error, retry }: { error: unknown; retry: (
           <h1 style={{ fontSize: 36, margin: '16px 0' }}>{t.title}</h1>
           <p style={{ color: '#9aa8b3', lineHeight: 1.6 }}>{t.lead}</p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 24 }}>
-            <button type="button" onClick={() => retry()} style={{ background: '#167c8b', color: '#fff', border: 0, borderRadius: 999, padding: '12px 24px', fontWeight: 600, cursor: 'pointer' }}>
+            <button type="button" onClick={() => retry()} style={{ background: '#177e8d', color: '#fff', border: 0, borderRadius: 999, padding: '12px 24px', fontWeight: 600, cursor: 'pointer' }}>
               {t.retry}
             </button>
             <a href={home} style={{ color: '#fff', border: '1px solid rgba(255,255,255,.2)', borderRadius: 999, padding: '12px 24px', fontWeight: 600, textDecoration: 'none' }}>

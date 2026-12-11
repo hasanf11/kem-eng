@@ -1,5 +1,6 @@
 import path from 'node:path'
-import { Document, Font, Page, StyleSheet, Text, View } from '@react-pdf/renderer'
+import { Document, Font, Page, Polygon, StyleSheet, Svg, Text, View } from '@react-pdf/renderer'
+import { BRAND_TEAL, MONOGRAM_SHAPES, MONOGRAM_VIEWBOX } from '@/lib/brand'
 
 const fontDir = path.join(process.cwd(), 'src/lib/pdf/fonts')
 // The built-in PDF fonts have no Arabic glyphs; IBM Plex Sans Arabic covers Arabic and Latin.
@@ -27,7 +28,7 @@ export type EstimatePdfProps = {
   rtl?: boolean
 }
 
-const teal = '#167c8b'
+const teal = BRAND_TEAL
 function makeStyles(rtl: boolean) {
   const regular = rtl ? 'PlexArabic' : 'Helvetica'
   const bold = rtl ? 'PlexArabic-Bold' : 'Helvetica-Bold'
@@ -38,7 +39,6 @@ function makeStyles(rtl: boolean) {
   page: { padding: 40, paddingBottom: 50, fontSize: 10, color: '#0f1720', fontFamily: regular, textAlign: start },
   head: { flexDirection: row, justifyContent: 'space-between', alignItems: 'center', borderBottom: `2 solid ${teal}`, paddingBottom: 14 },
   brand: { flexDirection: row, alignItems: 'center', gap: 8 },
-  mark: { width: 26, height: 26, borderRadius: 6, backgroundColor: teal, color: '#fff', textAlign: 'center', paddingTop: 6, fontFamily: 'Helvetica-Bold', fontSize: 13 },
   brandName: { fontFamily: 'Helvetica-Bold', fontSize: 13, letterSpacing: 2 },
   brandSub: { fontSize: 7, color: teal, letterSpacing: 2, fontFamily: 'Helvetica' },
   meta: { textAlign: end, fontSize: 8, color: '#55606e' },
@@ -71,7 +71,11 @@ export function EstimatePdf(p: EstimatePdfProps) {
       <Page size="A4" style={s.page}>
         <View style={s.head}>
           <View style={s.brand}>
-            <Text style={s.mark}>K</Text>
+            <Svg viewBox={MONOGRAM_VIEWBOX} style={{ width: 46, height: 20 }}>
+              {MONOGRAM_SHAPES.map((pts) => (
+                <Polygon key={pts} points={pts} fill={teal} />
+              ))}
+            </Svg>
             <View>
               <Text style={s.brandName}>KEM</Text>
               <Text style={s.brandSub}>ENGINEERING</Text>

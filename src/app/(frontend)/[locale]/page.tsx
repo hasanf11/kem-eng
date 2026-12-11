@@ -43,7 +43,7 @@ export default async function HomePage({ params }: LocaleParams) {
     '@type': 'ProfessionalService',
     name: site.name,
     url: site.url,
-    logo: `${site.url}/icon.svg`,
+    logo: `${site.url}/brand/kem-logo.png`,
     email: site.email,
     telephone: site.phone,
     address: { '@type': 'PostalAddress', addressLocality: site.address.line1, addressCountry: site.address.country },

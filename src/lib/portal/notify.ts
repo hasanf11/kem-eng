@@ -23,7 +23,7 @@ function projectUrl(locale: Locale, id: number) {
 }
 
 function button(href: string, label: string) {
-  return `<p style="margin:26px 0 6px"><a href="${escapeHtml(href)}" style="background:#167c8b;color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:600;font-size:14px;display:inline-block">${escapeHtml(label)}</a></p>`
+  return `<p style="margin:26px 0 6px"><a href="${escapeHtml(href)}" style="background:#177e8d;color:#fff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:600;font-size:14px;display:inline-block">${escapeHtml(label)}</a></p>`
 }
 
 async function translator(locale: Locale) {
