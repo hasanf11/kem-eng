@@ -122,21 +122,28 @@ export function HomeExperience({ fallback, finale }: Props) {
                   key={c.id}
                   aria-hidden={chapter !== c.id}
                   className={cn(
-                    'absolute bottom-28 max-w-2xl transition-all duration-700 sm:bottom-24',
+                    'absolute inset-x-5 bottom-20 max-w-2xl transition-all duration-700 sm:inset-x-auto sm:bottom-24',
                     // By day the text sits on a soft frosted panel instead of a white haze over the whole city.
-                    day && '-ms-5 me-5 rounded-3xl bg-night/70 p-5 shadow-[0_10px_40px_-18px_rgb(15_23_32/0.35)] backdrop-blur-md sm:-ms-7 sm:p-7',
+                    day && '-mx-2 rounded-2xl bg-night/70 p-4 shadow-[0_10px_40px_-18px_rgb(15_23_32/0.35)] backdrop-blur-md sm:-ms-7 sm:me-5 sm:rounded-3xl sm:p-7',
                     chapter === c.id ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-6 opacity-0',
                     c.id === 'final' && 'pointer-events-auto',
                   )}
                 >
-                  <p className="eyebrow">{t(`chapters.${key}.eyebrow`)}</p>
+                  <p className="eyebrow max-sm:text-[10px]">{t(`chapters.${key}.eyebrow`)}</p>
                   {c.id === 'dusk' ? (
-                    <h1 className="heading-xl mt-4 text-gradient">{t(`chapters.${key}.title`)}</h1>
+                    <h1 className="heading-xl mt-2 text-gradient max-sm:text-3xl sm:mt-4">{t(`chapters.${key}.title`)}</h1>
                   ) : (
-                    <h2 className="heading-lg mt-4 text-white">{t(`chapters.${key}.title`)}</h2>
+                    <h2 className="heading-lg mt-2 text-white max-sm:text-2xl sm:mt-4">{t(`chapters.${key}.title`)}</h2>
                   )}
-                  <p className={cn('lead mt-4 max-w-xl', day ? 'text-paper' : 'text-paper/80')}>{t(`chapters.${key}.lead`)}</p>
-                  {c.id === 'final' && <div className="mt-8">{finale}</div>}
+                  <p
+                    className={cn(
+                      'lead mt-2 max-w-xl max-sm:line-clamp-3 max-sm:text-sm sm:mt-4',
+                      // On phones the system and clash cards already explain these steps, so the long line is left out to keep the building in view.
+                      (c.id === 'xray' || c.id === 'clash') && 'max-sm:hidden',
+                      day ? 'text-paper' : 'text-paper/80',
+                    )}
+                  >{t(`chapters.${key}.lead`)}</p>
+                  {c.id === 'final' && <div className="mt-4 sm:mt-8">{finale}</div>}
                 </div>
               )
             })}
@@ -148,7 +155,7 @@ export function HomeExperience({ fallback, finale }: Props) {
           aria-live="polite"
           aria-hidden={chapter !== 'xray'}
           className={cn(
-            'pointer-events-none absolute inset-x-4 top-24 z-10 rounded-2xl border border-white/10 bg-night/85 p-4 shadow-[0_10px_40px_-18px_rgb(0_0_0/0.5)] backdrop-blur-md transition-all duration-700 sm:inset-x-auto sm:end-20 sm:top-28 sm:w-80 sm:p-5',
+            'pointer-events-none absolute inset-x-4 top-24 z-10 rounded-2xl border border-white/10 bg-night/85 p-3 shadow-[0_10px_40px_-18px_rgb(0_0_0/0.5)] backdrop-blur-md transition-all duration-700 sm:inset-x-auto sm:end-20 sm:top-28 sm:w-80 sm:p-5',
             chapter === 'xray' ? 'opacity-100' : 'translate-y-3 opacity-0',
           )}
         >
@@ -161,13 +168,13 @@ export function HomeExperience({ fallback, finale }: Props) {
                   {d ? t('systemStep', { n: active + 1, total: disciplines.length }) : t('legend')}
                 </p>
                 <div key={d?.code ?? 'all'} className="animate-fade-up">
-                  <p className="mt-2 flex items-center gap-2.5 font-display text-lg font-semibold leading-snug text-white">
+                  <p className="mt-1.5 flex items-center gap-2.5 font-display text-base font-semibold leading-snug text-white sm:mt-2 sm:text-lg">
                     {d && <span className="h-3 w-3 shrink-0 rounded-full" style={{ background: d.color, boxShadow: `0 0 12px ${d.color}` }} />}
                     {d ? t(`systems.${d.code}.title`) : t('allTitle')}
                   </p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-paper/85">{d ? t(`systems.${d.code}.body`) : t('allBody')}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-paper/85 sm:mt-1.5 sm:text-sm">{d ? t(`systems.${d.code}.body`) : t('allBody')}</p>
                 </div>
-                <ul className="mt-4 flex gap-1.5" aria-hidden="true">
+                <ul className="mt-3 flex gap-1.5 sm:mt-4" aria-hidden="true">
                   {disciplines.map((x, i) => {
                     const on = disciplineReveal(i, phases.reveal) > 0.05
                     return (
@@ -189,13 +196,13 @@ export function HomeExperience({ fallback, finale }: Props) {
         <div
           aria-hidden={chapter !== 'clash'}
           className={cn(
-            'pointer-events-none absolute inset-x-4 top-24 z-10 rounded-2xl sm:inset-x-auto sm:w-80 border border-white/10 bg-night/85 p-4 backdrop-blur-md transition-all duration-700 sm:end-20 sm:top-28',
+            'pointer-events-none absolute inset-x-4 top-24 z-10 rounded-2xl sm:inset-x-auto sm:w-80 border border-white/10 bg-night/85 p-3 sm:p-4 backdrop-blur-md transition-all duration-700 sm:end-20 sm:top-28',
             chapter === 'clash' ? 'opacity-100' : 'translate-y-3 opacity-0',
           )}
         >
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-mist">{t('clashPanel.title', { floor: CLASH_FLOOR + 1 })}</p>
           <p className="mt-2 text-xs leading-relaxed text-paper/85">{t('clashPanel.explain')}</p>
-          <ul className="mt-3 space-y-2">
+          <ul className="mt-2 space-y-1.5 sm:mt-3 sm:space-y-2">
             {(['PL', 'FF', 'EL'] as const).map((code, i) => {
               const status = phases.clash < 0.45 + i * 0.05 ? 'detected' : phases.clash < 0.7 + i * 0.03 ? 'rerouting' : 'resolved'
               return (
