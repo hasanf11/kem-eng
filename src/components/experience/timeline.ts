@@ -23,14 +23,47 @@ export const chapters: Chapter[] = [
 /** Floor (0-based) where the clash is detected and resolved. */
 export const CLASH_FLOOR = 10
 
-/** How far (0 to 1) the discipline at `index` is revealed, for an overall reveal phase. */
+/**
+ * How far (0 to 1) the discipline at `index` is revealed, for an overall reveal phase.
+ * Each discipline draws itself in the first half of its slot, then holds so it can be read.
+ */
 export function disciplineReveal(index: number, reveal: number) {
   const slot = 1 / disciplines.length
-  return Math.min(1, Math.max(0, (reveal - index * slot) / (slot * 0.8)))
+  return Math.min(1, Math.max(0, (reveal - index * slot) / (slot * 0.5)))
+}
+
+/** The discipline being introduced (index), or -1 before the first and once all are shown together. */
+export function activeDiscipline(reveal: number) {
+  if (reveal <= 0 || reveal >= 1) return -1
+  return Math.min(disciplines.length - 1, Math.floor(reveal * disciplines.length))
 }
 
 /** Scroll height of the whole sequence, in viewport heights. */
-export const SCROLL_LENGTH_VH = 1300
+export const SCROLL_LENGTH_VH = 1500
+
+/**
+ * Scroll position to story position. The story timings below were set on an even scroll;
+ * this gives the systems X-ray more room so each system can be read at an easy pace.
+ */
+const KNOTS: [number, number][] = [
+  [0, 0],
+  [0.45, 0.58],
+  [0.85, 0.8],
+  [1, 1],
+]
+
+function piecewise(v: number, from: 0 | 1) {
+  const to = from === 0 ? 1 : 0
+  for (let i = 0; i < KNOTS.length - 1; i++) {
+    const a = KNOTS[i]
+    const b = KNOTS[i + 1]
+    if (v <= b[from]) return a[to] + ((v - a[from]) / (b[from] - a[from])) * (b[to] - a[to])
+  }
+  return 1
+}
+
+export const storyFromScroll = (s: number) => piecewise(clamp01(s), 0)
+export const scrollFromStory = (p: number) => piecewise(clamp01(p), 1)
 
 export function clamp01(v: number) {
   return Math.min(1, Math.max(0, v))
@@ -73,7 +106,7 @@ export function getPhases(p: number): Phases {
     build: range(p, 0.22, 0.455),
     facade: smooth(range(p, 0.48, 0.565)),
     xray: xrayIn * (1 - xrayOut),
-    reveal: range(p, 0.6, 0.78),
+    reveal: range(p, 0.6, 0.77),
     clash: range(p, 0.81, 0.9),
     lit: smooth(range(p, 0.93, 0.98)),
   }

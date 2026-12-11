@@ -8,7 +8,7 @@ import { useLocale } from 'next-intl'
 import { disciplines, type DisciplineCode, systemByCode } from '@/content/disciplines'
 import { tr } from '@/content/types'
 import { useExperience } from './store'
-import { CLASH_FLOOR, disciplineReveal } from './timeline'
+import { activeDiscipline, CLASH_FLOOR, disciplineReveal } from './timeline'
 import { FLOOR_H, FLOORS, TOWER_H, TOWER_W } from './world'
 
 type Box = { p: [number, number, number]; s: [number, number, number] }
@@ -150,11 +150,15 @@ function DisciplineMesh({ index, part }: { index: number; part: Part }) {
       if (boxes.current) boxes.current.instanceMatrix.needsUpdate = true
       if (dots.current) dots.current.instanceMatrix.needsUpdate = true
     }
-    const glow = (0.2 + (index === 0 ? 0.95 : 1.5) * r) * (focus ? 0.8 : 1)
+    // While a new system is being introduced, the ones shown before it step back.
+    const active = activeDiscipline(reveal)
+    const behind = active >= 0 && index < active
+    const glow = (0.2 + (index === 0 ? 0.95 : 1.5) * r) * (focus ? 0.8 : 1) * (behind ? 0.55 : 1)
+    const fade = Math.min(1, xray * 1.2) * (behind ? 0.3 : 1)
     boxMat.current?.color.copy(color).multiplyScalar(glow)
     dotMat.current?.color.copy(color).multiplyScalar(glow * 1.3)
-    if (boxMat.current) boxMat.current.opacity = Math.min(1, xray * 1.2)
-    if (dotMat.current) dotMat.current.opacity = Math.min(1, xray * 1.2)
+    if (boxMat.current) boxMat.current.opacity = fade
+    if (dotMat.current) dotMat.current.opacity = fade
   })
 
   return (
@@ -212,7 +216,9 @@ function Labels() {
       if (!el) return
       const idx = disciplines.findIndex((d) => d.code === l.code)
       const r = disciplineReveal(idx, reveal)
-      const show = xray > 0.6 && r > 0.6 && clash < 0.05
+      const active = activeDiscipline(reveal)
+      // One label at a time: the system being introduced (all of them once every system is shown).
+      const show = xray > 0.6 && r > 0.6 && clash < 0.05 && (active === -1 || active === idx)
       el.style.opacity = show ? '1' : '0'
       el.style.transform = show ? 'translateY(0)' : 'translateY(6px)'
     })

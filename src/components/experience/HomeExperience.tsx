@@ -11,7 +11,7 @@ import { useTheme } from '@/lib/theme'
 import { disciplines } from '@/content/disciplines'
 import { tr } from '@/content/types'
 import { type ExperienceState, ExperienceContext } from './store'
-import { activeChapter, CLASH_FLOOR, type ChapterId, chapters, disciplineReveal, getPhases, SCROLL_LENGTH_VH } from './timeline'
+import { activeChapter, activeDiscipline, CLASH_FLOOR, type ChapterId, chapters, disciplineReveal, getPhases, SCROLL_LENGTH_VH, scrollFromStory, storyFromScroll } from './timeline'
 
 /** The 3D scene loads separately, so pages that only link here do not download it. */
 const ExperienceCanvas = dynamic(() => import('./ExperienceCanvas'), { ssr: false })
@@ -40,6 +40,7 @@ export function HomeExperience({ fallback, finale }: Props) {
   const target = useRef(0)
   const [chapter, setChapter] = useState<ChapterId>('dusk')
   const [progress, setProgress] = useState(0)
+  const [scrolled, setScrolled] = useState(0)
   const [ready, setReady] = useState<'pending' | 'webgl' | 'none'>('pending')
   const [lite, setLite] = useState(false)
   const [visible, setVisible] = useState(true)
@@ -75,9 +76,11 @@ export function HomeExperience({ fallback, finale }: Props) {
       start: 'top top',
       end: 'bottom bottom',
       onUpdate: (self) => {
-        target.current = self.progress
-        setProgress(self.progress)
-        setChapter(activeChapter(self.progress))
+        const story = storyFromScroll(self.progress)
+        target.current = story
+        setProgress(story)
+        setScrolled(self.progress)
+        setChapter(activeChapter(story))
       },
     })
     return () => st.kill()
@@ -90,7 +93,7 @@ export function HomeExperience({ fallback, finale }: Props) {
     const span = el.offsetHeight - window.innerHeight
     if (id === 'skip') return scrollToY(top + el.offsetHeight + 1)
     const c = chapters.find((ch) => ch.id === id)!
-    scrollToY(top + span * (c.start + 0.02 + (c.end - c.start) * 0.35))
+    scrollToY(top + span * scrollFromStory(c.start + 0.02 + (c.end - c.start) * 0.35))
   }
 
   const phases = getPhases(progress)
@@ -104,87 +107,94 @@ export function HomeExperience({ fallback, finale }: Props) {
           {ready === 'webgl' && <ExperienceCanvas target={target} dpr={dpr} setDpr={setDpr} lite={lite} visible={visible} day={day} />}
         </ExperienceContext.Provider>
 
-        {/* legibility gradients */}
-        <div className={cn('pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b to-transparent', day ? 'from-night/50' : 'from-night/80')} />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-80 bg-gradient-to-t from-night via-night/50 to-transparent" />
-        <div className={cn('pointer-events-none absolute inset-y-0 start-0 w-full max-w-3xl bg-gradient-to-r to-transparent rtl:bg-gradient-to-l', day ? 'from-night/75 via-night/30' : 'from-night/60')} />
+        {/* legibility gradients (kept light by day so the city stays visible) */}
+        <div className={cn('pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b to-transparent', day ? 'h-28 from-night/35' : 'h-40 from-night/80')} />
+        <div className={cn('pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t to-transparent', day ? 'h-36 from-night via-night/20' : 'h-80 from-night via-night/50')} />
+        {!day && <div className="pointer-events-none absolute inset-y-0 start-0 w-full max-w-3xl bg-gradient-to-r from-night/60 to-transparent rtl:bg-gradient-to-l" />}
 
         {/* chapter text */}
         <div className="pointer-events-none absolute inset-0 flex items-end pb-28 sm:pb-24">
           <div className="container-kem">
-            {chapters.map((c) => (
-              <div
-                key={c.id}
-                aria-hidden={chapter !== c.id}
-                className={cn(
-                  'absolute bottom-28 max-w-2xl transition-all duration-700 sm:bottom-24',
-                  chapter === c.id ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-6 opacity-0',
-                  c.id === 'final' && 'pointer-events-auto',
-                )}
-              >
-                <p className="eyebrow">{t(`chapters.${c.id}.eyebrow`)}</p>
-                {c.id === 'dusk' ? (
-                  <h1 className="heading-xl mt-4 text-gradient">{t(`chapters.${c.id}.title`)}</h1>
-                ) : (
-                  <h2 className="heading-lg mt-4 text-white">{t(`chapters.${c.id}.title`)}</h2>
-                )}
-                <p className="lead mt-4 max-w-xl text-paper/80">{t(`chapters.${c.id}.lead`)}</p>
-                {c.id === 'final' && <div className="mt-8">{finale}</div>}
-              </div>
-            ))}
+            {chapters.map((c) => {
+              const key = c.id === 'night' && day ? 'day' : c.id
+              return (
+                <div
+                  key={c.id}
+                  aria-hidden={chapter !== c.id}
+                  className={cn(
+                    'absolute bottom-28 max-w-2xl transition-all duration-700 sm:bottom-24',
+                    // By day the text sits on a soft frosted panel instead of a white haze over the whole city.
+                    day && '-ms-5 me-5 rounded-3xl bg-night/70 p-5 shadow-[0_10px_40px_-18px_rgb(15_23_32/0.35)] backdrop-blur-md sm:-ms-7 sm:p-7',
+                    chapter === c.id ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-6 opacity-0',
+                    c.id === 'final' && 'pointer-events-auto',
+                  )}
+                >
+                  <p className="eyebrow">{t(`chapters.${key}.eyebrow`)}</p>
+                  {c.id === 'dusk' ? (
+                    <h1 className="heading-xl mt-4 text-gradient">{t(`chapters.${key}.title`)}</h1>
+                  ) : (
+                    <h2 className="heading-lg mt-4 text-white">{t(`chapters.${key}.title`)}</h2>
+                  )}
+                  <p className={cn('lead mt-4 max-w-xl', day ? 'text-paper' : 'text-paper/80')}>{t(`chapters.${key}.lead`)}</p>
+                  {c.id === 'final' && <div className="mt-8">{finale}</div>}
+                </div>
+              )
+            })}
           </div>
         </div>
 
-        {/* X-ray legend */}
+        {/* X-ray: the system being introduced, in plain words */}
         <div
+          aria-live="polite"
           aria-hidden={chapter !== 'xray'}
           className={cn(
-            'pointer-events-none absolute end-4 top-24 z-10 hidden w-56 rounded-2xl border border-white/10 bg-night/70 p-4 backdrop-blur-md transition-all duration-700 sm:end-20 sm:top-28 sm:block',
+            'pointer-events-none absolute inset-x-4 top-24 z-10 rounded-2xl border border-white/10 bg-night/85 p-4 shadow-[0_10px_40px_-18px_rgb(0_0_0/0.5)] backdrop-blur-md transition-all duration-700 sm:inset-x-auto sm:end-20 sm:top-28 sm:w-80 sm:p-5',
             chapter === 'xray' ? 'opacity-100' : 'translate-y-3 opacity-0',
           )}
         >
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-mist">{t('legend')}</p>
-          <ul className="mt-3 space-y-1.5">
-            {disciplines.map((d, i) => {
-              const on = disciplineReveal(i, phases.reveal) > 0.5
-              return (
-                <li key={d.code} className={cn('flex items-center gap-2 text-xs transition-opacity duration-500', on ? 'opacity-100' : 'opacity-30')}>
-                  <span className="h-2 w-2 rounded-full" style={{ background: d.color, boxShadow: on ? `0 0 10px ${d.color}` : undefined }} />
-                  <span className="w-6 font-mono text-[10px] font-bold" style={{ color: d.color }} dir="ltr">
-                    {d.code}
-                  </span>
-                  <span className="text-paper/90">{tr(d.name, locale)}</span>
-                </li>
-              )
-            })}
-          </ul>
+          {(() => {
+            const active = activeDiscipline(phases.reveal)
+            const d = active >= 0 ? disciplines[active] : null
+            return (
+              <>
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-mist">
+                  {d ? t('systemStep', { n: active + 1, total: disciplines.length }) : t('legend')}
+                </p>
+                <div key={d?.code ?? 'all'} className="animate-fade-up">
+                  <p className="mt-2 flex items-center gap-2.5 font-display text-lg font-semibold leading-snug text-white">
+                    {d && <span className="h-3 w-3 shrink-0 rounded-full" style={{ background: d.color, boxShadow: `0 0 12px ${d.color}` }} />}
+                    {d ? t(`systems.${d.code}.title`) : t('allTitle')}
+                  </p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-paper/85">{d ? t(`systems.${d.code}.body`) : t('allBody')}</p>
+                </div>
+                <ul className="mt-4 flex gap-1.5" aria-hidden="true">
+                  {disciplines.map((x, i) => {
+                    const on = disciplineReveal(i, phases.reveal) > 0.05
+                    return (
+                      <li
+                        key={x.code}
+                        className={cn('h-1.5 flex-1 rounded-full transition-all duration-500', i === active ? 'opacity-100' : on ? 'opacity-60' : 'opacity-20')}
+                        style={{ background: x.color }}
+                        title={tr(x.name, locale)}
+                      />
+                    )
+                  })}
+                </ul>
+              </>
+            )
+          })()}
         </div>
-
-        <ul
-          aria-hidden="true"
-          className={cn('pointer-events-none absolute inset-x-4 top-28 z-10 flex flex-wrap justify-center gap-1.5 transition-opacity duration-700 sm:hidden', chapter === 'xray' ? 'opacity-100' : 'opacity-0')}
-        >
-          {disciplines.map((d, i) => (
-            <li
-              key={d.code}
-              className={cn('rounded-full border px-2 py-0.5 font-mono text-[10px] font-bold transition-opacity', disciplineReveal(i, phases.reveal) > 0.5 ? 'opacity-100' : 'opacity-30')}
-              style={{ color: d.color, borderColor: `${d.color}66` }}
-              dir="ltr"
-            >
-              {d.code}
-            </li>
-          ))}
-        </ul>
 
         {/* BIM clash panel */}
         <div
           aria-hidden={chapter !== 'clash'}
           className={cn(
-            'pointer-events-none absolute inset-x-4 top-28 z-10 rounded-2xl sm:inset-x-auto sm:w-72 border border-white/10 bg-night/75 p-4 backdrop-blur-md transition-all duration-700 sm:end-20 sm:top-28',
+            'pointer-events-none absolute inset-x-4 top-24 z-10 rounded-2xl sm:inset-x-auto sm:w-80 border border-white/10 bg-night/85 p-4 backdrop-blur-md transition-all duration-700 sm:end-20 sm:top-28',
             chapter === 'clash' ? 'opacity-100' : 'translate-y-3 opacity-0',
           )}
         >
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-mist">{t('clashPanel.title', { floor: CLASH_FLOOR + 1 })}</p>
+          <p className="mt-2 text-xs leading-relaxed text-paper/85">{t('clashPanel.explain')}</p>
           <ul className="mt-3 space-y-2">
             {(['PL', 'FF', 'EL'] as const).map((code, i) => {
               const status = phases.clash < 0.45 + i * 0.05 ? 'detected' : phases.clash < 0.7 + i * 0.03 ? 'rerouting' : 'resolved'
@@ -221,7 +231,7 @@ export function HomeExperience({ fallback, finale }: Props) {
               className="group flex items-center justify-end gap-3"
             >
               <span className={cn('text-xs font-medium transition-opacity', chapter === c.id ? 'text-white opacity-100' : 'text-mist opacity-0 group-hover:opacity-100', 'rounded-full bg-night/70 px-2 py-0.5 backdrop-blur-sm')}>
-                {t(`chapters.${c.id}.short`)}
+                {t(`chapters.${c.id === 'night' && day ? 'day' : c.id}.short`)}
               </span>
               <span className={cn('flex h-7 w-7 items-center justify-center rounded-full border text-[10px] font-semibold transition-all', chapter === c.id ? 'border-teal-bright bg-teal text-on-teal' : 'border-white/20 bg-night/70 text-mist backdrop-blur-sm group-hover:border-white/50')}>
                 {String(i + 1).padStart(2, '0')}
@@ -237,7 +247,7 @@ export function HomeExperience({ fallback, finale }: Props) {
               key={c.id}
               type="button"
               onClick={() => goTo(c.id)}
-              aria-label={t(`chapters.${c.id}.short`)}
+              aria-label={t(`chapters.${c.id === 'night' && day ? 'day' : c.id}.short`)}
               aria-current={chapter === c.id ? 'step' : undefined}
               className={cn('h-1.5 rounded-full transition-all', chapter === c.id ? 'w-8 bg-teal-bright' : 'w-4 bg-white/25')}
             />
@@ -249,7 +259,7 @@ export function HomeExperience({ fallback, finale }: Props) {
           {/* Leaves room for the assistant button in the corner when it is shown. */}
           <div className="container-kem flex items-center justify-between gap-4 pb-6 [[data-assistant]_&]:pe-36 sm:[[data-assistant]_&]:pe-40">
             <div className="h-px flex-1 bg-white/10">
-              <div className="h-px bg-teal-bright transition-[width] duration-150" style={{ width: `${progress * 100}%` }} />
+              <div className="h-px bg-teal-bright transition-[width] duration-150" style={{ width: `${scrolled * 100}%` }} />
             </div>
             <button type="button" onClick={() => goTo('skip')} className="rounded-full border border-white/15 px-4 py-2 text-xs font-semibold text-mist transition hover:border-teal-bright hover:text-white">
               {t('skip')}
@@ -258,7 +268,7 @@ export function HomeExperience({ fallback, finale }: Props) {
         </div>
 
         {progress < 0.01 && (
-          <div className="pointer-events-none absolute inset-x-0 bottom-20 hidden justify-center sm:flex">
+          <div className="pointer-events-none absolute end-6 bottom-24 hidden sm:flex lg:end-10">
             <span className="flex flex-col items-center gap-2 text-[11px] uppercase tracking-[0.3em] text-mist">
               {t('scroll')}
               <span className="h-8 w-px animate-pulse-glow bg-gradient-to-b from-teal-bright to-transparent" />

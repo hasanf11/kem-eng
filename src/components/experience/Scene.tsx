@@ -71,7 +71,7 @@ function Atmosphere({ uniforms, day }: { uniforms: ReturnType<typeof createShare
     uniforms.uNight.value = n
     uniforms.uTime.value = clock.elapsedTime
     uniforms.uFogColor.value.copy(duskFog).lerp(nightFog, n).lerp(dayFog, dd)
-    uniforms.uFogDensity.value = THREE.MathUtils.lerp(0.0032, 0.0012, dd)
+    uniforms.uFogDensity.value = THREE.MathUtils.lerp(0.0032, 0.0008, dd)
     if (scene.fog instanceof THREE.FogExp2) {
       scene.fog.color.copy(uniforms.uFogColor.value)
       scene.fog.density = uniforms.uFogDensity.value

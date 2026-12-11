@@ -91,27 +91,33 @@
           "lead": "Behind the glass, every duct, pipe and cable is already decided."
         },
         "xray": {
-          "short": "X-ray",
+          "short": "Inside",
           "eyebrow": "8 disciplines · 49 systems",
-          "title": "See what the façade hides.",
-          "lead": "HVAC, plumbing, firefighting, electrical, low current, BMS, special systems and engineering services, each one designed by KEM and coded in our MEP Systems Schedule."
+          "title": "See what is inside the walls.",
+          "lead": "Scroll slowly: the building's 8 systems appear one at a time, each in its own colour, with a short note on what it does."
         },
         "clash": {
-          "short": "BIM",
+          "short": "Problem check",
           "eyebrow": "BIM coordination",
-          "title": "Clashes found on screen, not on site.",
-          "lead": "KEM's BIM model checks every crossing before installation. Each clash is re-routed and signed off before a contractor cuts a single pipe."
+          "title": "Problems fixed on screen, not on site.",
+          "lead": "Before anything is built, our 3D model checks that pipes, ducts and cables never run into each other. Each clash is moved and approved before work starts."
         },
         "final": {
           "short": "Ready",
           "eyebrow": "Your project",
           "title": "Built to work from the first night.",
           "lead": "Tell us what you are building. KEM will take it from concept to commissioning."
+        },
+        "day": {
+          "short": "City at work",
+          "eyebrow": "19+ years · 85+ projects",
+          "title": "Every working day runs on hidden systems.",
+          "lead": "Air conditioning, lifts, pumps and power run all day in every building. When they are engineered right, nobody notices them."
         }
       },
       "legend": "MEP Systems Schedule",
       "clashPanel": {
-        "title": "Clash detection · Level {floor}",
+        "title": "Checking for clashes · Level {floor}",
         "items": {
           "PL": "Water supply pipe × supply duct",
           "FF": "Sprinkler main × supply duct",
@@ -121,7 +127,45 @@
         "rerouting": "Re-routing",
         "resolved": "Resolved",
         "summaryOpen": "{count} clashes open",
-        "summaryDone": "0 clashes · ready for site"
+        "summaryDone": "0 clashes · ready for site",
+        "explain": "A clash is two systems planned in the same spot. We fix it on screen, before anything is built."
+      },
+      "systemStep": "System {n} of {total}",
+      "allTitle": "All 8 systems together",
+      "allBody": "Each system has its own route, so they all work side by side without getting in each other's way.",
+      "systems": {
+        "HV": {
+          "title": "Air conditioning (HVAC)",
+          "body": "The machines on the roof cool or heat fresh air. Ducts, the light-blue lines, carry it to every floor."
+        },
+        "PL": {
+          "title": "Water (plumbing)",
+          "body": "Pumps push clean water up the blue pipes to every floor, and used water drains back down. Roof tanks keep the pressure steady."
+        },
+        "FF": {
+          "title": "Fire protection",
+          "body": "Red pipes bring water to the sprinklers on every ceiling (the red dots). If a fire starts, the nearest sprinkler opens on its own."
+        },
+        "EL": {
+          "title": "Power (electrical)",
+          "body": "Power comes from the grid and the backup generators at street level, then climbs the orange cable trays to every floor. Solar panels sit on the roof."
+        },
+        "LC": {
+          "title": "Data and security",
+          "body": "Cameras, internet, intercoms and fire alarms (the purple points) are linked by their own network of low-voltage cables."
+        },
+        "BM": {
+          "title": "Smart building control (BMS)",
+          "body": "A green controller on every floor watches the air, water and power, and adjusts them to keep people comfortable and save energy."
+        },
+        "SP": {
+          "title": "Lifts and special systems",
+          "body": "Lifts (the pink cars), the gas supply and other special equipment, each designed to run safely every day."
+        },
+        "ES": {
+          "title": "One model for everything",
+          "body": "All the systems are drawn together in a single 3D model (BIM), so they can be checked and approved before anything is built."
+        }
       }
     },
     "ctaExplore": "See what KEM does"

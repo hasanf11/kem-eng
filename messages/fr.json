@@ -91,27 +91,33 @@
           "lead": "Derrière le verre, chaque gaine, tuyau et câble est déjà défini."
         },
         "xray": {
-          "short": "Rayons X",
+          "short": "À l’intérieur",
           "eyebrow": "8 disciplines · 49 systèmes",
-          "title": "Voyez ce que cache la façade.",
-          "lead": "CVC, plomberie, protection incendie, électricité, courants faibles, GTB, systèmes spéciaux et services d’ingénierie : chacun conçu par KEM et codifié dans notre nomenclature des systèmes MEP."
+          "title": "Voyez ce que cachent les murs.",
+          "lead": "Faites défiler lentement : les 8 systèmes du bâtiment apparaissent un par un, chacun dans sa couleur, avec une courte explication."
         },
         "clash": {
-          "short": "BIM",
+          "short": "Vérification",
           "eyebrow": "Coordination BIM",
-          "title": "Les conflits se règlent à l’écran, pas sur le chantier.",
-          "lead": "La maquette BIM de KEM vérifie chaque croisement avant la pose. Chaque conflit est redirigé et validé avant que l’entreprise ne coupe le moindre tuyau."
+          "title": "Les problèmes réglés à l’écran, pas sur le chantier.",
+          "lead": "Avant toute construction, notre maquette 3D vérifie que tuyaux, gaines et câbles ne se croisent jamais. Chaque conflit est déplacé et validé avant le début des travaux."
         },
         "final": {
           "short": "Prêt",
           "eyebrow": "Votre projet",
           "title": "Conçu pour fonctionner dès la première nuit.",
           "lead": "Dites-nous ce que vous construisez. KEM vous accompagne de l’esquisse à la mise en service."
+        },
+        "day": {
+          "short": "La ville au travail",
+          "eyebrow": "19+ ans · 85+ projets",
+          "title": "Chaque journée repose sur des systèmes invisibles.",
+          "lead": "Climatisation, ascenseurs, pompes et électricité fonctionnent toute la journée dans chaque bâtiment. Bien conçus, personne ne les remarque."
         }
       },
       "legend": "Nomenclature des systèmes MEP",
       "clashPanel": {
-        "title": "Détection des conflits · Niveau {floor}",
+        "title": "Recherche de conflits · Niveau {floor}",
         "items": {
           "PL": "Canalisation d’eau × gaine de soufflage",
           "FF": "Collecteur sprinkler × gaine de soufflage",
@@ -121,7 +127,45 @@
         "rerouting": "Nouveau tracé",
         "resolved": "Résolu",
         "summaryOpen": "{count, plural, one {# conflit ouvert} other {# conflits ouverts}}",
-        "summaryDone": "0 conflit · prêt pour le chantier"
+        "summaryDone": "0 conflit · prêt pour le chantier",
+        "explain": "Un conflit, ce sont deux systèmes prévus au même endroit. Nous le réglons à l’écran, avant toute construction."
+      },
+      "systemStep": "Système {n} sur {total}",
+      "allTitle": "Les 8 systèmes réunis",
+      "allBody": "Chaque système a son propre tracé : ils fonctionnent côte à côte sans se gêner.",
+      "systems": {
+        "HV": {
+          "title": "Climatisation (CVC)",
+          "body": "Les machines sur le toit refroidissent ou chauffent l’air neuf. Les gaines, en bleu clair, le distribuent à chaque étage."
+        },
+        "PL": {
+          "title": "Eau (plomberie)",
+          "body": "Des pompes montent l’eau propre par les tuyaux bleus jusqu’à chaque étage, et les eaux usées redescendent. Les réservoirs sur le toit gardent une pression stable."
+        },
+        "FF": {
+          "title": "Protection incendie",
+          "body": "Les tuyaux rouges amènent l’eau aux sprinklers de chaque plafond (les points rouges). En cas de feu, le sprinkler le plus proche s’ouvre tout seul."
+        },
+        "EL": {
+          "title": "Électricité",
+          "body": "Le courant arrive du réseau et des groupes électrogènes au niveau de la rue, puis monte par les chemins de câbles orange jusqu’à chaque étage. Les panneaux solaires sont sur le toit."
+        },
+        "LC": {
+          "title": "Données et sécurité",
+          "body": "Caméras, internet, interphones et alarmes incendie (les points violets) sont reliés par leur propre réseau de câbles basse tension."
+        },
+        "BM": {
+          "title": "Pilotage intelligent (GTB)",
+          "body": "Un contrôleur vert à chaque étage surveille l’air, l’eau et l’électricité, et les ajuste pour le confort de chacun et les économies d’énergie."
+        },
+        "SP": {
+          "title": "Ascenseurs et systèmes spéciaux",
+          "body": "Les ascenseurs (les cabines roses), le gaz et d’autres équipements spéciaux, chacun conçu pour fonctionner en toute sécurité."
+        },
+        "ES": {
+          "title": "Une seule maquette pour tout",
+          "body": "Tous les systèmes sont dessinés ensemble dans une seule maquette 3D (BIM), pour être vérifiés et validés avant toute construction."
+        }
       }
     },
     "ctaExplore": "Découvrir ce que fait KEM"
