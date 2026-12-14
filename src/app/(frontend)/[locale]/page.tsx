@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server'
 import { HomeExperience } from '@/components/experience/HomeExperience'
+import { HomeProjects } from '@/components/home/HomeProjects'
 import { ToolsHub } from '@/components/home/ToolsHub'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { ButtonLink, buttonClass } from '@/components/ui/Button'
@@ -56,6 +57,7 @@ export default async function HomePage({ params }: LocaleParams) {
     <>
       <JsonLd data={organization} />
       <HomeExperience fallback={staticHero} finale={actions} />
+      <HomeProjects />
       <ToolsHub />
     </>
   )

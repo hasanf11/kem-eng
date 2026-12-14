@@ -168,7 +168,13 @@
         }
       }
     },
-    "ctaExplore": "See what KEM does"
+    "ctaExplore": "See what KEM does",
+    "work": {
+      "eyebrow": "Our work",
+      "title": "Buildings engineered with KEM",
+      "lead": "A selection of towers, homes and mixed-use projects. Tap a project to see all its pictures.",
+      "all": "See all projects"
+    }
   },
   "notFound": {
     "code": "404",
@@ -747,6 +753,25 @@
       "ctaText": "Tell us about the building, its location and its stage. KEM will reply with a proposal for the MEP scope.",
       "allProjects": "All projects",
       "related": "Related projects"
+    },
+    "showcase": {
+      "eyebrow": "Gallery",
+      "title": "Project pictures",
+      "lead": "Design images and photos from KEM projects. Tap a project to browse its pictures.",
+      "built": "Built",
+      "photos": "{count, plural, one {# picture} other {# pictures}}",
+      "open": "See the pictures of {name}",
+      "view": "{name}, picture {n}",
+      "videoTitle": "Iris from the air",
+      "videoLead": "Drone footage of the finished Iris tower.",
+      "kinds": {
+        "residentialTower": "Residential tower",
+        "residential": "Residential building",
+        "mixedUse": "Mixed-use",
+        "tower": "Tower",
+        "commercial": "Commercial building",
+        "estate": "Private estate"
+      }
     }
   },
   "serviceForms": {

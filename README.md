@@ -114,6 +114,12 @@ Pages refresh straight away after either is saved.
 
 - **Academy** (Content group): paste the public link of a KEM Instagram reel or post (Share → Copy link), give it a title, discipline and topic, and publish. Videos play through Instagram's public embed only when a visitor presses play; no Instagram login or token is used. Until the first reel is published, the Academy shows sample topics marked as samples.
 
+## Project pictures
+
+KEM's project pictures live in `public/projects/<project>/`, one folder per building, named `01.webp`, `02.webp` and so on; `01` is the cover. The list of projects, their names and building types is in `src/content/showcase.ts`. The home page shows a selection under "Our work", and the Projects page shows every project in its gallery, with the Iris drone video.
+
+To add a project: save its pictures as WebP (about 2000 px on the long side) in a new folder, then add an entry to `showcase.ts` with the folder name and the number of pictures. Projects entered in the admin portfolio (Content › Portfolio) keep their own cover and gallery uploads.
+
 ## Languages
 
 The site is built in English, Arabic (right to left) and French. Interface text lives in `messages/<language>.json`; a missing key falls back to English. Site content in `src/content` (disciplines, systems, sample projects, case studies, samples) is translated in `src/content/i18n/<language>.ts`, keyed by the English text: when an English sentence changes, update its entry there, otherwise the English is shown. Content written in the admin is translated in the admin itself, with the language switcher at the top of each entry. A language appears in the site's language switcher once it is listed in `publishedLocales` in `src/i18n/routing.ts`. Calculator PDFs use IBM Plex Sans Arabic (SIL Open Font License) for Arabic.
