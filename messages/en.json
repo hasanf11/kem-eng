@@ -108,12 +108,6 @@
           "eyebrow": "Your project",
           "title": "Built to work from the first night.",
           "lead": "Tell us what you are building. KEM will take it from concept to commissioning."
-        },
-        "day": {
-          "short": "City at work",
-          "eyebrow": "18+ years · 32 projects",
-          "title": "Every working day runs on hidden systems.",
-          "lead": "Air conditioning, lifts, pumps and power run all day in every building. When they are engineered right, nobody notices them."
         }
       },
       "legend": "MEP Systems Schedule",
@@ -1449,11 +1443,6 @@
     "lead": "This page could not be loaded. Please try again; if it keeps happening, contact us and we will look into it.",
     "retry": "Try again",
     "home": "Back to the homepage"
-  },
-  "theme": {
-    "toggle": "Switch theme",
-    "toDark": "Dark theme",
-    "toLight": "Light theme"
   },
   "toolsMenu": {
     "title": "Client tools",

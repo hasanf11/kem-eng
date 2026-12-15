@@ -9,7 +9,6 @@ import { useWhatsapp } from '@/components/providers/SiteProvider'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { Logo } from './Logo'
 import { HeaderActions } from './HeaderActions'
-import { ThemeToggle } from '@/components/theme/ThemeToggle'
 import { SearchPalette } from '@/components/search/SearchPalette'
 import { Icon } from '@/components/ui/Icon'
 import { toolGroups } from '@/lib/toolsNav'
@@ -22,28 +21,12 @@ export function Header({ searchIndex }: { searchIndex: SearchItem[] }) {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [overStage, setOverStage] = useState(false)
 
   useEffect(() => {
-    // Sections marked data-stage="dark" (the 3D city) stay dark in both themes,
-    // so the header switches to its dark colours while it sits over one.
-    const onScroll = () => {
-      setScrolled(window.scrollY > 12)
-      const y = 36
-      let over = false
-      document.querySelectorAll('[data-stage="dark"]').forEach((el) => {
-        const r = el.getBoundingClientRect()
-        if (r.top <= y && r.bottom > y) over = true
-      })
-      setOverStage(over)
-    }
+    const onScroll = () => setScrolled(window.scrollY > 12)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-    }
+    return () => window.removeEventListener('scroll', onScroll)
   }, [pathname])
 
   useEffect(() => setOpen(false), [pathname])
@@ -59,7 +42,6 @@ export function Header({ searchIndex }: { searchIndex: SearchItem[] }) {
 
   return (
     <header
-      data-theme={overStage && !open ? 'dark' : undefined}
       className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4 lg:pt-4"
     >
       <div
@@ -91,13 +73,11 @@ export function Header({ searchIndex }: { searchIndex: SearchItem[] }) {
 
           <div className="hidden shrink-0 items-center gap-2 xl:flex 2xl:gap-3">
             <SearchPalette shortcut items={searchIndex} triggerClassName="flex h-10 w-10 items-center justify-center rounded-full border border-line text-mist transition hover:border-teal-bright hover:text-white" />
-            <ThemeToggle />
             <LanguageSwitcher />
             <HeaderActions />
           </div>
 
           <div className="flex items-center gap-2 xl:hidden">
-            <ThemeToggle />
             <SearchPalette items={searchIndex} triggerClassName="flex h-10 w-10 items-center justify-center rounded-full border border-line text-mist" />
             <button
               type="button"

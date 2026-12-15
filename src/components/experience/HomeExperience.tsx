@@ -7,7 +7,6 @@ import dynamic from 'next/dynamic'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { scrollToY } from '@/components/providers/SmoothScroll'
 import { cn } from '@/lib/cn'
-import { useTheme } from '@/lib/theme'
 import { disciplines } from '@/content/disciplines'
 import { tr } from '@/content/types'
 import { type ExperienceState, ExperienceContext } from './store'
@@ -33,7 +32,6 @@ type Props = {
 }
 
 export function HomeExperience({ fallback, finale }: Props) {
-  const day = useTheme() !== 'dark'
   const t = useTranslations('home.experience')
   const locale = useLocale()
   const section = useRef<HTMLElement>(null)
@@ -101,48 +99,45 @@ export function HomeExperience({ fallback, finale }: Props) {
   if (ready === 'none') return <>{fallback}</>
 
   return (
-    <section ref={section} aria-label={t('label')} data-theme={day ? undefined : 'dark'} data-stage={day ? 'day' : 'dark'} className="relative bg-night text-paper" style={{ height: `${lite ? SCROLL_LENGTH_VH * 0.75 : SCROLL_LENGTH_VH}vh` }}>
+    <section ref={section} aria-label={t('label')} data-theme="dark" className="relative bg-night text-paper" style={{ height: `${lite ? SCROLL_LENGTH_VH * 0.75 : SCROLL_LENGTH_VH}vh` }}>
       <div className="sticky top-0 h-dvh w-full overflow-hidden">
         <ExperienceContext.Provider value={stateRef}>
-          {ready === 'webgl' && <ExperienceCanvas target={target} dpr={dpr} setDpr={setDpr} lite={lite} visible={visible} day={day} />}
+          {ready === 'webgl' && <ExperienceCanvas target={target} dpr={dpr} setDpr={setDpr} lite={lite} visible={visible} />}
         </ExperienceContext.Provider>
 
-        {/* legibility gradients (kept light by day so the city stays visible) */}
-        <div className={cn('pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b to-transparent', day ? 'h-28 from-night/35' : 'h-40 from-night/80')} />
-        <div className={cn('pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t to-transparent', day ? 'h-36 from-night via-night/20' : 'h-80 from-night via-night/50')} />
-        {!day && <div className="pointer-events-none absolute inset-y-0 start-0 w-full max-w-3xl bg-gradient-to-r from-night/60 to-transparent rtl:bg-gradient-to-l" />}
+        {/* legibility gradients */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-night/80 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-80 bg-gradient-to-t from-night via-night/50 to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 start-0 w-full max-w-3xl bg-gradient-to-r from-night/60 to-transparent rtl:bg-gradient-to-l" />
 
         {/* chapter text */}
         <div className="pointer-events-none absolute inset-0 flex items-end pb-28 sm:pb-24">
           <div className="container-kem">
             {chapters.map((c) => {
-              const key = c.id === 'night' && day ? 'day' : c.id
               return (
                 <div
                   key={c.id}
                   aria-hidden={chapter !== c.id}
                   className={cn(
                     'absolute inset-x-5 bottom-20 max-w-2xl transition-all duration-700 sm:inset-x-auto sm:bottom-24',
-                    // By day the text sits on a soft frosted panel instead of a white haze over the whole city.
-                    day && '-mx-2 rounded-2xl bg-night/70 p-4 shadow-[0_10px_40px_-18px_rgb(15_23_32/0.35)] backdrop-blur-md sm:-ms-7 sm:me-5 sm:rounded-3xl sm:p-7',
                     chapter === c.id ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-6 opacity-0',
                     c.id === 'final' && 'pointer-events-auto',
                   )}
                 >
-                  <p className="eyebrow max-sm:text-[10px]">{t(`chapters.${key}.eyebrow`)}</p>
+                  <p className="eyebrow max-sm:text-[10px]">{t(`chapters.${c.id}.eyebrow`)}</p>
                   {c.id === 'dusk' ? (
-                    <h1 className="heading-xl mt-2 text-gradient max-sm:text-3xl sm:mt-4">{t(`chapters.${key}.title`)}</h1>
+                    <h1 className="heading-xl mt-2 text-gradient max-sm:text-3xl sm:mt-4">{t(`chapters.${c.id}.title`)}</h1>
                   ) : (
-                    <h2 className="heading-lg mt-2 text-white max-sm:text-2xl sm:mt-4">{t(`chapters.${key}.title`)}</h2>
+                    <h2 className="heading-lg mt-2 text-white max-sm:text-2xl sm:mt-4">{t(`chapters.${c.id}.title`)}</h2>
                   )}
                   <p
                     className={cn(
                       'lead mt-2 max-w-xl max-sm:line-clamp-3 max-sm:text-sm sm:mt-4',
                       // On phones the system and clash cards already explain these steps, so the long line is left out to keep the building in view.
                       (c.id === 'xray' || c.id === 'clash') && 'max-sm:hidden',
-                      day ? 'text-paper' : 'text-paper/80',
+                      'text-paper/80',
                     )}
-                  >{t(`chapters.${key}.lead`)}</p>
+                  >{t(`chapters.${c.id}.lead`)}</p>
                   {c.id === 'final' && <div className="mt-4 sm:mt-8">{finale}</div>}
                 </div>
               )
@@ -238,7 +233,7 @@ export function HomeExperience({ fallback, finale }: Props) {
               className="group flex items-center justify-end gap-3"
             >
               <span className={cn('text-xs font-medium transition-opacity', chapter === c.id ? 'text-white opacity-100' : 'text-mist opacity-0 group-hover:opacity-100', 'rounded-full bg-night/70 px-2 py-0.5 backdrop-blur-sm')}>
-                {t(`chapters.${c.id === 'night' && day ? 'day' : c.id}.short`)}
+                {t(`chapters.${c.id}.short`)}
               </span>
               <span className={cn('flex h-7 w-7 items-center justify-center rounded-full border text-[10px] font-semibold transition-all', chapter === c.id ? 'border-teal-bright bg-teal text-on-teal' : 'border-white/20 bg-night/70 text-mist backdrop-blur-sm group-hover:border-white/50')}>
                 {String(i + 1).padStart(2, '0')}
@@ -254,7 +249,7 @@ export function HomeExperience({ fallback, finale }: Props) {
               key={c.id}
               type="button"
               onClick={() => goTo(c.id)}
-              aria-label={t(`chapters.${c.id === 'night' && day ? 'day' : c.id}.short`)}
+              aria-label={t(`chapters.${c.id}.short`)}
               aria-current={chapter === c.id ? 'step' : undefined}
               className={cn('h-1.5 rounded-full transition-all', chapter === c.id ? 'w-8 bg-teal-bright' : 'w-4 bg-white/25')}
             />

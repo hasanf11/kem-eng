@@ -108,12 +108,6 @@
           "eyebrow": "Votre projet",
           "title": "Conçu pour fonctionner dès la première nuit.",
           "lead": "Dites-nous ce que vous construisez. KEM vous accompagne de l’esquisse à la mise en service."
-        },
-        "day": {
-          "short": "La ville au travail",
-          "eyebrow": "18+ ans · 32 projets",
-          "title": "Chaque journée repose sur des systèmes invisibles.",
-          "lead": "Climatisation, ascenseurs, pompes et électricité fonctionnent toute la journée dans chaque bâtiment. Bien conçus, personne ne les remarque."
         }
       },
       "legend": "Nomenclature des systèmes MEP",
@@ -1449,11 +1443,6 @@
     "lead": "Cette page n’a pas pu être chargée. Merci de réessayer ; si le problème persiste, contactez-nous et nous le corrigerons.",
     "retry": "Réessayer",
     "home": "Retour à l’accueil"
-  },
-  "theme": {
-    "toggle": "Changer de thème",
-    "toDark": "Thème sombre",
-    "toLight": "Thème clair"
   },
   "toolsMenu": {
     "title": "Outils clients",

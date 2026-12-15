@@ -16,14 +16,9 @@ import { Traffic } from './Traffic'
 
 const duskFog = new THREE.Color('#3a2a3e')
 const nightFog = new THREE.Color('#05090e')
-const dayFog = new THREE.Color('#b4c4d2')
 const duskSun = new THREE.Color('#ff9a5c')
 const nightSun = new THREE.Color('#5b7ea8')
-const daySun = new THREE.Color('#fff3df')
 const nightHemi = new THREE.Color('#8fb3d9')
-const dayHemi = new THREE.Color('#d6e7f5')
-const nightClear = new THREE.Color('#070a0f')
-const dayClear = new THREE.Color('#cfe0ec')
 
 function CameraRig() {
   const state = useExperience()
@@ -50,42 +45,32 @@ function CameraRig() {
   return null
 }
 
-function Atmosphere({ uniforms, day }: { uniforms: ReturnType<typeof createSharedUniforms>; day: boolean }) {
+function Atmosphere({ uniforms }: { uniforms: ReturnType<typeof createSharedUniforms> }) {
   const state = useExperience()
   const sky = useMemo(() => skyMaterial(uniforms), [uniforms])
   const sun = useRef<THREE.DirectionalLight>(null)
   const hemi = useRef<THREE.HemisphereLight>(null)
-  const { scene, gl } = useThree()
-  const first = useRef(true)
-  const clear = useMemo(() => new THREE.Color(), [])
+  const { scene } = useThree()
 
-  useFrame(({ clock }, dt) => {
-    // The light theme shows the city by day, the dark theme by night; switching fades between them.
-    const target = day ? 1 : 0
-    const d = first.current ? target : uniforms.uDay.value + (target - uniforms.uDay.value) * (1 - Math.exp(-dt * 3))
-    first.current = false
-    uniforms.uDay.value = Math.abs(target - d) < 0.001 ? target : d
-    const dd = uniforms.uDay.value
-    // Night-time lights (windows, street lights, headlights, beacons) follow this value, so they are off by day.
-    const n = state.current.phases.night * (1 - dd)
+  useFrame(({ clock }) => {
+    // Night-time lights (windows, street lights, headlights, beacons) follow this value as dusk turns to night.
+    const n = state.current.phases.night
     uniforms.uNight.value = n
     uniforms.uTime.value = clock.elapsedTime
-    uniforms.uFogColor.value.copy(duskFog).lerp(nightFog, n).lerp(dayFog, dd)
-    uniforms.uFogDensity.value = THREE.MathUtils.lerp(0.0032, 0.0008, dd)
+    uniforms.uFogColor.value.copy(duskFog).lerp(nightFog, n)
+    uniforms.uFogDensity.value = 0.0032
     if (scene.fog instanceof THREE.FogExp2) {
       scene.fog.color.copy(uniforms.uFogColor.value)
       scene.fog.density = uniforms.uFogDensity.value
     }
     if (sun.current) {
-      sun.current.intensity = THREE.MathUtils.lerp(THREE.MathUtils.lerp(2.2, 0.25, n), 2.6, dd)
-      sun.current.color.copy(duskSun).lerp(nightSun, n).lerp(daySun, dd)
-      sun.current.position.set(THREE.MathUtils.lerp(-200, 160, dd), THREE.MathUtils.lerp(80, 230, dd), THREE.MathUtils.lerp(-70, 120, dd))
+      sun.current.intensity = THREE.MathUtils.lerp(2.2, 0.25, n)
+      sun.current.color.copy(duskSun).lerp(nightSun, n)
     }
     if (hemi.current) {
-      hemi.current.intensity = THREE.MathUtils.lerp(THREE.MathUtils.lerp(0.9, 0.35, n), 1.35, dd)
-      hemi.current.color.copy(nightHemi).lerp(dayHemi, dd)
+      hemi.current.intensity = THREE.MathUtils.lerp(0.9, 0.35, n)
+      hemi.current.color.copy(nightHemi)
     }
-    gl.setClearColor(clear.copy(nightClear).lerp(dayClear, dd))
   })
 
   return (
@@ -100,7 +85,7 @@ function Atmosphere({ uniforms, day }: { uniforms: ReturnType<typeof createShare
   )
 }
 
-export function Scene({ day = false }: { day?: boolean }) {
+export function Scene() {
   const state = useExperience()
   const lite = state.current.lite
   const uniforms = useMemo(() => createSharedUniforms(), [])
@@ -116,7 +101,7 @@ export function Scene({ day = false }: { day?: boolean }) {
   return (
     <>
       <CameraRig />
-      <Atmosphere uniforms={uniforms} day={day} />
+      <Atmosphere uniforms={uniforms} />
       <City uniforms={uniforms} density={lite ? 0.55 : 0.85} />
       <StreetLights uniforms={uniforms} reach={lite ? 0.45 : 0.75} />
       <Traffic uniforms={uniforms} count={lite ? 60 : 180} />
@@ -126,8 +111,8 @@ export function Scene({ day = false }: { day?: boolean }) {
       <Clash />
       {!lite && (
         <EffectComposer multisampling={4}>
-          <Bloom mipmapBlur intensity={day ? 0.35 : 0.9} luminanceThreshold={day ? 0.95 : 0.85} luminanceSmoothing={0.2} />
-          <Vignette eskil={false} offset={0.2} darkness={day ? 0.3 : 0.75} />
+          <Bloom mipmapBlur intensity={0.9} luminanceThreshold={0.85} luminanceSmoothing={0.2} />
+          <Vignette eskil={false} offset={0.2} darkness={0.75} />
         </EffectComposer>
       )}
     </>

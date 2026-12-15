@@ -16,8 +16,7 @@ export async function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    // The footer always uses the dark palette, so in the light theme it closes the page with a strong contrast.
-    <footer data-theme="dark" data-stage="dark" className="relative mt-24 border-t border-white/5 bg-[#0a1118] text-paper">
+    <footer data-theme="dark" className="relative mt-24 border-t border-white/5 bg-[#0a1118] text-paper">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_20rem_at_15%_0%,rgb(23_126_141/0.16),transparent_70%)]" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-teal-bright/60 to-transparent" />
       <div className="container-kem grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12">

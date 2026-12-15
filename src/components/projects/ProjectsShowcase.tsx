@@ -52,7 +52,7 @@ export function ProjectsShowcase({ items, layout }: { items: ShowcaseItem[]; lay
                   className="object-cover transition duration-700 group-hover:scale-105"
                 />
                 <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-                {p.built && <span className="absolute start-3 top-3 rounded-full bg-emerald-500/90 px-2.5 py-1 text-[11px] font-semibold text-white">{t('built')}</span>}
+                {p.built && <span className="absolute start-3 top-3 rounded-full bg-emerald-700 px-2.5 py-1 text-[11px] font-semibold text-white">{t('built')}</span>}
                 <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-5">
                   <span>
                     <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/75 rtl:tracking-normal">{p.kind}</span>

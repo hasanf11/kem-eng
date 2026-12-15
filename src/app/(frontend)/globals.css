@@ -44,8 +44,7 @@
   }
 }
 
-/* Dark and light palettes. Light is the default; the dark palette is also used
-   for areas that always sit on a dark stage (the 3D city, photo overlays). */
+/* The site's colour palette. */
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 @layer base {
@@ -77,37 +76,6 @@
     --glass-border: rgb(255 255 255 / 0.09);
     --glass-highlight: rgb(255 255 255 / 0.06);
     --glass-shadow: 0 10px 40px -12px rgb(0 0 0 / 0.6);
-  }
-  [data-theme='light'] {
-    color-scheme: light;
-    /* "white" is the strongest text colour, so it becomes near-black here. */
-    --color-white: #0b1620;
-    --color-black: #0b1620;
-    --color-teal-bright: #0e7684;
-    --color-teal-soft: #0f6774;
-    --color-night: #f5f8fa;
-    --color-ink: #ffffff;
-    --color-ink-2: #eef3f6;
-    --color-line: rgb(15 23 32 / 0.11);
-    --color-mist: #4d5d6c;
-    --color-paper: #1c2935;
-    --color-amber-100: oklch(41.4% 0.112 45.904);
-    --color-amber-200: oklch(47.3% 0.137 46.201);
-    --color-amber-300: oklch(50% 0.15 48);
-    --color-red-200: oklch(44.4% 0.177 26.899);
-    --color-red-300: oklch(50.5% 0.213 27.518);
-    --color-emerald-300: oklch(45% 0.11 165);
-    --color-sky-200: oklch(39.1% 0.09 240.876);
-    --color-sky-300: oklch(44.3% 0.11 240.79);
-    /* Discipline colours are tuned for dark backgrounds; deepen them on light ones. */
-    --disc-filter: brightness(0.6) saturate(1.25);
-    --surface-shadow: 0 1px 2px rgb(15 23 32 / 0.04), 0 8px 24px -12px rgb(15 23 32 / 0.12);
-    --glass-bg: rgb(255 255 255 / 0.55);
-    --glass-bg-strong: rgb(255 255 255 / 0.86);
-    --glass-panel: #ffffff;
-    --glass-border: rgb(15 23 32 / 0.08);
-    --glass-highlight: rgb(255 255 255 / 0.7);
-    --glass-shadow: 0 10px 34px -14px rgb(15 23 32 / 0.28);
   }
   html {
     background: var(--color-night);
@@ -258,10 +226,3 @@
   }
 }
 
-/* Switching theme recolours the page at once rather than animating each element. */
-.theme-switching,
-.theme-switching *,
-.theme-switching *::before,
-.theme-switching *::after {
-  transition: none !important;
-}

@@ -3,7 +3,6 @@
 // SpotlightCard from React Bits (reactbits.dev), MIT + Commons Clause licence. Adapted for this site.
 
 import React, { useEffect, useRef } from 'react';
-import { useTheme } from '@/lib/theme';
 
 export type SpotlightShape = 'circle' | 'beam';
 
@@ -94,8 +93,7 @@ const SpotlightCard = ({
   theme: themeProp,
   ...rest
 }: SpotlightCardProps) => {
-  const siteTheme = useTheme();
-  const theme = themeProp ?? siteTheme ?? 'light';
+  const theme = themeProp ?? 'dark';
   const rootRef = useRef<HTMLDivElement>(null);
   const lightRef = useRef<HTMLSpanElement>(null);
   const grainRef = useRef<HTMLSpanElement>(null);

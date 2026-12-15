@@ -143,11 +143,11 @@ The site is built in English, Arabic (right to left) and French. Interface text 
 
 The KEM logo is drawn as a vector in `src/lib/brand.ts` (the monogram) and `src/components/layout/Logo.tsx` (the menu bar and footer versions), so it stays sharp at every size. The same drawing is used in the admin, the estimate PDFs and the site icon. Ready-made files are in `public/brand/`: `kem-logo.svg` / `.png` for light backgrounds and `kem-logo-white.svg` / `.png` for dark ones (the emails use the white one). The site's teal, `#177e8d`, is the logo's own colour.
 
-## Light and dark theme
+## Colours
 
-The site opens in the light theme. Visitors can switch to the dark theme with the sun and moon switch in the header; the choice is saved in the browser (`kem-theme` in local storage) and applied before the page is drawn, so there is no flash. The 3D city on the home page follows the theme: a sunny day in the light theme and the lit night city in the dark theme. In its "Inside" chapter the building's 8 systems appear one at a time, each with a short plain-language note on what it does. The footer is dark in both themes. The 3D case study viewer and the project covers always stay dark.
+The site has one dark colour scheme. The 3D city on the home page shows the city at dusk turning to night; in its "Inside" chapter the building's 8 systems appear one at a time, each with a short plain-language note on what it does.
 
-Colours are set in `src/app/(frontend)/globals.css`: the `[data-theme='light']` and `[data-theme='dark']` blocks hold the two palettes. Text on solid teal uses `text-on-teal`, and text on bright discipline colours uses `text-on-color`, so both stay readable in either theme. Mark any new always-dark area with `data-theme="dark"`.
+Colours are set in `src/app/(frontend)/globals.css`, in the `[data-theme='dark']` block. Text on solid teal uses `text-on-teal`, and text on bright discipline colours uses `text-on-color`.
 
 ## Interface components (React Bits)
 
@@ -157,7 +157,6 @@ A few components come from [React Bits](https://reactbits.dev) (MIT + Commons Cl
 - **SpotlightCard**: service, discipline and process cards light up softly under the cursor or keyboard focus, in the discipline's colour.
 - **BlurText**: section headings on the home and About pages come into focus word by word (whole words, so Arabic stays joined).
 - **LogoLoop**: the technology partners and standards scroll slowly in two full-width rows; the strips pause on hover.
-- **SquishSwitch**: the light/dark switch in the header, with a sun and a moon. Its spring animation loads after the page is shown, so it never slows the first view.
 
 They were adapted to use the site's theme colours and to add as little weight as possible. Everything respects the visitor's "reduce motion" setting: counters show the final number, headings appear at once and the strips stand still.
 
