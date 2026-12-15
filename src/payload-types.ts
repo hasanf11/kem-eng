@@ -1170,6 +1170,9 @@ export interface SiteSetting {
   whatsapp?: string | null;
   addressLine?: string | null;
   country?: string | null;
+  office2Address?: string | null;
+  office2Country?: string | null;
+  office2Phone?: string | null;
   /**
    * What the map on the contact page searches for, for example "KEM Engineering, Beirut".
    */
@@ -1178,6 +1181,7 @@ export interface SiteSetting {
   linkedin?: string | null;
   yearsExperience?: number | null;
   projectsCount?: number | null;
+  countriesCount?: number | null;
   /**
    * Manufacturer and technology partners shown on the home page.
    */
@@ -1359,11 +1363,15 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   whatsapp?: T;
   addressLine?: T;
   country?: T;
+  office2Address?: T;
+  office2Country?: T;
+  office2Phone?: T;
   mapQuery?: T;
   instagram?: T;
   linkedin?: T;
   yearsExperience?: T;
   projectsCount?: T;
+  countriesCount?: T;
   partners?:
     | T
     | {

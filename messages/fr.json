@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "KEM Engineering · Bureau d’études MEP",
-    "description": "KEM Engineering conçoit, vérifie et réalise les installations techniques (CVC, électricité, plomberie) des bâtiments au Liban, en Afrique et dans le Golfe. Plus de 19 ans, plus de 85 projets, 8 disciplines, 49 systèmes."
+    "description": "KEM Engineering conçoit, vérifie et réalise les installations techniques (CVC, électricité, plomberie) des bâtiments au Liban, en Afrique et dans le Golfe. Plus de 18 ans, 32 projets, 8 disciplines, 49 systèmes."
   },
   "common": {
     "skipToContent": "Aller au contenu",
@@ -44,9 +44,9 @@
     "services": "Services",
     "tools": "Outils clients",
     "reach": "Contacter KEM",
-    "regions": "Liban · Afrique · Golfe",
+    "regions": "Liban · Ghana · Afrique · Golfe",
     "rights": "© {year} KEM Engineering. Tous droits réservés.",
-    "builtFor": "Beyrouth, Liban"
+    "builtFor": "Beyrouth · Accra"
   },
   "home": {
     "eyebrow": "Bureau d’études MEP · Beyrouth",
@@ -58,7 +58,8 @@
       "years": "Années d’expérience",
       "projects": "Projets réalisés",
       "disciplines": "Disciplines",
-      "systems": "Systèmes"
+      "systems": "Systèmes",
+      "countries": "Pays d’intervention"
     },
     "experience": {
       "label": "KEM Engineering : du terrain nu au bâtiment qui fonctionne",
@@ -74,7 +75,7 @@
         },
         "night": {
           "short": "La nuit tombe",
-          "eyebrow": "Plus de 19 ans · plus de 85 projets",
+          "eyebrow": "Plus de 18 ans · 32 projets",
           "title": "La nuit tombe. La ville s’allume.",
           "lead": "Éclairage, ascenseurs, pompes et groupes froids répondent dès qu’on en a besoin. Quand le MEP est bien fait, personne ne le remarque."
         },
@@ -110,7 +111,7 @@
         },
         "day": {
           "short": "La ville au travail",
-          "eyebrow": "19+ ans · 85+ projets",
+          "eyebrow": "18+ ans · 32 projets",
           "title": "Chaque journée repose sur des systèmes invisibles.",
           "lead": "Climatisation, ascenseurs, pompes et électricité fonctionnent toute la journée dans chaque bâtiment. Bien conçus, personne ne les remarque."
         }
@@ -481,16 +482,16 @@
   "about": {
     "meta": {
       "title": "À propos de KEM",
-      "description": "KEM Engineering est un bureau d’études MEP basé à Beyrouth, avec plus de 19 ans d’expérience et plus de 85 projets au Liban, en Afrique et dans le Golfe."
+      "description": "KEM Engineering est un bureau d’études MEP libanais dirigé par Eng. Wael Kassir, avec des bureaux à Beyrouth et à Accra et des projets au Liban, en Afrique et dans le Golfe."
     },
     "eyebrow": "À propos de KEM Engineering",
     "title": "Une seule équipe MEP, du premier croquis au dernier essai.",
-    "lead": "KEM Engineering est un bureau d’études MEP basé à Beyrouth, au Liban. Depuis plus de 19 ans, nous concevons, coordonnons et mettons en service les systèmes qui font fonctionner les bâtiments, au Liban, en Afrique et dans le Golfe.",
+    "lead": "KEM Engineering est un bureau d’études MEP libanais dirigé par Eng. Wael Kassir, fondé en 2018, avec des bureaux à Beyrouth et à Accra. Nous accompagnons nos clients au Liban, au Ghana, en Afrique de l’Ouest et dans le Golfe, des premières études jusqu’aux documents coordonnés et au chantier.",
     "story": {
       "title": "Pourquoi KEM",
       "p1": "Les installations mécaniques, électriques et de plomberie sont le système nerveux d’un bâtiment. C’est aussi là que naissent la plupart des retards de chantier, des dépassements de budget et des problèmes de réception.",
       "p2": "KEM a été créé pour y remédier. Une seule équipe couvre les 8 disciplines MEP : CVC, plomberie, incendie, énergie, courants faibles, GTB et systèmes spéciaux sont conçus ensemble, coordonnés en BIM et vérifiés avant d’arriver sur le chantier.",
-      "p3": "Nos clients nous confient des conceptions neuves, des seconds avis indépendants, des analyses d’offres et l’obtention des visas."
+      "p3": "Promoteurs, architectes et entreprises nous confient une ingénierie électrique, mécanique et sanitaire intégrée : nouvelles études, optimisation, second avis indépendant, analyse des offres et aide à l’approbation des documents."
     },
     "approach": {
       "title": "Notre méthode",
@@ -520,11 +521,11 @@
     "regions": {
       "title": "Où nous intervenons",
       "lebanon": "Liban",
-      "lebanonText": "Siège à Beyrouth. Projets résidentiels, tertiaires, de santé et hôteliers.",
+      "lebanonText": "Siège à Bir Hasan, Beyrouth. Résidences, villas, santé et projets mixtes.",
       "africa": "Afrique",
-      "africaText": "Conception et assistance chantier pour promoteurs et entreprises sur tout le continent.",
+      "africaText": "Bureau à Osu, Accra. Projets au Ghana, en Côte d’Ivoire, au Mali, en RD Congo, en Zambie et au Soudan du Sud.",
       "gulf": "Golfe",
-      "gulfText": "Conception, BIM et plans d’exécution pour des projets dans les pays du CCG."
+      "gulfText": "Études et suivi de chantier pour des projets en Irak et dans la région du Golfe."
     },
     "values": {
       "title": "Ce que nos clients peuvent attendre",
@@ -546,12 +547,36 @@
       "text": "Parlez-nous-en. Nous répondons sous un jour ouvré.",
       "button": "Contacter KEM"
     },
-    "systemsCount": "{count, plural, one {# système} other {# systèmes}}"
+    "systemsCount": "{count, plural, one {# système} other {# systèmes}}",
+    "purpose": {
+      "title": "Mission, vision et valeurs",
+      "mission": "Notre mission",
+      "missionText": "Apporter une valeur mesurable par un service réactif, une ingénierie solide et une exécution rigoureuse, en respectant le budget, le planning et les objectifs de qualité de chaque projet.",
+      "vision": "Notre vision",
+      "visionText": "Être un partenaire MEP régional de confiance, reconnu pour des solutions techniquement robustes, maîtrisées en coût et prêtes pour l’avenir.",
+      "values": "Nos valeurs",
+      "valuesList": [
+        "Intégrité",
+        "Efficacité",
+        "Esprit d’équipe",
+        "Professionnalisme",
+        "Engagement client"
+      ]
+    },
+    "team": {
+      "title": "L’équipe KEM",
+      "lead": "Des ingénieurs mécaniques et électriques qui travaillent en une seule équipe, à Beyrouth et à Accra.",
+      "leadership": "Direction et coordination",
+      "mechanical": "Équipe mécanique",
+      "electrical": "Équipe électrique",
+      "principal": "Dirige KEM Engineering",
+      "coordinator": "Coordinateur du bureau"
+    }
   },
   "contact": {
     "meta": {
       "title": "Contact",
-      "description": "Contactez KEM Engineering à Beyrouth par formulaire, WhatsApp, e-mail ou téléphone."
+      "description": "Contactez KEM Engineering à Beyrouth ou à Accra par formulaire, WhatsApp, e-mail ou téléphone."
     },
     "eyebrow": "Contact",
     "title": "Parlons de votre bâtiment.",
@@ -567,6 +592,12 @@
       "notice": "La carte est fournie par Google et ne se charge que si vous le demandez.",
       "load": "Afficher la carte",
       "open": "Ouvrir dans Google Maps"
+    },
+    "office": "Bureau {country}",
+    "headOffice": "Siège",
+    "countries": {
+      "Lebanon": "Liban",
+      "Ghana": "Ghana"
     }
   },
   "uploads": {
@@ -715,7 +746,7 @@
     },
     "eyebrow": "Projets",
     "title": "Plus de {count} projets, une même exigence.",
-    "lead": "Tours, hôpitaux, resorts, centres commerciaux et usines au Liban, en Afrique et dans le Golfe. Filtrez par secteur, région ou discipline.",
+    "lead": "Résidences, villas, santé, hôtellerie et projets mixtes au Liban, en Afrique et dans le Golfe. Filtrez par secteur, région ou discipline.",
     "filters": "Filtrer les projets",
     "allSectors": "Tous les secteurs",
     "allDisciplines": "Toutes les disciplines",
@@ -752,7 +783,8 @@
       "ctaTitle": "Vous préparez un projet similaire ?",
       "ctaText": "Parlez-nous du bâtiment, de sa localisation et de son avancement. KEM vous répondra avec une proposition pour la mission MEP.",
       "allProjects": "Tous les projets",
-      "related": "Projets similaires"
+      "related": "Projets similaires",
+      "earlierText": "Ce projet date d’avant la création de KEM Engineering en 2018. Il est présenté comme expérience antérieure des ingénieurs de KEM."
     },
     "showcase": {
       "eyebrow": "Galerie",
@@ -772,7 +804,9 @@
         "commercial": "Bâtiment commercial",
         "estate": "Domaine privé"
       }
-    }
+    },
+    "earlier": "Expérience antérieure",
+    "earlierNote": "Les projets antérieurs à 2018 sont l’expérience des ingénieurs de KEM avant la création du bureau."
   },
   "serviceForms": {
     "sections": {

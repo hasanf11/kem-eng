@@ -1,5 +1,6 @@
 import 'server-only'
 import type { DisciplineCode } from '@/content/disciplines'
+import { kemProjects } from '@/content/kemProjects'
 import { type Project, sampleProjects } from '@/content/projects'
 import type { Locale } from '@/i18n/routing'
 import { getPayloadClient } from '@/lib/server/payload'
@@ -37,7 +38,7 @@ function fromCms(doc: Portfolio, locale: Locale): Project {
   }
 }
 
-/** Published portfolio from the admin; the sample portfolio until KEM adds its own. */
+/** Published portfolio from the admin; KEM's built-in portfolio until projects are entered there. */
 export async function getProjects(locale: Locale): Promise<Project[]> {
   try {
     const payload = await getPayloadClient()
@@ -48,7 +49,7 @@ export async function getProjects(locale: Locale): Promise<Project[]> {
   } catch (e) {
     console.error('[content] portfolio unavailable, showing samples', e instanceof Error ? e.message : e)
   }
-  return sampleProjects
+  return [...kemProjects, ...sampleProjects]
 }
 
 export async function getProject(slug: string, locale: Locale) {

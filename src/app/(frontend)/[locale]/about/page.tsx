@@ -5,6 +5,7 @@ import { TrustStrip } from '@/components/home/TrustStrip'
 import { ButtonLink } from '@/components/ui/Button'
 import { PageHero } from '@/components/ui/PageHero'
 import { disciplines, systemsOf } from '@/content/disciplines'
+import { team } from '@/content/team'
 import { tr } from '@/content/types'
 import { resolveLocale, type LocaleParams } from '@/i18n/params'
 import type { Locale } from '@/i18n/routing'
@@ -73,6 +74,30 @@ export default async function AboutPage({ params }: LocaleParams) {
         </ol>
       </section>
 
+      <section className="container-kem mt-28">
+        <RevealHeading text={t('purpose.title')} className="heading-lg" />
+        <div className="mt-10 grid gap-6 lg:grid-cols-3">
+          <div className="card p-8">
+            <h3 className="eyebrow">{t('purpose.mission')}</h3>
+            <p className="mt-4 leading-relaxed text-paper">{t('purpose.missionText')}</p>
+          </div>
+          <div className="card p-8">
+            <h3 className="eyebrow">{t('purpose.vision')}</h3>
+            <p className="mt-4 leading-relaxed text-paper">{t('purpose.visionText')}</p>
+          </div>
+          <div className="card p-8">
+            <h3 className="eyebrow">{t('purpose.values')}</h3>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {(t.raw('purpose.valuesList') as string[]).map((v) => (
+                <li key={v} className="rounded-full border border-line px-3 py-1.5 text-sm text-white">
+                  {v}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <section className="container-kem mt-28 grid gap-6 md:grid-cols-3">
         <RevealHeading text={t('regions.title')} className="heading-lg md:col-span-3" />
         {regions.map((r) => (
@@ -90,6 +115,38 @@ export default async function AboutPage({ params }: LocaleParams) {
             <div key={v} className="border-s-2 border-teal-bright/60 ps-6">
               <h3 className="font-display text-xl font-semibold text-white">{t(`values.${v}.title`)}</h3>
               <p className="mt-2 text-sm leading-relaxed text-mist">{t(`values.${v}.text`)}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="container-kem mt-28">
+        <RevealHeading text={t('team.title')} className="heading-lg" />
+        <p className="lead mt-4 max-w-2xl">{t('team.lead')}</p>
+        <div className="mt-10 grid gap-6 lg:grid-cols-3">
+          <div className="card p-8">
+            <h3 className="eyebrow">{t('team.leadership')}</h3>
+            <ul className="mt-5 space-y-4">
+              {team.leadership.map((m) => (
+                <li key={m.name}>
+                  <p className="font-display text-lg font-semibold text-white">
+                    <bdi>{m.name}</bdi>
+                  </p>
+                  <p className="text-sm text-mist">{t(`team.${m.role}`)}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {(['mechanical', 'electrical'] as const).map((g) => (
+            <div key={g} className="card p-8">
+              <h3 className="eyebrow">{t(`team.${g}`)}</h3>
+              <ul className="mt-5 space-y-3">
+                {team[g].map((n) => (
+                  <li key={n} className="font-display text-lg font-semibold text-white">
+                    <bdi>{n}</bdi>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>

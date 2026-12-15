@@ -23,10 +23,16 @@ export const getSite = cache(async (): Promise<SiteDetails> => {
       phone: text(s.phone, site.phone),
       whatsapp: text(s.whatsapp, site.whatsapp),
       address: { line1: text(s.addressLine, site.address.line1), country: text(s.country, site.address.country) },
+      secondOffice: {
+        address: text(s.office2Address, site.secondOffice.address),
+        country: text(s.office2Country, site.secondOffice.country),
+        phone: text(s.office2Phone, site.secondOffice.phone),
+      },
       mapQuery: text(s.mapQuery, site.mapQuery),
       social: { instagram: link(s.instagram, site.social.instagram), linkedin: link(s.linkedin, site.social.linkedin) },
       yearsExperience: count(s.yearsExperience, site.yearsExperience),
       projectsCount: count(s.projectsCount, site.projectsCount),
+      countriesCount: count(s.countriesCount, site.countriesCount),
       partners: partners.length ? partners : site.partners,
     }
   } catch (err) {

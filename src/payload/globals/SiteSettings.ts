@@ -17,12 +17,12 @@ export const SiteSettings: GlobalConfig = {
       type: 'collapsible',
       label: 'Contact',
       fields: [
-        { name: 'contactPerson', type: 'text', admin: { placeholder: 'Mr. Wael Kassir' } },
+        { name: 'contactPerson', type: 'text', admin: { placeholder: 'Eng. Wael Kassir' } },
         {
           type: 'row',
           fields: [
             { name: 'email', type: 'email', admin: { width: '50%' } },
-            { name: 'phone', type: 'text', admin: { width: '50%', placeholder: '+961 1 000 000' } },
+            { name: 'phone', type: 'text', admin: { width: '50%', placeholder: '+961 3 814 078' } },
           ],
         },
         {
@@ -36,6 +36,14 @@ export const SiteSettings: GlobalConfig = {
           fields: [
             { name: 'addressLine', type: 'text', label: 'Address', admin: { width: '50%' } },
             { name: 'country', type: 'text', admin: { width: '50%' } },
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
+            { name: 'office2Address', type: 'text', label: 'Second office address', admin: { width: '34%', placeholder: 'The Urban, Osu, Accra' } },
+            { name: 'office2Country', type: 'text', label: 'Second office country', admin: { width: '33%', placeholder: 'Ghana' } },
+            { name: 'office2Phone', type: 'text', label: 'Second office phone', admin: { width: '33%', placeholder: '+233 55 990 4770' } },
           ],
         },
         { name: 'mapQuery', type: 'text', label: 'Map search', admin: { description: 'What the map on the contact page searches for, for example "KEM Engineering, Beirut".' } },
@@ -63,6 +71,7 @@ export const SiteSettings: GlobalConfig = {
           fields: [
             { name: 'yearsExperience', type: 'number', label: 'Years of experience', min: 1, admin: { width: '50%' } },
             { name: 'projectsCount', type: 'number', label: 'Projects delivered', min: 1, admin: { width: '50%' } },
+            { name: 'countriesCount', type: 'number', label: 'Countries of delivery', min: 1, admin: { width: '50%' } },
           ],
         },
         {

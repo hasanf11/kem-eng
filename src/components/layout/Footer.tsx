@@ -67,6 +67,11 @@ export async function Footer() {
               </a>
             </li>
             <li>
+              <a href={`tel:${site.secondOffice.phone.replace(/\s/g, '')}`} className="flex items-center gap-3 hover:text-white" dir="ltr">
+                <Icon name="phone" className="h-4 w-4 text-teal-bright" /> {site.secondOffice.phone}
+              </a>
+            </li>
+            <li>
               <a href={whatsappUrl(undefined, site.whatsapp)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-white">
                 <Icon name="whatsapp" className="h-4 w-4 text-teal-bright" /> {t('common.whatsapp')}
               </a>

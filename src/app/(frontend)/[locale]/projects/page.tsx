@@ -50,6 +50,7 @@ export default async function ProjectsPage({ params }: LocaleParams) {
         )}
       </section>
       <section className="container-kem mt-20">
+        <p className="mb-6 max-w-3xl text-sm text-mist">{t('earlierNote')}</p>
         <ProjectsGallery projects={projects} />
       </section>
     </>

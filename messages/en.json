@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "KEM Engineering · MEP Engineering Consultants",
-    "description": "KEM Engineering designs, reviews and delivers mechanical, electrical and plumbing systems for buildings in Lebanon, Africa and the Gulf. 19+ years, 85+ projects, 8 disciplines, 49 systems."
+    "description": "KEM Engineering designs, reviews and delivers mechanical, electrical and plumbing systems for buildings in Lebanon, Africa and the Gulf. 18+ years, 32 projects, 8 disciplines, 49 systems."
   },
   "common": {
     "skipToContent": "Skip to content",
@@ -44,9 +44,9 @@
     "services": "Services",
     "tools": "Client tools",
     "reach": "Reach KEM",
-    "regions": "Lebanon · Africa · Gulf",
+    "regions": "Lebanon · Ghana · Africa · Gulf",
     "rights": "© {year} KEM Engineering. All rights reserved.",
-    "builtFor": "Beirut, Lebanon"
+    "builtFor": "Beirut · Accra"
   },
   "home": {
     "eyebrow": "MEP engineering consultants · Beirut",
@@ -58,7 +58,8 @@
       "years": "Years of experience",
       "projects": "Projects delivered",
       "disciplines": "Disciplines",
-      "systems": "Systems"
+      "systems": "Systems",
+      "countries": "Countries of delivery"
     },
     "experience": {
       "label": "KEM Engineering: from empty plot to a building that works",
@@ -74,7 +75,7 @@
         },
         "night": {
           "short": "Night falls",
-          "eyebrow": "19+ years · 85+ projects",
+          "eyebrow": "18+ years · 32 projects",
           "title": "Night falls. The city switches on.",
           "lead": "Lights, lifts, pumps and chillers answer the moment they are needed. When MEP is done right, nobody notices it."
         },
@@ -110,7 +111,7 @@
         },
         "day": {
           "short": "City at work",
-          "eyebrow": "19+ years · 85+ projects",
+          "eyebrow": "18+ years · 32 projects",
           "title": "Every working day runs on hidden systems.",
           "lead": "Air conditioning, lifts, pumps and power run all day in every building. When they are engineered right, nobody notices them."
         }
@@ -474,16 +475,16 @@
   "about": {
     "meta": {
       "title": "About KEM",
-      "description": "KEM Engineering is an MEP engineering consultancy in Beirut with 19+ years of experience and 85+ projects in Lebanon, Africa and the Gulf."
+      "description": "KEM Engineering is a Lebanese MEP engineering firm led by Eng. Wael Kassir, with offices in Beirut and Accra and projects across Lebanon, Africa and the Gulf."
     },
     "eyebrow": "About KEM Engineering",
     "title": "One MEP team, from the first sketch to the last test.",
-    "lead": "KEM Engineering is an MEP engineering consultancy based in Beirut, Lebanon. For more than 19 years we have designed, coordinated and commissioned the systems that make buildings work, in Lebanon, Africa and the Gulf.",
+    "lead": "KEM Engineering is a Lebanese MEP engineering firm led by Eng. Wael Kassir, founded in 2018, with offices in Beirut and Accra. We serve clients across Lebanon, Ghana, West Africa and the Gulf, from early design through coordinated documentation and site delivery.",
     "story": {
       "title": "Why KEM",
       "p1": "Mechanical, electrical and plumbing systems are a building's nervous system. They are also where most site delays, cost overruns and handover problems begin.",
       "p2": "KEM was built to fix that. One team covers all 8 MEP disciplines, so HVAC, plumbing, fire, power, low current, BMS and special systems are designed together, coordinated in BIM and checked before anything reaches site.",
-      "p3": "Clients come to us for new designs, for independent second opinions, for tender evaluation and for help getting submittals approved."
+      "p3": "Developers, architects and contractors come to us for integrated electrical, mechanical and public health engineering: new designs, value engineering, independent second opinions, tender evaluation and help getting submittals approved."
     },
     "approach": {
       "title": "How we work",
@@ -513,11 +514,11 @@
     "regions": {
       "title": "Where we work",
       "lebanon": "Lebanon",
-      "lebanonText": "Head office in Beirut. Residential, commercial, healthcare and hospitality projects.",
+      "lebanonText": "Head office in Bir Hasan, Beirut. Residences, villas, healthcare and mixed-use projects.",
       "africa": "Africa",
-      "africaText": "Design and site support for developers and contractors across the continent.",
+      "africaText": "Office in Osu, Accra. Projects in Ghana, Côte d’Ivoire, Mali, DR Congo, Zambia and South Sudan.",
       "gulf": "Gulf",
-      "gulfText": "Design, BIM and shop drawings for projects in the GCC."
+      "gulfText": "Design and site support for projects in Iraq and the Gulf region."
     },
     "values": {
       "title": "What clients can expect",
@@ -539,12 +540,36 @@
       "text": "Tell us about it. We reply within one working day.",
       "button": "Contact KEM"
     },
-    "systemsCount": "{count} systems"
+    "systemsCount": "{count} systems",
+    "purpose": {
+      "title": "Mission, vision and values",
+      "mission": "Our mission",
+      "missionText": "To add measurable value through responsive service, sound engineering and disciplined delivery, meeting each project’s budget, programme and quality objectives.",
+      "vision": "Our vision",
+      "visionText": "To be a trusted regional MEP partner, recognised for technically robust, cost-conscious and future-ready building solutions.",
+      "values": "Our values",
+      "valuesList": [
+        "Integrity",
+        "Efficiency",
+        "Teamwork",
+        "Professionalism",
+        "Client commitment"
+      ]
+    },
+    "team": {
+      "title": "Meet the KEM team",
+      "lead": "Mechanical and electrical engineers working as one team, in Beirut and Accra.",
+      "leadership": "Leadership and coordination",
+      "mechanical": "Mechanical team",
+      "electrical": "Electrical team",
+      "principal": "Leads KEM Engineering",
+      "coordinator": "Office coordinator"
+    }
   },
   "contact": {
     "meta": {
       "title": "Contact",
-      "description": "Contact KEM Engineering in Beirut by form, WhatsApp, email or phone."
+      "description": "Contact KEM Engineering in Beirut or Accra by form, WhatsApp, email or phone."
     },
     "eyebrow": "Contact",
     "title": "Let's talk about your building.",
@@ -560,6 +585,12 @@
       "notice": "The map is provided by Google and loads only if you ask for it.",
       "load": "Show map",
       "open": "Open in Google Maps"
+    },
+    "office": "{country} office",
+    "headOffice": "Head office",
+    "countries": {
+      "Lebanon": "Lebanon",
+      "Ghana": "Ghana"
     }
   },
   "uploads": {
@@ -715,7 +746,7 @@
     },
     "eyebrow": "Projects",
     "title": "{count}+ projects, one standard.",
-    "lead": "Towers, hospitals, resorts, malls and factories across Lebanon, Africa and the Gulf. Filter by sector, region or discipline.",
+    "lead": "Residences, villas, healthcare, hospitality and mixed-use projects across Lebanon, Africa and the Gulf. Filter by sector, region or discipline.",
     "filters": "Filter projects",
     "allSectors": "All sectors",
     "allDisciplines": "All disciplines",
@@ -752,7 +783,8 @@
       "ctaTitle": "Planning a similar project?",
       "ctaText": "Tell us about the building, its location and its stage. KEM will reply with a proposal for the MEP scope.",
       "allProjects": "All projects",
-      "related": "Related projects"
+      "related": "Related projects",
+      "earlierText": "This project dates from before KEM Engineering was founded in 2018. It is shown as earlier experience of KEM’s engineers."
     },
     "showcase": {
       "eyebrow": "Gallery",
@@ -772,7 +804,9 @@
         "commercial": "Commercial building",
         "estate": "Private estate"
       }
-    }
+    },
+    "earlier": "Earlier experience",
+    "earlierNote": "Projects from before 2018 are earlier experience of KEM’s engineers, before the firm was founded."
   },
   "serviceForms": {
     "sections": {

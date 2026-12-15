@@ -15,6 +15,7 @@ import { Link } from '@/i18n/navigation'
 import { resolveLocale } from '@/i18n/params'
 import type { Locale } from '@/i18n/routing'
 import { cn } from '@/lib/cn'
+import { placeOf } from '@/content/projects'
 import { getProject, getProjects } from '@/lib/content/projects'
 import { pageMetadata } from '@/lib/metadata'
 import { caseStudyLive } from '@/lib/nav'
@@ -41,7 +42,7 @@ export default async function ProjectPage({ params }: Props) {
   const fmt = new Intl.NumberFormat(locale)
 
   const facts = [
-    { label: t('projects.detail.location'), value: `${tr(p.city, locale)}, ${tr(p.country, locale)}` },
+    { label: t('projects.detail.location'), value: placeOf(p, locale) },
     { label: t('projects.detail.sector'), value: t(`calc.types.${p.sector}`) },
     p.year ? { label: t('projects.detail.year'), value: String(p.year) } : null,
     p.areaM2 ? { label: t('projects.detail.area'), value: t('projects.detail.areaValue', { area: fmt.format(p.areaM2) }) } : null,
@@ -70,6 +71,7 @@ export default async function ProjectPage({ params }: Props) {
           <div className="mt-8 flex flex-wrap items-center gap-2">
             <span className={cn('rounded-full px-3 py-1 text-xs font-semibold', statusStyles[p.status])}>{t(`projects.status.${p.status}`)}</span>
             {p.sample && <span className="sample-badge">{t('common.sample')}</span>}
+            {p.earlier && <span className="rounded-full border border-line px-2.5 py-1 text-[11px] font-semibold text-mist">{t('projects.earlier')}</span>}
           </div>
           <h1 className="heading-xl mt-5 max-w-4xl text-white">{title}</h1>
           <p className="lead mt-6 max-w-3xl">{tr(p.summary, locale)}</p>
@@ -101,6 +103,7 @@ export default async function ProjectPage({ params }: Props) {
             {p.description.map((para, i) => (
               <p key={i}>{tr(para, locale)}</p>
             ))}
+            {p.earlier && <p className="text-base text-mist">{t('projects.detail.earlierText')}</p>}
           </div>
           {p.highlights.length > 0 && (
             <ul className="mt-10 grid gap-3 sm:grid-cols-3">

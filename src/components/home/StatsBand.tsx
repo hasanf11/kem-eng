@@ -8,8 +8,8 @@ export async function StatsBand() {
   const stats = [
     { value: site.yearsExperience, suffix: '+', label: t('years') },
     { value: site.projectsCount, suffix: '+', label: t('projects') },
+    { value: site.countriesCount, label: t('countries') },
     { value: site.disciplinesCount, label: t('disciplines') },
-    { value: site.systemsCount, label: t('systems') },
   ]
   return (
     <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line md:grid-cols-4">

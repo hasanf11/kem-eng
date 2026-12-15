@@ -8,6 +8,7 @@ import * as migration_007_assistant from './007_assistant';
 import * as migration_008_academy from './008_academy';
 import * as migration_009_insights_faq from './009_insights_faq';
 import * as migration_010_legal_pages from './010_legal_pages';
+import * as migration_011_office_details from './011_office_details';
 
 export const migrations = [
   {
@@ -59,5 +60,10 @@ export const migrations = [
     up: migration_010_legal_pages.up,
     down: migration_010_legal_pages.down,
     name: '010_legal_pages',
+  },
+  {
+    up: migration_011_office_details.up,
+    down: migration_011_office_details.down,
+    name: '011_office_details'
   },
 ];

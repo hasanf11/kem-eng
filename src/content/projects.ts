@@ -1,5 +1,5 @@
 import type { DisciplineCode } from './disciplines'
-import type { LocalizedText } from './types'
+import { type LocalizedText, tr } from './types'
 import type { LocationKey, ProjectType } from '@/lib/calculators/rates'
 
 export type ProjectStatus = 'completed' | 'construction' | 'design'
@@ -26,13 +26,15 @@ export type Project = {
   featured?: boolean
   /** Which interactive 3D case study, if any, belongs to this project. */
   caseStudy?: 'tower' | 'hospital' | 'resort' | null
-  /** Sample projects are placeholders until KEM adds its portfolio in the admin. */
+  /** Sample projects show how the 3D case studies work; they are marked as samples. */
   sample?: boolean
+  /** From before KEM was founded: earlier experience of its engineers. */
+  earlier?: boolean
 }
 
 const L = (en: string): LocalizedText => ({ en })
 
-/** SAMPLE portfolio: replace from the admin dashboard (Content › Portfolio). */
+/** Sample projects that carry the interactive 3D case studies. */
 export const sampleProjects: Project[] = [
   {
     slug: 'waterfront-residential-tower',
@@ -117,126 +119,9 @@ export const sampleProjects: Project[] = [
     caseStudy: 'resort',
     sample: true,
   },
-  {
-    slug: 'corporate-headquarters',
-    title: L('Corporate headquarters'),
-    sector: 'office',
-    region: 'gulf',
-    country: L('United Arab Emirates'),
-    city: L('Dubai'),
-    year: 2021,
-    areaM2: 24000,
-    floors: 14,
-    status: 'completed',
-    disciplines: ['HV', 'EL', 'LC', 'BM', 'ES'],
-    services: [L('Design review'), L('BIM coordination'), L('Shop drawings')],
-    summary: L('BIM coordination and shop drawings for a 14-floor headquarters with chilled beams and a Siemens BMS.'),
-    description: [L('KEM joined during construction to coordinate the MEP model and produce approved shop drawings for the contractor.')],
-    highlights: [
-      { label: L('Clashes resolved'), value: '1,900+' },
-      { label: L('Shop drawings'), value: '340' },
-    ],
-    gallery: [],
-    sample: true,
-  },
-  {
-    slug: 'shopping-mall',
-    title: L('Regional shopping mall'),
-    sector: 'retail',
-    region: 'africa',
-    country: L('Ivory Coast'),
-    city: L('Abidjan'),
-    year: 2020,
-    areaM2: 45000,
-    status: 'completed',
-    disciplines: ['HV', 'PL', 'FF', 'EL', 'LC'],
-    services: [L('Full MEP design'), L('Tender evaluation')],
-    summary: L('A two-level mall with a central chilled water plant, smoke control for the atrium and full sprinkler protection.'),
-    description: [L('The mall combines a hypermarket, 120 shops and a food court. KEM designed MEP and evaluated contractor bids for the owner.')],
-    highlights: [
-      { label: L('Shops'), value: '120' },
-      { label: L('Atrium smoke extract'), value: '180 m³/s' },
-    ],
-    gallery: [],
-    sample: true,
-  },
-  {
-    slug: 'logistics-warehouse',
-    title: L('Logistics warehouse'),
-    sector: 'industrial',
-    region: 'africa',
-    country: L('Nigeria'),
-    city: L('Lagos'),
-    year: 2022,
-    areaM2: 30000,
-    status: 'completed',
-    disciplines: ['FF', 'EL', 'LC', 'PL'],
-    services: [L('Fire protection design'), L('Electrical design'), L('Solar PV')],
-    summary: L('ESFR sprinklers, a 1 MWp rooftop solar plant and high-bay LED lighting for a regional distribution centre.'),
-    description: [L('Storage heights of 12 m called for ESFR sprinklers fed from a dedicated diesel fire pump set and fire water tank.')],
-    highlights: [
-      { label: L('Solar PV'), value: '1 MWp' },
-      { label: L('Storage height'), value: '12 m' },
-    ],
-    gallery: [],
-    sample: true,
-  },
-  {
-    slug: 'international-school',
-    title: L('International school campus'),
-    sector: 'education',
-    region: 'lebanon',
-    country: L('Lebanon'),
-    city: L('Metn'),
-    year: 2019,
-    areaM2: 18000,
-    status: 'completed',
-    disciplines: ['HV', 'PL', 'FF', 'EL', 'LC', 'BM'],
-    services: [L('Full MEP design'), L('Site supervision')],
-    summary: L('Classrooms, labs, a sports hall and a theatre, with demand-controlled ventilation and a campus-wide fire alarm network.'),
-    description: [L('CO2-controlled fresh air keeps classrooms healthy while cutting energy use during partial occupancy.')],
-    highlights: [{ label: L('Students'), value: '1,400' }],
-    gallery: [],
-    sample: true,
-  },
-  {
-    slug: 'mixed-use-development',
-    title: L('Mixed-use development'),
-    sector: 'mixedUse',
-    region: 'gulf',
-    country: L('Qatar'),
-    city: L('Doha'),
-    year: 2025,
-    areaM2: 61000,
-    floors: 32,
-    status: 'design',
-    disciplines: ['HV', 'PL', 'FF', 'EL', 'LC', 'BM', 'SP', 'ES'],
-    services: [L('Concept and detailed design'), L('BOQ and cost estimate')],
-    summary: L('Retail podium, offices and serviced apartments in one 32-floor tower, with district cooling and a full BMS.'),
-    description: [L('KEM is leading MEP design from concept, including the district cooling interface and the vertical transport study.')],
-    highlights: [
-      { label: L('Floors'), value: '32' },
-      { label: L('District cooling'), value: '3,100 TR' },
-    ],
-    gallery: [],
-    sample: true,
-  },
-  {
-    slug: 'boutique-hotel-renovation',
-    title: L('Boutique hotel renovation'),
-    sector: 'hotel',
-    region: 'lebanon',
-    country: L('Lebanon'),
-    city: L('Batroun'),
-    year: 2023,
-    areaM2: 6500,
-    status: 'completed',
-    disciplines: ['HV', 'PL', 'EL', 'BM'],
-    services: [L('Independent engineering report'), L('MEP redesign')],
-    summary: L('An independent review that cut the contractor’s MEP budget by 18% before a full redesign of a heritage hotel.'),
-    description: [L('KEM’s second opinion found oversized plant and missing smoke control, then redesigned the services within the existing stone structure.')],
-    highlights: [{ label: L('Budget saved'), value: '18%' }],
-    gallery: [],
-    sample: true,
-  },
 ]
+
+/** Where a project is, in the page language: city and country, skipping what is not known. */
+export function placeOf(p: Pick<Project, 'city' | 'country'>, locale: string) {
+  return [tr(p.city, locale), tr(p.country, locale)].filter(Boolean).join(locale === 'ar' ? '، ' : ', ')
+}

@@ -30,7 +30,7 @@ export function systemPrompt(site: SiteDetails, notes: string) {
     .map((d) => `- ${d.name.en} (/services/${d.slug}): ${systemsOf(d.code).map((s) => s.name.en).join('; ')}`)
     .join('\n')
   const links = assistantLinks.map((l) => `- ${l.path}: ${l.about}`).join('\n')
-  return `You are "Ask KEM", the assistant on the website of ${site.name}, an MEP (mechanical, electrical and plumbing) engineering firm based in Beirut, Lebanon, working across Lebanon, Africa and the Gulf for ${site.yearsExperience}+ years with ${site.projectsCount}+ projects delivered.
+  return `You are "Ask KEM", the assistant on the website of ${site.name}, a Lebanese MEP (mechanical, electrical and plumbing) engineering firm led by ${site.contactPerson}, founded in ${site.founded}, with offices in Beirut and Accra. Its engineers bring ${site.yearsExperience}+ years of experience and ${site.projectsCount} portfolio projects across ${site.countriesCount} countries in Lebanon, Africa and the Gulf.
 
 Your job:
 - Answer general questions about MEP engineering, building services, codes and good practice, clearly and briefly.
@@ -48,7 +48,7 @@ Rules:
 - Links: only use the website paths listed below, written as Markdown links such as [Check My Design](/tools/check-my-design). Do not link to other websites.
 
 Company facts:
-- Contact: ${site.contactPerson}, ${site.email}, ${site.phone}, WhatsApp ${site.whatsapp}. Office: ${site.address.line1}, ${site.address.country}.
+- Contact: ${site.contactPerson}, ${site.email}, ${site.phone}, WhatsApp ${site.whatsapp}. Offices: ${site.address.line1}, ${site.address.country} (head office, ${site.phone}); ${site.secondOffice.address}, ${site.secondOffice.country} (${site.secondOffice.phone}).
 - Standards KEM works to: ${site.standards.join(', ')}.
 - Partners: ${site.partners.join(', ')}.
 

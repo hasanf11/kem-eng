@@ -18,7 +18,7 @@ export type ShowcaseProject = {
  * The first picture of each project is its cover.
  */
 export const showcase: ShowcaseProject[] = [
-  { slug: 'emilian', name: { en: 'Emilian' }, kind: 'residential', count: 6 },
+  { slug: 'emilian', name: { en: 'Emilian Residence' }, kind: 'residential', count: 6 },
   {
     slug: 'iris',
     name: { en: 'Iris' },
@@ -27,7 +27,7 @@ export const showcase: ShowcaseProject[] = [
     count: 4,
     video: { src: '/projects/iris/flyover.mp4', poster: '/projects/iris/flyover-poster.webp' },
   },
-  { slug: 'beyond', name: { en: 'Beyond' }, kind: 'residential', count: 5 },
+  { slug: 'beyond', name: { en: 'Beyond Residence' }, kind: 'residential', count: 5 },
   {
     slug: 'mixed-use-development',
     name: { en: 'Mixed-use development', ar: 'مشروع متعدد الاستخدامات', fr: 'Projet à usage mixte' },

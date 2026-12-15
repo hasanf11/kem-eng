@@ -18,9 +18,10 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
 
 export default async function ContactPage({ params }: LocaleParams) {
   const site = await getSite()
-  await resolveLocale(params)
+  const locale = await resolveLocale(params)
   const t = await getTranslations()
 
+  const countryName = (c: string) => (t.has(`contact.countries.${c}` as 'contact.countries.Lebanon') ? t(`contact.countries.${c}` as 'contact.countries.Lebanon') : c)
   return (
     <>
       <PageHero eyebrow={t('contact.eyebrow')} title={t('contact.title')} lead={t('contact.lead')} />
@@ -51,15 +52,23 @@ export default async function ContactPage({ params }: LocaleParams) {
                   <Icon name="mail" className="h-5 w-5 text-teal-bright" /> {site.email}
                 </a>
               </li>
-              <li>
-                <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="flex items-center gap-3 text-white hover:text-teal-soft" dir="ltr">
-                  <Icon name="phone" className="h-5 w-5 text-teal-bright" /> {site.phone}
-                </a>
-              </li>
-              <li className="flex items-center gap-3 text-white">
-                <Icon name="pin" className="h-5 w-5 text-teal-bright" /> {site.address.line1}, {site.address.country}
-              </li>
             </ul>
+            <div className="mt-6 grid gap-5 border-t border-line pt-6 text-sm sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+              {[
+                { label: `${t('contact.office', { country: countryName(site.address.country) })} · ${t('contact.headOffice')}`, address: site.address.line1, country: site.address.country, phone: site.phone },
+                { label: t('contact.office', { country: countryName(site.secondOffice.country) }), ...site.secondOffice },
+              ].map((o) => (
+                <div key={o.label}>
+                  <h3 className="font-semibold text-white">{o.label}</h3>
+                  <p className="mt-2 flex items-start gap-2 text-mist">
+                    <Icon name="pin" className="mt-0.5 h-4 w-4 shrink-0 text-teal-bright" /> <span><bdi>{o.address}</bdi>{locale === 'ar' ? '، ' : ', '}{countryName(o.country)}</span>
+                  </p>
+                  <a href={`tel:${o.phone.replace(/\s/g, '')}`} className="mt-2 flex items-center gap-2 text-white hover:text-teal-soft">
+                    <Icon name="phone" className="h-4 w-4 shrink-0 text-teal-bright" /> <bdi dir="ltr">{o.phone}</bdi>
+                  </a>
+                </div>
+              ))}
+            </div>
             <dl className="mt-6 grid gap-4 border-t border-line pt-6 text-sm">
               <div>
                 <dt className="text-mist">{t('contact.person')}</dt>

@@ -108,6 +108,9 @@ Every production account is opened in KEM's name with KEM's work email, and the 
 Where KEM's final content has not arrived, the site shows sample content marked as such. Replace it from the admin dashboard.
 
 - **Site settings** (Website group): contact person, email, phone, WhatsApp number, address, map search, social links, headline figures and partners. Empty fields keep the built-in values.
+- **Company details** in `src/lib/site.ts`: head office in Bir Hasan, Beirut (+961 3 814 078), the Ghana office at The Urban, Osu, Accra (+233 55 990 4770), info@kem-eng.com, and the headline figures (18+ years, 32 projects, 8 countries, founded 2018). Site settings can override each of them, including the second office.
+- **Portfolio**: KEM's projects are listed in `src/content/kemProjects.ts` with their place, year and KEM's role, and appear on the Projects page until projects are entered in the admin (Content › Portfolio). Projects from before 2018 carry an "Earlier experience" label, as the earlier experience of KEM's engineers. The three projects with interactive 3D case studies stay marked as samples.
+- **About page**: mission, vision, values and the team list (`src/content/team.ts`).
 - **Calculator rates** (Website group): cost per m², discipline shares, location, specification and scope factors, design fee range and minimums. Tick "These rates are confirmed by KEM" to remove the "sample rates" badge from the calculators.
 
 Pages refresh straight away after either is saved.
