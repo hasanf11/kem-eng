@@ -3,7 +3,8 @@
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
-import { useEffect } from 'react'
+import { usePathname } from 'next/navigation'
+import { useEffect, useLayoutEffect } from 'react'
 
 let instance: Lenis | null = null
 
@@ -18,7 +19,21 @@ export function scrollToY(y: number, immediate = false) {
   else window.scrollTo({ top: y, behavior: immediate ? 'auto' : 'smooth' })
 }
 
+/** Every page opens at its top: after a link, a reload, or Back and Forward. Links to a section (#name) still go there. */
+function useStartAtTop() {
+  const pathname = usePathname()
+  useEffect(() => {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+  }, [])
+  useLayoutEffect(() => {
+    if (window.location.hash) return
+    instance?.scrollTo(0, { immediate: true, force: true })
+    window.scrollTo(0, 0)
+  }, [pathname])
+}
+
 export function SmoothScroll() {
+  useStartAtTop()
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger)
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
