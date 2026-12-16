@@ -34,7 +34,8 @@ function CameraRig() {
   useFrame((_, dt) => {
     const { pos, target } = sampleCamera(state.current.progress)
     const portrait = size.width < size.height
-    const pull = portrait ? 1.45 : 1
+    // phones step back to fit the tall frame, a little less in the X-ray so the systems stay large
+    const pull = portrait ? 1.45 - 0.3 * state.current.phases.xray : 1
     desired.target.set(...target)
     desired.pos.set(...pos).sub(desired.target).multiplyScalar(pull).add(desired.target)
     // subtle parallax from the pointer
@@ -75,6 +76,8 @@ function Atmosphere({ uniforms }: { uniforms: ReturnType<typeof createSharedUnif
   useFrame(({ clock }) => {
     // Night-time lights (windows, street lights, headlights, beacons) follow this value as dusk turns to night.
     const n = state.current.phases.night
+    // during the X-ray the city steps back into the dark so the building services stand out
+    const back = 1 - 0.65 * state.current.phases.xray
     uniforms.uNight.value = n
     uniforms.uTime.value = clock.elapsedTime
     uniforms.uFogColor.value.copy(duskFog).lerp(nightFog, n)
@@ -84,12 +87,12 @@ function Atmosphere({ uniforms }: { uniforms: ReturnType<typeof createSharedUnif
       scene.fog.density = uniforms.uFogDensity.value
     }
     if (sun.current) {
-      sun.current.intensity = THREE.MathUtils.lerp(2.4, 0.45, n)
+      sun.current.intensity = THREE.MathUtils.lerp(2.4, 0.45, n) * back
       sun.current.color.copy(duskSun).lerp(nightSun, n)
     }
-    scene.environmentIntensity = THREE.MathUtils.lerp(1.0, 0.78, n)
+    scene.environmentIntensity = THREE.MathUtils.lerp(1.0, 0.78, n) * back
     if (hemi.current) {
-      hemi.current.intensity = THREE.MathUtils.lerp(1.0, 0.62, n)
+      hemi.current.intensity = THREE.MathUtils.lerp(1.0, 0.62, n) * back
       hemi.current.color.copy(nightHemi)
     }
   })

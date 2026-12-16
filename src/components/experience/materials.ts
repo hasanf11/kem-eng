@@ -284,7 +284,7 @@ export function cityMaterial(u: SharedUniforms) {
           col += vec3(3.0, 0.1, 0.05) * pulse * uNight;
         }
 
-        col *= 1.0 - 0.7 * uFocus;
+        col *= 1.0 - 0.85 * uFocus;
         ${fogChunk}
         gl_FragColor = vec4(col, 1.0);
       }
@@ -354,7 +354,7 @@ export function glassMaterial(u: SharedUniforms, extra: { uLit: { value: number 
         col += vec3(0.05, 0.6, 0.75) * edge * uLit * uNight * 2.2;
 
         ${fogChunk}
-        float alpha = mix(mix(0.9, 0.97, fres), 0.12, uXray);
+        float alpha = mix(mix(0.9, 0.97, fres), 0.03, uXray);
         gl_FragColor = vec4(col, alpha);
       }
     `,
@@ -413,7 +413,7 @@ export function foliageMaterial(u: SharedUniforms, map: THREE.Texture, dim = fal
         )
         .replace(
           '#include <dithering_fragment>',
-          dim ? '#include <dithering_fragment>\ngl_FragColor.rgb *= 1.0 - 0.7 * uFocus;' : '#include <dithering_fragment>',
+          dim ? '#include <dithering_fragment>\ngl_FragColor.rgb *= 1.0 - 0.85 * uFocus;' : '#include <dithering_fragment>',
         )
   }
   return m

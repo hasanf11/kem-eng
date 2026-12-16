@@ -1,7 +1,7 @@
 'use client'
 
 import { Html } from '@react-three/drei'
-import { useFrame } from '@react-three/fiber'
+import { useFrame, useThree } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { useLocale } from 'next-intl'
@@ -95,7 +95,42 @@ function buildParts(step: number): Record<DisciplineCode, Part> {
   }
   for (const x of [-1, 1]) for (const z of [-1, 1]) p.ES.boxes.push({ p: [x * (TOWER_W + 0.9) / 2, H / 2, z * (TOWER_W + 0.9) / 2], s: [0.06, H, 0.06] })
 
+  // thicker than life so each route reads clearly from a distance
+  for (const part of Object.values(p)) {
+    for (const b of part.boxes) b.s = b.s.map((v) => (v < 0.7 ? v * 1.6 : v)) as Box['s']
+    for (const d of part.dots) d.r *= 1.25
+  }
   return p
+}
+
+/** Shared clock for the flow along every system. */
+const flowTime = { value: 0 }
+
+/**
+ * Glowing material whose light runs along the routes (air, water, power and data
+ * moving through the building), in the discipline's colour.
+ */
+function flowMaterial(speed: number) {
+  const m = new THREE.MeshBasicMaterial({ toneMapped: false, transparent: true })
+  m.onBeforeCompile = (shader) => {
+    shader.uniforms.uFlowTime = flowTime
+    shader.vertexShader = 'varying vec3 vFlowPos;\n' + shader.vertexShader.replace(
+      '#include <project_vertex>',
+      `#include <project_vertex>
+      vec4 flowWorld = vec4(transformed, 1.0);
+      #ifdef USE_INSTANCING
+        flowWorld = instanceMatrix * flowWorld;
+      #endif
+      vFlowPos = (modelMatrix * flowWorld).xyz;`,
+    )
+    shader.fragmentShader = 'uniform float uFlowTime;\nvarying vec3 vFlowPos;\n' + shader.fragmentShader.replace(
+      '#include <color_fragment>',
+      `#include <color_fragment>
+      float flow = fract((vFlowPos.y + 0.6 * (vFlowPos.x + vFlowPos.z)) / 4.0 - uFlowTime * ${speed.toFixed(2)});
+      diffuseColor.rgb *= 0.65 + 1.1 * smoothstep(0.75, 1.0, flow);`,
+    )
+  }
+  return m
 }
 
 /** Floating label anchors: one real KEM system code per discipline. */
@@ -115,8 +150,8 @@ function DisciplineMesh({ index, part }: { index: number; part: Part }) {
   const state = useExperience()
   const boxes = useRef<THREE.InstancedMesh>(null)
   const dots = useRef<THREE.InstancedMesh>(null)
-  const boxMat = useRef<THREE.MeshBasicMaterial>(null)
-  const dotMat = useRef<THREE.MeshBasicMaterial>(null)
+  const boxMat = useMemo(() => flowMaterial(0.35 + (index % 3) * 0.1), [index])
+  const dotMat = useMemo(() => flowMaterial(0.25), [])
   const color = useMemo(() => new THREE.Color(disciplines[index].color), [index])
   const last = useRef(-1)
   const tmp = useMemo(() => ({ m: new THREE.Matrix4(), q: new THREE.Quaternion(), v: new THREE.Vector3(), s: new THREE.Vector3() }), [])
@@ -153,26 +188,24 @@ function DisciplineMesh({ index, part }: { index: number; part: Part }) {
     // While a new system is being introduced, the ones shown before it step back.
     const active = activeDiscipline(reveal)
     const behind = active >= 0 && index < active
-    const glow = (0.2 + (index === 0 ? 0.95 : 1.5) * r) * (focus ? 0.8 : 1) * (behind ? 0.55 : 1)
-    const fade = Math.min(1, xray * 1.2) * (behind ? 0.3 : 1)
-    boxMat.current?.color.copy(color).multiplyScalar(glow)
-    dotMat.current?.color.copy(color).multiplyScalar(glow * 1.3)
-    if (boxMat.current) boxMat.current.opacity = fade
-    if (dotMat.current) dotMat.current.opacity = fade
+    const glow = (0.25 + (index === 0 ? 1.4 : 2.1) * r) * (focus ? 0.8 : 1) * (behind ? 0.6 : 1)
+    const fade = Math.min(1, xray * 1.2) * (behind ? 0.4 : 1)
+    boxMat.color.copy(color).multiplyScalar(glow)
+    dotMat.color.copy(color).multiplyScalar(glow * 1.3)
+    boxMat.opacity = fade
+    dotMat.opacity = fade
   })
 
   return (
     <group>
       {part.boxes.length > 0 && (
-        <instancedMesh ref={boxes} args={[undefined, undefined, part.boxes.length]} frustumCulled={false}>
+        <instancedMesh ref={boxes} args={[undefined, boxMat, part.boxes.length]} frustumCulled={false}>
           <boxGeometry args={[1, 1, 1]} />
-          <meshBasicMaterial ref={boxMat} toneMapped={false} transparent />
         </instancedMesh>
       )}
       {part.dots.length > 0 && (
-        <instancedMesh ref={dots} args={[undefined, undefined, part.dots.length]} frustumCulled={false}>
+        <instancedMesh ref={dots} args={[undefined, dotMat, part.dots.length]} frustumCulled={false}>
           <sphereGeometry args={[1, 10, 8]} />
-          <meshBasicMaterial ref={dotMat} toneMapped={false} transparent />
         </instancedMesh>
       )}
     </group>
@@ -209,6 +242,8 @@ function Labels() {
   const state = useExperience()
   const locale = useLocale()
   const refs = useRef<(HTMLDivElement | null)[]>([])
+  const { camera, size } = useThree()
+  const v = useMemo(() => new THREE.Vector3(), [])
   useFrame(() => {
     const { xray, reveal, clash } = state.current.phases
     LABELS.forEach((l, i) => {
@@ -218,7 +253,10 @@ function Labels() {
       const r = disciplineReveal(idx, reveal)
       const active = activeDiscipline(reveal)
       // One label at a time: the system being introduced (all of them once every system is shown).
-      const show = xray > 0.6 && r > 0.6 && clash < 0.05 && (active === -1 || active === idx)
+      // keep clear of the cards at the top of the screen (taller on phones)
+      const sy = (1 - v.set(...l.at).project(camera).y) / 2
+      const clear = sy > (size.width < size.height ? 0.36 : 0.16) && sy < 0.9
+      const show = xray > 0.6 && r > 0.6 && clash < 0.05 && (active === -1 || active === idx) && clear
       el.style.opacity = show ? '1' : '0'
       el.style.transform = show ? 'translateY(0)' : 'translateY(6px)'
     })
@@ -258,7 +296,8 @@ export function Systems() {
   const lite = state.current.lite
   const parts = useMemo(() => buildParts(lite ? 2 : 1), [lite])
   const group = useRef<THREE.Group>(null)
-  useFrame(() => {
+  useFrame(({ clock }) => {
+    flowTime.value = clock.elapsedTime
     if (group.current) group.current.visible = state.current.phases.xray > 0.001
   })
   return (

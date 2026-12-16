@@ -160,7 +160,10 @@ export function HomeExperience({ fallback, finale }: Props) {
             night: { text: t('live.night', { pct: Math.round(phases.night * 100) }), value: phases.night },
             build: { text: t('live.build', { n: built, total: FLOORS }), value: built / FLOORS },
             facade: { text: t('live.facade', { n: closed, total: FLOORS }), value: closed / FLOORS },
-            xray: { text: t('live.xray') },
+            xray: (() => {
+              const shown = disciplines.filter((_, i) => disciplineReveal(i, phases.reveal) > 0.05).length
+              return { text: t('live.xray', { n: shown, total: disciplines.length }), value: shown / disciplines.length }
+            })(),
             clash: { text: t('live.clash', { floor: CLASH_FLOOR + 1 }) },
             final: { text: t('live.final'), value: 1 },
           }
@@ -204,17 +207,19 @@ export function HomeExperience({ fallback, finale }: Props) {
           {(() => {
             const active = activeDiscipline(phases.reveal)
             const d = active >= 0 ? disciplines[active] : null
+            // before the first system: what the X-ray does; after the last: all of them together
+            const intro = phases.reveal <= 0
             return (
               <>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-mist">
                   {d ? t('systemStep', { n: active + 1, total: disciplines.length }) : t('legend')}
                 </p>
-                <div key={d?.code ?? 'all'} className="animate-fade-up">
+                <div key={d?.code ?? (intro ? 'intro' : 'all')} className="animate-fade-up">
                   <p className="mt-1.5 flex items-center gap-2.5 font-display text-base font-semibold leading-snug text-white sm:mt-2 sm:text-lg">
                     {d && <span className="h-3 w-3 shrink-0 rounded-full" style={{ background: d.color, boxShadow: `0 0 12px ${d.color}` }} />}
-                    {d ? t(`systems.${d.code}.title`) : t('allTitle')}
+                    {d ? t(`systems.${d.code}.title`) : intro ? t('introTitle') : t('allTitle')}
                   </p>
-                  <p className="mt-1 text-xs leading-relaxed text-paper/85 sm:mt-1.5 sm:text-sm">{d ? t(`systems.${d.code}.body`) : t('allBody')}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-paper/85 sm:mt-1.5 sm:text-sm">{d ? t(`systems.${d.code}.body`) : intro ? t('introBody') : t('allBody')}</p>
                 </div>
                 <ul className="mt-3 flex gap-1.5 sm:mt-4" aria-hidden="true">
                   {disciplines.map((x, i) => {

@@ -4,6 +4,7 @@ import { useGLTF, useTexture } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { useLeaves } from './cityModel'
 import { foliageMaterial, glassMaterial, type SharedUniforms } from './materials'
 import { useExperience } from './store'
@@ -40,6 +41,9 @@ export function craneCycle(build: number) {
 }
 
 const WARM = new THREE.Color(1.0, 0.78, 0.52)
+const WHITE = new THREE.Color('#e9e5dd')
+/** In the X-ray the white balconies turn into a dark, faint shell so the services stand out. */
+const GHOST = new THREE.Color('#1c2833')
 
 /** The KEM tower: slabs with their curved balconies, core and columns rise floor by floor, then the glass, planting and podium screen close in. */
 export function Tower({ uniforms, towerUniforms }: { uniforms: SharedUniforms; towerUniforms: TowerUniforms }) {
@@ -63,8 +67,16 @@ export function Tower({ uniforms, towerUniforms }: { uniforms: SharedUniforms; t
   const podiumGlow = useRef<THREE.MeshBasicMaterial>(null)
   const screenMat = useRef<THREE.MeshStandardMaterial>(null)
   const baseGlassMat = useRef<THREE.MeshStandardMaterial>(null)
+  const outlineMat = useRef<THREE.LineBasicMaterial>(null)
 
   const glassMat = useMemo(() => glassMaterial(uniforms, towerUniforms), [uniforms, towerUniforms])
+  const outline = useMemo(() => {
+    const edges = [nodes.SlabA.geometry, nodes.SlabB.geometry].map((g) => new THREE.EdgesGeometry(g, 40))
+    const floors = Array.from({ length: FLOORS }, (_, i) => edges[i % 2].clone().translate(0, (i + 1) * FLOOR_H, 0))
+    const merged = mergeGeometries(floors)
+    for (const g of [...edges, ...floors]) g.dispose()
+    return merged
+  }, [nodes])
   const leaves = useLeaves()
   const leafMat = useMemo(() => foliageMaterial(uniforms, leaves), [uniforms, leaves])
 
@@ -96,7 +108,7 @@ export function Tower({ uniforms, towerUniforms }: { uniforms: SharedUniforms; t
     const night = uniforms.uNight.value
     // X-ray: the structure turns translucent so the services show through
     structure.current.forEach((mat) => {
-      mat.opacity = 1 - 0.88 * xray
+      mat.opacity = 1 - 0.94 * xray
       mat.transparent = xray > 0.001
       mat.depthWrite = xray < 0.5
     })
@@ -157,15 +169,22 @@ export function Tower({ uniforms, towerUniforms }: { uniforms: SharedUniforms; t
     }
 
     // Warm light under every balcony, in the roof pavilion and behind the podium screen
-    glowColor.copy(WARM).multiplyScalar((0.25 + 2.4 * lit) * (0.3 + 0.7 * night))
+    const off = 1 - xray
+    glowColor.copy(WARM).multiplyScalar((0.25 + 2.4 * lit) * (0.3 + 0.7 * night) * off)
     glowMats.current.forEach((mat) => mat.color.copy(glowColor))
     // the white balcony bands catch that light, as in KEM's evening renders
     const bounce = (0.16 + 0.4 * lit) * night
     whiteMats.current.forEach((mat) => {
-      mat.emissiveIntensity = bounce
+      mat.emissiveIntensity = bounce * off
+      mat.color.copy(WHITE).lerp(GHOST, xray)
     })
-    if (screenMat.current) screenMat.current.emissiveIntensity = (0.4 + 1.6 * lit) * night
-    if (baseGlassMat.current) baseGlassMat.current.emissiveIntensity = (0.3 + 1.2 * lit) * night
+    if (screenMat.current) screenMat.current.emissiveIntensity = (0.4 + 1.6 * lit) * night * off
+    if (baseGlassMat.current) baseGlassMat.current.emissiveIntensity = (0.3 + 1.2 * lit) * night * off
+    // a faint blueprint outline of every floor keeps the building's shape readable
+    if (outlineMat.current) {
+      outlineMat.current.opacity = 0.16 * xray
+      outlineMat.current.visible = xray > 0.01
+    }
     if (podiumGlow.current) {
       const n = 0.4 + 2 * night
       podiumGlow.current.color.setRGB(0.1 * n, 0.64 * n, 0.72 * n)
@@ -238,6 +257,9 @@ export function Tower({ uniforms, towerUniforms }: { uniforms: SharedUniforms; t
         <meshStandardMaterial ref={addStructure(4)} color="#aab3bf" metalness={0.9} roughness={0.26} envMapIntensity={2.4} />
       </instancedMesh>
       <instancedMesh ref={glass} args={[nodes.Glass.geometry, glassMat, FLOORS]} frustumCulled={false} renderOrder={2} />
+      <lineSegments geometry={outline} frustumCulled={false} renderOrder={3}>
+        <lineBasicMaterial ref={outlineMat} color="#cbd5e1" transparent opacity={0} depthWrite={false} toneMapped={false} visible={false} />
+      </lineSegments>
       <mesh ref={workLights}>
         <boxGeometry args={[TOWER_W - 1, 0.15, TOWER_W - 1]} />
         <meshBasicMaterial color={[2.2, 1.9, 1.4]} toneMapped={false} transparent opacity={0.25} />
@@ -272,7 +294,7 @@ export function Tower({ uniforms, towerUniforms }: { uniforms: SharedUniforms; t
       {/* roof: tall white band, glass pavilion and roof garden */}
       <group ref={crown}>
         <mesh geometry={nodes.Crown.geometry}>
-          <meshStandardMaterial ref={addWhite(3)} {...white} />
+          <meshStandardMaterial ref={addWhite(3, 7)} {...white} />
         </mesh>
         <mesh geometry={nodes.CrownGreen.geometry} material={leafMat} />
         <mesh geometry={nodes.CrownGlow.geometry}>

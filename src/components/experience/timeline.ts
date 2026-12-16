@@ -43,12 +43,13 @@ export const SCROLL_LENGTH_VH = 1500
 
 /**
  * Scroll position to story position. The story timings below were set on an even scroll;
- * this gives the systems X-ray more room so each system can be read at an easy pace.
+ * this gives the systems X-ray the most room (more than the construction) so each system
+ * can be read at an easy pace.
  */
 const KNOTS: [number, number][] = [
   [0, 0],
-  [0.45, 0.58],
-  [0.85, 0.8],
+  [0.36, 0.58],
+  [0.87, 0.8],
   [1, 1],
 ]
 
@@ -132,10 +133,11 @@ export const cameraKeys: CameraKey[] = [
   { p: 0.45, pos: [-50, 62, 62], target: [0, 44, 0] },
   { p: 0.51, pos: [-30, 26, 58], target: [0, 30, 0] },
   { p: 0.57, pos: [34, 52, 60], target: [0, 46, 0] },
-  { p: 0.62, pos: [-46, 44, 62], target: [0, 38, 0] },
-  { p: 0.67, pos: [34, 92, 44], target: [0, 72, 0] },
-  { p: 0.72, pos: [-16, 64, 40], target: [0, 50, 0] },
-  { p: 0.76, pos: [42, 16, 42], target: [-2, 8, 0] },
+  // X-ray: a slow turn around the whole building so every system can be followed from roof to ground
+  { p: 0.6, pos: [-92, 58, 115], target: [0, 42, 0] },
+  { p: 0.65, pos: [-32, 56, 142], target: [0, 42, 0] },
+  { p: 0.7, pos: [43, 54, 138], target: [0, 41, 0] },
+  { p: 0.75, pos: [103, 52, 106], target: [0, 41, 0] },
   { p: 0.8, pos: [30, 42, 40], target: [0, 36, 2] },
   { p: 0.84, pos: [12, 42, 26], target: [0.5, 36.4, 4] },
   { p: 0.9, pos: [-9, 40, 24], target: [0.5, 36.4, 4] },

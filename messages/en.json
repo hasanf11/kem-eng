@@ -128,6 +128,8 @@
       "systemStep": "System {n} of {total}",
       "allTitle": "All 8 systems together",
       "allBody": "Each system has its own route, so they all work side by side without getting in each other's way.",
+      "introTitle": "X-ray on: the building turns see-through",
+      "introBody": "The walls and balconies fade away so the 8 systems that run the building stand out, one at a time.",
       "systems": {
         "HV": {
           "title": "Air conditioning (HVAC)",
@@ -169,7 +171,7 @@
         "night": "City lights on: {pct}%",
         "build": "Floor {n} of {total} in place",
         "facade": "Glass closed on {n} of {total} floors",
-        "xray": "X-ray view: the walls turn see-through",
+        "xray": "Systems shown: {n} of {total}",
         "clash": "Checking level {floor} for clashes",
         "final": "Finished: all 8 systems running"
       },

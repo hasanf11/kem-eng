@@ -128,6 +128,8 @@
       "systemStep": "Système {n} sur {total}",
       "allTitle": "Les 8 systèmes réunis",
       "allBody": "Chaque système a son propre tracé : ils fonctionnent côte à côte sans se gêner.",
+      "introTitle": "Mode rayons X : le bâtiment devient transparent",
+      "introBody": "Murs et balcons s'effacent pour révéler, un par un, les 8 systèmes qui font vivre le bâtiment.",
       "systems": {
         "HV": {
           "title": "Climatisation (CVC)",
@@ -169,7 +171,7 @@
         "night": "Éclairage de la ville : {pct} %",
         "build": "{n} étages sur {total} posés",
         "facade": "Vitrage posé sur {n} étages sur {total}",
-        "xray": "Vue rayons X : les murs deviennent transparents",
+        "xray": "Systèmes affichés : {n} sur {total}",
         "clash": "Recherche de conflits au niveau {floor}",
         "final": "Terminé : les 8 systèmes fonctionnent"
       },
