@@ -213,26 +213,113 @@ function DisciplineMesh({ index, part }: { index: number; part: Part }) {
   )
 }
 
+/** Glass cab with a bright frame, a lit ceiling and a soft glow inside. */
+function cabMaterial(k: { value: number }) {
+  return new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    toneMapped: false,
+    uniforms: { uK: k, uColor: { value: new THREE.Color('#f472b6') } },
+    vertexShader: /* glsl */ `
+      varying vec2 vUv;
+      varying vec3 vPos;
+      void main() {
+        vUv = uv;
+        vPos = position;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform float uK;
+      uniform vec3 uColor;
+      varying vec2 vUv;
+      varying vec3 vPos;
+      void main() {
+        vec2 e = min(vUv, 1.0 - vUv);
+        float edge = 1.0 - smoothstep(0.025, 0.06, min(e.x, e.y));
+        // light from the ceiling panel, fading toward the floor
+        float ceiling = smoothstep(-0.2, 1.4, vPos.y);
+        // glass panels softly lit from inside, a bright frame around each one
+        vec3 col = uColor * (0.25 + 0.6 * ceiling) + (uColor * 2.2 + vec3(0.8, 0.6, 0.7)) * edge;
+        float alpha = clamp(0.22 + 0.3 * ceiling + edge, 0.0, 1.0);
+        gl_FragColor = vec4(col * uK, alpha * min(uK * 2.0, 1.0));
+      }
+    `,
+  })
+}
+
+/** Light spilling up and down the shaft around each moving cab. */
+function shaftGlowMaterial(k: { value: number }) {
+  return new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    toneMapped: false,
+    side: THREE.DoubleSide,
+    uniforms: { uK: k, uColor: { value: new THREE.Color('#ec4899') } },
+    vertexShader: /* glsl */ `
+      varying vec3 vPos;
+      varying vec3 vN;
+      void main() {
+        vPos = position;
+        vN = normal;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform float uK;
+      uniform vec3 uColor;
+      varying vec3 vPos;
+      varying vec3 vN;
+      void main() {
+        // soft in every direction: fades up and down the shaft and toward each wall's edges
+        float fall = exp(-abs(vPos.y) * 0.7);
+        float across = (abs(vN.z) > 0.5 ? vPos.x : vPos.z) / 1.1;
+        float soft = 1.0 - smoothstep(0.2, 1.0, abs(across));
+        if (abs(vN.y) > 0.5) discard;
+        gl_FragColor = vec4(uColor * fall * soft * 0.4 * uK, 1.0);
+      }
+    `,
+  })
+}
+
 function Lifts() {
   const state = useExperience()
   const cars = useRef<THREE.Group>(null)
-  const mat = useMemo(() => new THREE.MeshBasicMaterial({ color: '#ec4899', toneMapped: false }), [])
+  const k = useMemo(() => ({ value: 0 }), [])
+  const cab = useMemo(() => cabMaterial(k), [k])
+  const glow = useMemo(() => shaftGlowMaterial(k), [k])
+  const lamp = useMemo(() => new THREE.MeshBasicMaterial({ color: '#fff1f7', toneMapped: false }), [])
   useFrame(({ clock }) => {
     const { xray, reveal, clash } = state.current.phases
     const r = disciplineReveal(6, reveal) * xray
     if (!cars.current) return
     cars.current.visible = r > 0.01 && clash < 0.001
     cars.current.children.forEach((c, i) => {
-      c.position.y = 1.5 + ((Math.sin(clock.elapsedTime * 0.35 + i * 2.1) + 1) / 2) * (H - 3)
+      // smooth travel with a short stop at the ends, like a real lift
+      const t = (Math.sin(clock.elapsedTime * 0.3 + i * 2.1) + 1) / 2
+      const ease = t * t * (3 - 2 * t)
+      c.position.y = 1.6 + ease * (H - 3.4)
     })
-    mat.color.set('#ec4899').multiplyScalar(0.4 + 2.4 * r)
+    const active = activeDiscipline(reveal)
+    k.value = (0.35 + 1.1 * r) * (active > 6 ? 0.6 : 1)
+    lamp.color.setRGB(1, 0.94, 0.97).multiplyScalar(1 + 2.5 * r)
   })
   return (
     <group ref={cars}>
       {[-1.3, 1.3].map((x) => (
-        <mesh key={x} position={[x, 2, 0]} material={mat}>
-          <boxGeometry args={[1.7, 2.8, 1.7]} />
-        </mesh>
+        <group key={x} position={[x, 2, 0]}>
+          <mesh material={cab} renderOrder={4}>
+            <boxGeometry args={[1.7, 2.6, 1.7]} />
+          </mesh>
+          {/* ceiling light panel */}
+          <mesh position={[0, 1.22, 0]} material={lamp}>
+            <boxGeometry args={[1.2, 0.08, 1.2]} />
+          </mesh>
+          <mesh material={glow} renderOrder={3}>
+            <boxGeometry args={[2.2, 12, 2.2]} />
+          </mesh>
+        </group>
       ))}
     </group>
   )
