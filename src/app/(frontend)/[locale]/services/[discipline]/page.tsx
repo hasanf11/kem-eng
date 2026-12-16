@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import { FlowLines } from '@/components/services/FlowLines'
+import { ServiceArt } from '@/components/services/ServiceArt'
 import { ButtonLink } from '@/components/ui/Button'
 import { Icon } from '@/components/ui/Icon'
 import { disciplines } from '@/content/disciplines'
@@ -46,6 +47,11 @@ export default async function DisciplinePage({ params }: Props) {
       <section className="relative isolate overflow-hidden pb-16 pt-36 sm:pt-44" style={{ ['--c' as string]: d.color }}>
         <div className="absolute -top-40 start-1/3 -z-10 h-[34rem] w-[34rem] rounded-full bg-[var(--c)] opacity-20 blur-[140px]" />
         <FlowLines color={d.color} className="absolute inset-x-0 bottom-0 -z-10 h-64 w-full opacity-60 [mask-image:linear-gradient(to_top,black,transparent)]" />
+        <ServiceArt
+          code={d.code}
+          color={d.color}
+          className="pointer-events-none absolute end-[-3rem] top-24 -z-10 h-56 w-56 opacity-30 sm:end-0 sm:h-72 sm:w-72 sm:opacity-40 lg:end-[max(2rem,calc(50%-38rem))] lg:top-32 lg:h-[26rem] lg:w-[26rem] lg:opacity-100"
+        />
         <div className="container-kem">
           <nav aria-label={t('services.breadcrumb')} className="flex items-center gap-2 text-xs text-mist">
             <Link href="/services" className="hover:text-white">

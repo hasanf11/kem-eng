@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server'
 import { ButtonLink } from '@/components/ui/Button'
 import SpotlightCard from '@/components/reactbits/SpotlightCard'
 import { Icon } from '@/components/ui/Icon'
+import { ServiceArt } from '@/components/services/ServiceArt'
 import { PageHero } from '@/components/ui/PageHero'
 import { disciplineDetails } from '@/content/disciplineDetails'
 import { tr } from '@/content/types'
@@ -43,10 +44,16 @@ export default async function ServicesPage({ params }: LocaleParams) {
                 <SpotlightCard spotlightColor={d.color} className="group h-full transition duration-300 hover:-translate-y-1">
                 <Link
                   href={`/services/${d.slug}`}
-                  className="relative flex h-full flex-col p-6"
+                  className="relative isolate flex h-full flex-col p-6"
                   style={{ ['--c' as string]: d.color }}
                 >
                   <span className="absolute inset-x-0 top-0 h-0.5 bg-[var(--c)]" />
+                  <ServiceArt
+                    code={d.code}
+                    color={d.color}
+                    backdrop={false}
+                    className="pointer-events-none absolute -bottom-3 -end-3 -z-10 h-32 w-32 opacity-40 transition duration-500 group-hover:opacity-80"
+                  />
                   <span className="flex items-center justify-between">
                     <span className="disc-text font-mono text-sm font-bold text-[var(--c)]" dir="ltr">
                       {d.code}

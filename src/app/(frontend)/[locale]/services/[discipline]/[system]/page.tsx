@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import { FlowLines } from '@/components/services/FlowLines'
+import { ServiceArt } from '@/components/services/ServiceArt'
 import { ButtonLink } from '@/components/ui/Button'
 import { Icon } from '@/components/ui/Icon'
 import { disciplineByCode, systems } from '@/content/disciplines'
@@ -47,6 +48,11 @@ export default async function SystemPage({ params }: Props) {
       <section className="relative isolate overflow-hidden pb-14 pt-36 sm:pt-44">
         <div className="absolute -top-40 end-0 -z-10 h-[30rem] w-[30rem] rounded-full opacity-20 blur-[140px]" style={{ background: c }} />
         <FlowLines color={c} className="absolute inset-x-0 bottom-0 -z-10 h-56 w-full opacity-40 [mask-image:linear-gradient(to_top,black,transparent)]" />
+        <ServiceArt
+          code={d.code}
+          color={c}
+          className="pointer-events-none absolute end-[-3rem] top-24 -z-10 h-52 w-52 opacity-25 sm:end-0 sm:h-64 sm:w-64 sm:opacity-35 lg:end-[max(2rem,calc(50%-38rem))] lg:top-32 lg:h-[22rem] lg:w-[22rem] lg:opacity-90"
+        />
         <div className="container-kem">
           <nav aria-label={t('services.breadcrumb')} className="flex flex-wrap items-center gap-2 text-xs text-mist">
             <Link href="/services" className="hover:text-white">
