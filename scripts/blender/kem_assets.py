@@ -5,7 +5,10 @@ footprint is modelled in X/Y and height in Z. Blender -Y becomes three +Z
 (the public square in front of the tower).
 
 Outputs (argv[1] = output dir):
-  tower.glb    Slab, Column, Glass, Frame, Crown, CrownGlow, Podium, PodiumGlow, Trees
+  tower.glb    the KEM tower after KEM's curved-balcony tower design: floor slabs with
+               balconies (two versions), planters, balcony lights, columns, glass,
+               mullions, crown with roof garden, podium screen and plaza
+  screen.webp, screen-glow.webp   perforated podium screen
   night.hdr    equirectangular night environment for reflections
 """
 
@@ -138,141 +141,365 @@ def export(path, names):
 
 
 # ---------------------------------------------------------------- tower parts
+#
+# The KEM tower follows KEM's "Tower with curved balconies" design: a rounded nose,
+# flowing white balcony bands on every floor with planters, full-height glass,
+# a podium wrapped in a perforated screen with a planter ledge, and a roof garden.
+# The nose faces Blender -Y (three +Z, toward the public square).
+
+FRONT_R = 5.2   # corner radius of the rounded nose
+BACK_R = 1.2    # corner radius at the back
+PLAN = HALF + 0.15  # glass line
+
+
+def plan(off=0.0, step=0.9):
+    """Glass line of the tower offset by off, sampled about every step metres, CCW."""
+    hx = hy = PLAN + off
+    rf, rb = FRONT_R + off, BACK_R + off
+    corners = [(hx - rf, -hy + rf, -90, rf), (hx - rb, hy - rb, 0, rb), (-hx + rb, hy - rb, 90, rb), (-hx + rf, -hy + rf, 180, rf)]
+    pts = []
+    for k, (cx, cy, a0, r) in enumerate(corners):
+        seg = max(2, int(math.pi / 2 * r / step))
+        for i in range(seg + 1):
+            a = math.radians(a0 + 90 * i / seg)
+            pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+        # straight run to the next corner
+        nx, ny, na, nr = corners[(k + 1) % 4]
+        a_end = math.radians(a0 + 90)
+        p0 = Vector((cx + r * math.cos(a_end), cy + r * math.sin(a_end)))
+        a_next = math.radians(na)
+        p1 = Vector((nx + nr * math.cos(a_next), ny + nr * math.sin(a_next)))
+        n = max(1, int((p1 - p0).length / step))
+        for i in range(1, n):
+            q = p0.lerp(p1, i / n)
+            pts.append((q.x, q.y))
+    return pts
+
+
+def normals(pts):
+    out = []
+    n = len(pts)
+    for i in range(n):
+        a = Vector(pts[i - 1])
+        b = Vector(pts[(i + 1) % n])
+        t = (b - a).normalized()
+        out.append(Vector((t.y, -t.x)))
+    return out
+
+
+def arc_lengths(pts):
+    s = [0.0]
+    for i in range(1, len(pts)):
+        s.append(s[-1] + (Vector(pts[i]) - Vector(pts[i - 1])).length)
+    return s, s[-1] + (Vector(pts[0]) - Vector(pts[-1])).length
+
+
+def balcony_weight(p):
+    """1 on the nose and the front half of the sides, fading to 0 toward the back."""
+    y = p[1]
+    t = min(1.0, max(0.0, (y - 0.5) / 4.0))
+    return 1.0 - t * t * (3 - 2 * t)
+
+
+def wavy(phase):
+    """Balcony edge per plan point: (point, normal, depth, weight)."""
+    pts = plan()
+    ns = normals(pts)
+    s, total = arc_lengths(pts)
+    out = []
+    for p, n, si in zip(pts, ns, s):
+        w = balcony_weight(p)
+        d = 0.35 + w * (1.25 + 0.6 * math.sin(2 * math.pi * si / total * 4 + phase))
+        out.append((Vector(p), n, d, w))
+    return out
+
+
+def strip(bm, rows, z0f, z1f, thick, closed=False):
+    """A band that follows rows of (point, normal, outer offset, weight); heights scale with weight."""
+    rings = []
+    for p, n, d, w in rows:
+        o = p + n * d
+        i = p + n * (d - thick)
+        z0, z1 = z0f(w), z1f(w)
+        rings.append([bm.verts.new((o.x, o.y, z0)), bm.verts.new((o.x, o.y, z1)), bm.verts.new((i.x, i.y, z1)), bm.verts.new((i.x, i.y, z0))])
+    m = len(rings)
+    for k in range(m if closed else m - 1):
+        a, b = rings[k], rings[(k + 1) % m]
+        for j in range(4):
+            jj = (j + 1) % 4
+            bm.faces.new((a[j], b[j], b[jj], a[jj]))
+
+
+def runs(rows, keep):
+    """Split rows into runs of consecutive points that pass keep(), wrapping around."""
+    n = len(rows)
+    start = next((i for i in range(n) if not keep(rows[i])), None)
+    if start is None:
+        return [rows]
+    out, cur = [], []
+    for k in range(1, n + 1):
+        r = rows[(start + k) % n]
+        if keep(r):
+            cur.append(r)
+        elif cur:
+            out.append(cur)
+            cur = []
+    if cur:
+        out.append(cur)
+    return out
+
+
+def bushes(bm, rows, seed, z, every=3.2, skip=0.35, min_w=0.6):
+    import random
+    rnd = random.Random(seed)
+    s_last = -99.0
+    acc = 0.0
+    prev = None
+    for p, n, d, w in rows:
+        if prev is not None:
+            acc += (p - prev).length
+        prev = p
+        if w < min_w or acc - s_last < every:
+            continue
+        s_last = acc
+        if rnd.random() < skip:
+            continue
+        # planters sit on the balustrade line so the plants spill over the edge
+        c = p + n * (d - 0.3)
+        r = 0.5 + rnd.random() * 0.35
+        add_sphere(bm, c.x, c.y, z + r * 0.3, r, sub=1)
+        if rnd.random() < 0.6:
+            add_sphere(bm, c.x + n.y * 0.7, c.y - n.x * 0.7, z + r * 0.15, r * 0.75, sub=1)
+        if rnd.random() < 0.4:
+            add_sphere(bm, c.x + n.x * 0.25, c.y + n.y * 0.25, z - r * 0.5, r * 0.6, sub=1)
+
+
+def plan_uv_ring(bm, pts, z0, z1, tile=3.0, outward=True):
+    """A vertical band along a closed plan with UVs in metres / tile."""
+    uv = bm.loops.layers.uv.verify()
+    s, total = arc_lengths(pts)
+    lo = [bm.verts.new((x, y, z0)) for x, y in pts]
+    hi = [bm.verts.new((x, y, z1)) for x, y in pts]
+    n = len(pts)
+    for i in range(n):
+        j = (i + 1) % n
+        sj = s[j] if j else total
+        f = bm.faces.new((lo[i], lo[j], hi[j], hi[i]) if outward else (hi[i], hi[j], lo[j], lo[i]))
+        for loop in f.loops:
+            v = loop.vert
+            si = s[i] if v in (lo[i], hi[i]) else sj
+            loop[uv].uv = (si / tile, v.co.z / tile)
+
 
 def build_tower():
     reset()
+    white = material('Fascia', (0.86, 0.84, 0.8), 0.0, 0.45)
     concrete = material('Concrete', (0.55, 0.57, 0.6), 0.0, 0.85)
     glass = material('Glass', (0.02, 0.08, 0.1), 0.0, 0.05, alpha=0.6)
     alu = material('Aluminium', (0.42, 0.45, 0.5), 1.0, 0.32)
-    glow = material('Glow', (0.1, 0.7, 0.8), emit=(0.1, 0.7, 0.8))
+    glow = material('Glow', (1.0, 0.8, 0.55), emit=(1.0, 0.8, 0.55))
     stone = material('Stone', (0.18, 0.19, 0.21), 0.0, 0.7)
     leaf = material('Leaf', (0.05, 0.16, 0.1), 0.0, 0.8)
+    screen = material('Screen', (0.8, 0.8, 0.78), 0.4, 0.4)
 
-    # Slab: 0.38 deep, nosed edge so each floor reads as a crisp horizontal line.
-    bm = bmesh.new()
-    add_prism(bm, octagon(HALF + 0.3, CHAMFER + 0.12), -0.19, 0.19)
-    add_ring(bm, octagon(HALF + 0.42, CHAMFER + 0.17), octagon(HALF + 0.28, CHAMFER + 0.11), -0.05, 0.05)
-    obj_from('Slab', bm, concrete)
+    # Floor slabs in two versions (alternate floors), each with its wavy balcony band,
+    # planters and the light line under the balcony. Centred on the slab.
+    for tag, phase, seed in (('A', 0.0, 3), ('B', 0.9, 8)):
+        rows = wavy(phase)
+        bm = bmesh.new()
+        add_prism(bm, [tuple(p + n * max(d - 0.05, 0.3)) for p, n, d, w in rows], -0.19, 0.19)
+        # balustrade and fascia: tall on the nose, tapering away toward the back
+        for run in runs(rows, lambda r: r[3] > 0.04):
+            strip(bm, run, lambda w: -0.19 - 0.25 * w, lambda w: 0.19 + 0.95 * w, 0.22)
+        obj_from(f'Slab{tag}', bm, white, weld=False)
 
-    # Column: rounded, unit height (scaled to the floor height), centred.
+        bm = bmesh.new()
+        bushes(bm, rows, seed, 0.19 + 0.95, every=2.6, skip=0.3)
+        obj_from(f'Green{tag}', bm, leaf, weld=False)
+
+        bm = bmesh.new()
+        for run in runs(rows, lambda r: r[3] > 0.3):
+            soft = [(p, n, d - 0.3, w) for p, n, d, w in run]
+            strip(bm, soft, lambda w: -0.47, lambda w: -0.44, 0.14)
+        obj_from(f'Soffit{tag}', bm, glow, weld=False)
+
     bm = bmesh.new()
     add_cyl(bm, 0, 0, -0.5, 0.5, 0.3, seg=16)
     obj_from('Column', bm, concrete, smooth=True)
 
-    # Glass: one floor of curtain wall, unit height from 0 to 1, outer faces only.
+    # Glass: one floor of full-height glazing, unit height 0..1, outer faces only.
     bm = bmesh.new()
-    poly = octagon(HALF + 0.15, CHAMFER)
-    lo = [bm.verts.new((x, y, 0.0)) for x, y in poly]
-    hi = [bm.verts.new((x, y, 1.0)) for x, y in poly]
-    for i in range(8):
-        j = (i + 1) % 8
+    pts = plan()
+    lo = [bm.verts.new((x, y, 0.0)) for x, y in pts]
+    hi = [bm.verts.new((x, y, 1.0)) for x, y in pts]
+    for i in range(len(pts)):
+        j = (i + 1) % len(pts)
         bm.faces.new((lo[i], lo[j], hi[j], hi[i]))
-    obj_from('Glass', bm, glass)
+    obj_from('Glass', bm, glass, smooth=True)
 
-    # Frame: aluminium fins every 2 m and a spandrel band at the slab, unit height.
+    # Frame: slim mullions about every 1.8 m, unit height.
     bm = bmesh.new()
-    add_ring(bm, octagon(HALF + 0.32, CHAMFER + 0.05), octagon(HALF + 0.12, CHAMFER - 0.02), 0.0, 0.1)
-    span = HALF - CHAMFER
-    steps = int(round(span * 2 / 2.0))
-    for side in range(4):
-        rot = side * math.pi / 2
-        for k in range(steps + 1):
-            t = -span + k * (span * 2 / steps)
-            # fin depth alternates so the façade has rhythm
-            depth = 0.55 if k % 2 == 0 else 0.32
-            local = Vector((t, -(HALF + 0.15 + depth / 2), 0.5))
-            local.rotate(Matrix.Rotation(rot, 3, 'Z'))
-            add_box(bm, local.x, local.y, local.z, 0.09, depth, 1.0, rot)
-    # corner fins on the chamfers
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            hh = HALF + 0.15
-            n = Vector((sx, sy, 0)).normalized()
-            c = Vector((sx * (hh - CHAMFER / 2), sy * (hh - CHAMFER / 2), 0.5)) + n * 0.3
-            add_box(bm, c.x, c.y, c.z, 0.12, 0.6, 1.0, math.atan2(-n.x, n.y))
+    rows = list(zip(plan(0.0, 1.8), normals(plan(0.0, 1.8))))
+    for p, n in rows:
+        c = Vector(p) + n * 0.08
+        add_box(bm, c.x, c.y, 0.5, 0.06, 0.16, 1.0, math.atan2(-n.x, n.y))
     obj_from('Frame', bm, alu)
 
-    # Crown: tapering fin cage with a ring and a slim mast, base at 0.
+    # Crown: tall white band around the nose, a glass pavilion and a roof garden. Base at 0.
+    rows = wavy(0.45)
     bm = bmesh.new()
-    add_ring(bm, octagon(HALF + 0.5, CHAMFER + 0.2), octagon(HALF - 0.2, CHAMFER), 0.0, 0.8)
-    add_prism(bm, octagon(HALF - 2.5, CHAMFER - 0.4), 0.0, 3.2)
-    ring_z = 7.0
-    add_ring(bm, octagon(HALF - 0.6, CHAMFER), octagon(HALF - 1.1, CHAMFER - 0.2), ring_z, ring_z + 0.5)
-    for side in range(4):
-        rot = side * math.pi / 2
-        for k in range(-3, 4):
-            t = k * 2.0
-            if abs(t) > HALF - CHAMFER:
-                continue
-            h = ring_z + 0.5 + (1.5 - abs(k) * 0.35)
-            outer = Vector((t, -(HALF + 0.15), 0))
-            inner = Vector((t * 0.93, -(HALF - 0.85), 0))
-            for v in (outer, inner):
-                v.rotate(Matrix.Rotation(rot, 3, 'Z'))
-            # a sloped fin: from the slab edge at the bottom to the ring at the top
-            v0 = [bm.verts.new((outer.x, outer.y, 0.8)), bm.verts.new((inner.x, inner.y, 0.8)),
-                  bm.verts.new((inner.x, inner.y, h)), bm.verts.new((outer.x * 0.97, outer.y * 0.97, h - 0.6))]
-            off = Vector((0.06, 0, 0))
-            off.rotate(Matrix.Rotation(rot, 3, 'Z'))
-            v1 = [bm.verts.new(v.co + off) for v in v0]
-            for v in v0:
-                v.co -= off
-            bm.faces.new(v0)
-            bm.faces.new(list(reversed(v1)))
-            for i in range(4):
-                j = (i + 1) % 4
-                bm.faces.new((v0[j], v0[i], v1[i], v1[j]))
-    add_cyl(bm, 0, 0, 3.2, 16.0, 0.35, seg=12, r_top=0.08)
-    add_box(bm, 0, 0, 5.0, 2.2, 2.2, 1.0)
-    obj_from('Crown', bm, alu, weld=False)
+    for run in runs(rows, lambda r: r[3] > 0.04):
+        strip(bm, run, lambda w: 0.0, lambda w: 0.6 + 1.9 * w, 0.3)
+    add_prism(bm, rounded_rect(4.2, 2.8, 0.8, 4), 0.0, 3.2)
+    add_prism(bm, rounded_rect(4.8, 3.4, 1.0, 4), 3.2, 3.5)
+    obj_from('Crown', bm, white, weld=False)
+    bm = bmesh.new()
+    bushes(bm, rows, 21, 0.1, every=2.2, skip=0.1, min_w=0.3)
+    for x, y in ((-4.5, -3.0), (3.5, -4.5)):
+        add_sphere(bm, x, y, 3.4, 1.4, sub=2)
+        add_sphere(bm, x + 0.4, y - 0.3, 4.4, 1.0, sub=2)
+    obj_from('CrownGreen', bm, leaf, weld=False)
+    bm = bmesh.new()
+    for run in runs(rows, lambda r: r[3] > 0.3):
+        top = [(p, n, d - 0.05, w) for p, n, d, w in run]
+        strip(bm, top, lambda w: 0.6 + 1.9 * w, lambda w: 0.66 + 1.9 * w, 0.2)
+    add_prism(bm, rounded_rect(4.15, 2.75, 0.8, 4), 0.4, 2.9)  # lit pavilion glass
+    add_sphere(bm, 0, 0, 3.75, 0.22, sub=2)
+    obj_from('CrownGlow', bm, glow, weld=False)
 
+    # Base: shop glazing behind slim columns, wrapped by a perforated screen and a planter ledge.
     bm = bmesh.new()
-    add_ring(bm, octagon(HALF + 0.52, CHAMFER + 0.21), octagon(HALF + 0.38, CHAMFER + 0.16), 0.62, 0.78)
-    add_ring(bm, octagon(HALF - 0.58, CHAMFER + 0.01), octagon(HALF - 0.7, CHAMFER - 0.03), ring_z + 0.5, ring_z + 0.62)
-    add_sphere(bm, 0, 0, 16.1, 0.28, sub=2)
-    obj_from('CrownGlow', bm, glow)
+    ring = [(Vector(p), n, 2.05, 1.0) for p, n in zip(plan(0.0, 1.0), normals(plan(0.0, 1.0)))]
+    strip(bm, ring, lambda w: 3.6, lambda w: 3.9, 0.3, closed=True)
+    strip(bm, ring, lambda w: 6.6, lambda w: 7.0, 0.35, closed=True)
+    for (p, n) in list(zip(plan(1.85, 4.0), normals(plan(1.85, 4.0)))):
+        add_cyl(bm, p[0], p[1], 0.2, 3.6, 0.18, seg=10)
+    obj_from('Base', bm, white, weld=False)
+    bm = bmesh.new()
+    plan_uv_ring(bm, plan(1.95, 0.6), 3.9, 6.6)
+    obj_from('BaseScreen', bm, screen, weld=False)
+    bm = bmesh.new()
+    pts = plan(0.6, 1.0)
+    lo = [bm.verts.new((x, y, 0.2)) for x, y in pts]
+    hi = [bm.verts.new((x, y, 3.6)) for x, y in pts]
+    for i in range(len(pts)):
+        j = (i + 1) % len(pts)
+        bm.faces.new((lo[i], lo[j], hi[j], hi[i]))
+    obj_from('BaseGlass', bm, glass, weld=False)
+    bm = bmesh.new()
+    ledge = [(Vector(p), n, 1.9, 1.0) for p, n in zip(plan(0.0, 0.8), normals(plan(0.0, 0.8)))]
+    bushes(bm, ledge, 33, 7.0, every=1.6, skip=0.15, min_w=0.0)
+    obj_from('BaseGreen', bm, leaf, weld=False)
 
     # Podium: stepped plinth, plaza paving, planters, an entrance canopy toward the square.
     bm = bmesh.new()
     add_prism(bm, rounded_rect(15, 15, 2.5, 6), 0.0, 0.25)
     add_prism(bm, rounded_rect(13.6, 13.6, 2.0, 6), 0.25, 0.5)
-    add_prism(bm, octagon(HALF + 1.6, CHAMFER + 0.6), 0.5, 0.75)
-    # entrance steps on the square side (Blender -Y)
     for s in range(3):
         add_box(bm, 0, -15.2 - s * 0.6, 0.125 * (3 - s) - 0.06, 8.0, 0.6, 0.25 * (3 - s))
-    # canopy: a thin cantilevered blade on two slim posts
-    add_box(bm, 0, -11.2, 4.6, 9.0, 5.0, 0.25)
-    for x in (-4.0, 4.0):
-        add_cyl(bm, x, -13.2, 0.5, 4.5, 0.12, seg=10)
-    # planters along the plinth
     for x in (-10.5, -6.5, 6.5, 10.5):
-        add_box(bm, x, -12.0, 0.95, 2.6, 1.6, 0.9)
-    for y in (-6.0, -1.0, 4.0, 9.0):
-        for x in (-12.0, 12.0):
-            add_box(bm, x, y, 0.95, 1.6, 2.6, 0.9)
-    for x in (-9.0, -3.0, 3.0, 9.0):
-        add_box(bm, x, 12.0, 0.95, 2.6, 1.6, 0.9)
+        add_box(bm, x, -12.6, 0.95, 2.6, 1.4, 0.9)
+    for y in (-4.0, 1.0, 6.0, 11.0):
+        for x in (-12.6, 12.6):
+            add_box(bm, x, y, 0.95, 1.4, 2.6, 0.9)
     obj_from('Podium', bm, stone, weld=False)
 
     bm = bmesh.new()
-    # light lines under the plinth steps and under the canopy edge
     add_ring(bm, rounded_rect(15.05, 15.05, 2.5, 6), rounded_rect(14.95, 14.95, 2.45, 6), 0.2, 0.25)
     add_ring(bm, rounded_rect(13.65, 13.65, 2.0, 6), rounded_rect(13.55, 13.55, 1.96, 6), 0.45, 0.5)
-    add_box(bm, 0, -13.68, 4.46, 9.0, 0.06, 0.04)
     obj_from('PodiumGlow', bm, glow, weld=False)
 
     bm = bmesh.new()
-    spots = [(-10.5, -12.0), (-6.5, -12.0), (6.5, -12.0), (10.5, -12.0)]
-    spots += [(x, y) for y in (-6.0, -1.0, 4.0, 9.0) for x in (-12.0, 12.0)]
-    spots += [(x, 12.0) for x in (-9.0, -3.0, 3.0, 9.0)]
+    spots = [(-10.5, -12.6), (-6.5, -12.6), (6.5, -12.6), (10.5, -12.6)]
+    spots += [(x, y) for y in (-4.0, 1.0, 6.0, 11.0) for x in (-12.6, 12.6)]
     for i, (x, y) in enumerate(spots):
         r = 0.85 + 0.25 * ((i * 37) % 5) / 4
-        add_cyl(bm, x, y, 1.4, 2.4, 0.1, seg=6)
-        add_sphere(bm, x, y, 2.4 + r * 0.8, r, sub=1)
+        add_cyl(bm, x, y, 1.4, 2.6, 0.1, seg=6)
+        add_sphere(bm, x, y, 2.6 + r * 0.8, r, sub=1)
     obj_from('Trees', bm, leaf, weld=False)
 
     export(os.path.join(OUT, 'tower.glb'),
-           ['Slab', 'Column', 'Glass', 'Frame', 'Crown', 'CrownGlow', 'Podium', 'PodiumGlow', 'Trees'])
+           ['SlabA', 'SlabB', 'GreenA', 'GreenB', 'SoffitA', 'SoffitB', 'Column', 'Glass', 'Frame',
+            'Crown', 'CrownGreen', 'CrownGlow', 'Base', 'BaseScreen', 'BaseGlass', 'BaseGreen',
+            'Podium', 'PodiumGlow', 'Trees'])
+
+
+# ---------------------------------------------------------------- podium screen texture
+
+def build_screen_texture():
+    """Perforated screen of the podium: diamond openings in a white panel (and a glow
+    version where only the openings are bright, for the lit interior at night)."""
+    for name, holes_bright in (('screen', False), ('screen-glow', True)):
+        reset()
+        scene = bpy.context.scene
+        scene.render.engine = 'CYCLES'
+        scene.cycles.samples = 4
+        scene.render.resolution_x = scene.render.resolution_y = 256
+        scene.render.image_settings.file_format = 'PNG'
+        scene.render.image_settings.color_mode = 'RGB'
+        scene.view_settings.view_transform = 'Standard'
+        me = bpy.data.meshes.new('p')
+        bm = bmesh.new()
+        bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=0.5)
+        uvl = bm.loops.layers.uv.new('UVMap')
+        for f in bm.faces:
+            for loop in f.loops:
+                loop[uvl].uv = (loop.vert.co.x + 0.5, loop.vert.co.y + 0.5)
+        bm.to_mesh(me)
+        bm.free()
+        m = bpy.data.materials.new('t')
+        m.use_nodes = True
+        nt = m.node_tree
+        nt.nodes.clear()
+        out = nt.nodes.new('ShaderNodeOutputMaterial')
+        em = nt.nodes.new('ShaderNodeEmission')
+        nt.links.new(em.outputs[0], out.inputs[0])
+        sep = nt.nodes.new('ShaderNodeSeparateXYZ')
+        nt.links.new(nt.nodes.new('ShaderNodeTexCoord').outputs['UV'], sep.inputs[0])
+
+        def math_node(op, a, b=None):
+            n = nt.nodes.new('ShaderNodeMath')
+            n.operation = op
+            for i, v in enumerate((a, b)):
+                if v is None:
+                    continue
+                if isinstance(v, (int, float)):
+                    n.inputs[i].default_value = v
+                else:
+                    nt.links.new(v, n.inputs[i])
+            return n.outputs[0]
+
+        cells = 6.0
+        diag = []
+        for sign in (1, -1):
+            s = math_node('ADD', sep.outputs['X'], math_node('MULTIPLY', sep.outputs['Y'], float(sign)))
+            f = math_node('FRACT', math_node('MULTIPLY', s, cells))
+            diag.append(math_node('ABSOLUTE', math_node('SUBTRACT', f, 0.5)))
+        a = math_node('LESS_THAN', diag[0], 0.36)
+        b = math_node('LESS_THAN', diag[1], 0.36)
+        hole = math_node('MULTIPLY', a, b)
+        val = hole if holes_bright else math_node('SUBTRACT', 1.0, math_node('MULTIPLY', hole, 0.92))
+        nt.links.new(val, em.inputs['Strength'])
+        em.inputs['Color'].default_value = (1, 1, 1, 1)
+        me.materials.append(m)
+        ob = bpy.data.objects.new('p', me)
+        scene.collection.objects.link(ob)
+        cam = bpy.data.cameras.new('c')
+        cam.type = 'ORTHO'
+        cam.ortho_scale = 1.0
+        co = bpy.data.objects.new('c', cam)
+        co.location = (0, 0, 2)
+        scene.collection.objects.link(co)
+        scene.camera = co
+        scene.world = bpy.data.worlds.new('w')
+        png = os.path.join(OUT, name + '.png')
+        scene.render.filepath = png
+        bpy.ops.render.render(write_still=True)
+        img = bpy.data.images.load(png)
+        scene.render.image_settings.file_format = 'WEBP'
+        scene.render.image_settings.quality = 85
+        img.save_render(os.path.join(OUT, name + '.webp'))
+        os.remove(png)
 
 
 # ---------------------------------------------------------------- night environment
@@ -405,5 +632,6 @@ def build_environment():
 
 if __name__ == '__main__':
     build_tower()
+    build_screen_texture()
     build_environment()
     print('done', sorted(os.listdir(OUT)))

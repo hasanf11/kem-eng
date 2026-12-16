@@ -178,7 +178,9 @@ Articles are written in the admin under Content › Insights (rich text, cover i
 
 Everything in `public/experience/` is made in Blender:
 
-- `scripts/blender/kem_assets.py`: the KEM tower (floors, glass, fins, crown, podium) and the night lighting.
+- `scripts/blender/kem_assets.py`: the KEM tower and the night lighting. The tower follows KEM's "Tower with
+  curved balconies" project: wavy white balconies with planters, a rounded glass nose, a perforated podium
+  screen (`screen.webp`, `screen-glow.webp`) and a roof garden with a pavilion.
 - `scripts/blender/kem_city.py`: the twelve city building types, cars and buses, pavements and road
   markings, street lights, traffic signals, trees, and the asphalt and paving textures.
 
