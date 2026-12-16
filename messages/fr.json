@@ -130,6 +130,13 @@
       "allBody": "Chaque système a son propre tracé : ils fonctionnent côte à côte sans se gêner.",
       "introTitle": "Mode rayons X : le bâtiment devient transparent",
       "introBody": "Murs et balcons s'effacent pour révéler, un par un, les 8 systèmes qui font vivre le bâtiment.",
+      "loading": {
+        "label": "Chargement de la ville en 3D",
+        "city": "Dessin de la ville",
+        "tower": "Élévation de la tour",
+        "systems": "Tracé des réseaux",
+        "lights": "Allumage des lumières"
+      },
       "systems": {
         "HV": {
           "title": "Climatisation (CVC)",

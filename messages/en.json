@@ -130,6 +130,13 @@
       "allBody": "Each system has its own route, so they all work side by side without getting in each other's way.",
       "introTitle": "X-ray on: the building turns see-through",
       "introBody": "The walls and balconies fade away so the 8 systems that run the building stand out, one at a time.",
+      "loading": {
+        "label": "Loading the 3D city",
+        "city": "Drawing the city",
+        "tower": "Raising the tower",
+        "systems": "Routing the systems",
+        "lights": "Switching on the lights"
+      },
       "systems": {
         "HV": {
           "title": "Air conditioning (HVAC)",

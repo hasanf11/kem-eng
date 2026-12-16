@@ -4,11 +4,12 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useLocale, useTranslations } from 'next-intl'
 import dynamic from 'next/dynamic'
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 import { scrollToY } from '@/components/providers/SmoothScroll'
 import { cn } from '@/lib/cn'
 import { disciplines } from '@/content/disciplines'
 import { tr } from '@/content/types'
+import { ExperienceLoader } from './ExperienceLoader'
 import { type ExperienceState, ExperienceContext } from './store'
 import { FLOORS } from './world'
 import { activeChapter, activeDiscipline, CLASH_FLOOR, type ChapterId, chapters, disciplineReveal, getPhases, SCROLL_LENGTH_VH, scrollFromStory, storyFromScroll } from './timeline'
@@ -44,6 +45,14 @@ export function HomeExperience({ fallback, finale }: Props) {
   const [lite, setLite] = useState(false)
   const [visible, setVisible] = useState(true)
   const [dpr, setDpr] = useState(1.5)
+  const [loadPct, setLoadPct] = useState(0)
+  const [loaded, setLoaded] = useState(false)
+  const onReady = useCallback(() => setLoaded(true), [])
+  // never keep the page waiting: show it anyway if loading stalls
+  useEffect(() => {
+    const id = window.setTimeout(() => setLoaded(true), 25000)
+    return () => window.clearTimeout(id)
+  }, [])
   const stateRef = useRef<ExperienceState>({ progress: 0, phases: getPhases(0), lite: false })
 
   useEffect(() => {
@@ -102,9 +111,10 @@ export function HomeExperience({ fallback, finale }: Props) {
 
   return (
     <section ref={section} aria-label={t('label')} data-theme="dark" className="relative bg-night text-paper" style={{ height: `${lite ? SCROLL_LENGTH_VH * 0.75 : SCROLL_LENGTH_VH}vh` }}>
+      <ExperienceLoader progress={loadPct} done={loaded} />
       <div className="sticky top-0 h-dvh w-full overflow-hidden">
         <ExperienceContext.Provider value={stateRef}>
-          {ready === 'webgl' && <ExperienceCanvas target={target} dpr={dpr} setDpr={setDpr} lite={lite} visible={visible} />}
+          {ready === 'webgl' && <ExperienceCanvas target={target} dpr={dpr} setDpr={setDpr} lite={lite} visible={visible} onProgress={setLoadPct} onReady={onReady} />}
         </ExperienceContext.Provider>
 
         {/* legibility gradients */}
