@@ -10,6 +10,7 @@ import { cn } from '@/lib/cn'
 import { disciplines } from '@/content/disciplines'
 import { tr } from '@/content/types'
 import { type ExperienceState, ExperienceContext } from './store'
+import { FLOORS } from './world'
 import { activeChapter, activeDiscipline, CLASH_FLOOR, type ChapterId, chapters, disciplineReveal, getPhases, SCROLL_LENGTH_VH, scrollFromStory, storyFromScroll } from './timeline'
 
 /** The 3D scene loads separately, so pages that only link here do not download it. */
@@ -54,7 +55,8 @@ export function HomeExperience({ fallback, finale }: Props) {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     stateRef.current.lite = isLite
     setLite(isLite)
-    setDpr(isLite ? 1 : Math.min(window.devicePixelRatio, 1.75))
+    // Phones render sharp too; the performance monitor steps down if a device struggles.
+    setDpr(Math.min(window.devicePixelRatio, isLite ? 1.5 : 1.75))
     setReady(ok && !reduced ? 'webgl' : 'none')
   }, [])
 
@@ -124,6 +126,10 @@ export function HomeExperience({ fallback, finale }: Props) {
                     c.id === 'final' && 'pointer-events-auto',
                   )}
                 >
+                  <p className="mb-2 flex items-center gap-2 text-[11px] font-semibold text-paper/70 max-sm:mb-1.5 max-sm:text-[10px]">
+                    <span className="rounded-full bg-teal px-2 py-0.5 font-mono text-on-teal">{String(chapters.indexOf(c) + 1).padStart(2, '0')}</span>
+                    {t('step', { n: chapters.indexOf(c) + 1, total: chapters.length })} · {t(`chapters.${c.id}.short`)}
+                  </p>
                   <p className="eyebrow max-sm:text-[10px]">{t(`chapters.${c.id}.eyebrow`)}</p>
                   {c.id === 'dusk' ? (
                     <h1 className="heading-xl mt-2 text-gradient max-sm:text-3xl sm:mt-4">{t(`chapters.${c.id}.title`)}</h1>
@@ -144,6 +150,47 @@ export function HomeExperience({ fallback, finale }: Props) {
             })}
           </div>
         </div>
+
+        {/* what is happening right now, with a live count */}
+        {(() => {
+          const built = Math.min(FLOORS, Math.floor(phases.build * FLOORS))
+          const closed = Math.min(FLOORS, Math.max(0, Math.floor(phases.facade * (FLOORS + 4))))
+          const live: Record<ChapterId, { text: string; value?: number }> = {
+            dusk: { text: t('live.dusk') },
+            night: { text: t('live.night', { pct: Math.round(phases.night * 100) }), value: phases.night },
+            build: { text: t('live.build', { n: built, total: FLOORS }), value: built / FLOORS },
+            facade: { text: t('live.facade', { n: closed, total: FLOORS }), value: closed / FLOORS },
+            xray: { text: t('live.xray') },
+            clash: { text: t('live.clash', { floor: CLASH_FLOOR + 1 }) },
+            final: { text: t('live.final'), value: 1 },
+          }
+          const now = live[chapter]
+          return (
+            <div
+              aria-live="polite"
+              className={cn(
+                'pointer-events-none absolute inset-x-0 top-[6.75rem] z-10 sm:top-28',
+                // the system and clash cards take this place on phones
+                (chapter === 'xray' || chapter === 'clash') && 'max-sm:hidden',
+              )}
+            >
+              <div className="container-kem flex justify-center sm:justify-start">
+                <div className="w-64 rounded-2xl border border-white/10 bg-night/75 px-3.5 py-2.5 backdrop-blur-md sm:w-72">
+                  <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-mist">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-teal-bright" />
+                    {t('live.title')}
+                  </p>
+                  <p className="mt-1 text-sm font-medium text-white">{now.text}</p>
+                  {now.value !== undefined && (
+                    <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/10">
+                      <div className="h-full rounded-full bg-teal-bright transition-[width] duration-300" style={{ width: `${Math.round(now.value * 100)}%` }} />
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          )
+        })()}
 
         {/* X-ray: the system being introduced, in plain words */}
         <div
@@ -260,8 +307,17 @@ export function HomeExperience({ fallback, finale }: Props) {
         <div className="absolute inset-x-0 bottom-0 z-10">
           {/* Leaves room for the assistant button in the corner when it is shown. */}
           <div className="container-kem flex items-center justify-between gap-4 pb-6 [[data-assistant]_&]:pe-36 sm:[[data-assistant]_&]:pe-40">
-            <div className="h-px flex-1 bg-white/10">
+            <div className="relative h-px flex-1 bg-white/10">
               <div className="h-px bg-teal-bright transition-[width] duration-150" style={{ width: `${scrolled * 100}%` }} />
+              {/* one mark where each step starts */}
+              {chapters.slice(1).map((c) => (
+                <span
+                  key={c.id}
+                  aria-hidden="true"
+                  className={cn('absolute -top-[3px] h-[7px] w-[7px] -translate-x-1/2 rounded-full border rtl:translate-x-1/2', scrolled >= scrollFromStory(c.start) ? 'border-teal-bright bg-teal-bright' : 'border-white/30 bg-night')}
+                  style={{ insetInlineStart: `${scrollFromStory(c.start) * 100}%` }}
+                />
+              ))}
             </div>
             <button type="button" onClick={() => goTo('skip')} className="rounded-full border border-white/15 px-4 py-2 text-xs font-semibold text-mist transition hover:border-teal-bright hover:text-white">
               {t('skip')}

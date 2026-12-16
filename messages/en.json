@@ -161,6 +161,24 @@
           "title": "One model for everything",
           "body": "All the systems are drawn together in a single 3D model (BIM), so they can be checked and approved before anything is built."
         }
+      },
+      "step": "Step {n} of {total}",
+      "live": {
+        "title": "What you are seeing",
+        "dusk": "Sunset over the city",
+        "night": "City lights on: {pct}%",
+        "build": "Floor {n} of {total} in place",
+        "facade": "Glass closed on {n} of {total} floors",
+        "xray": "X-ray view: the walls turn see-through",
+        "clash": "Checking level {floor} for clashes",
+        "final": "Finished: all 8 systems running"
+      },
+      "labels": {
+        "street": "Street lighting",
+        "crane": "The crane lifts the next floor",
+        "floor": "Floor {n}",
+        "glass": "Glass façade closing",
+        "building": "Your building"
       }
     },
     "ctaExplore": "See what KEM does",

@@ -161,6 +161,24 @@
           "title": "Une seule maquette pour tout",
           "body": "Tous les systèmes sont dessinés ensemble dans une seule maquette 3D (BIM), pour être vérifiés et validés avant toute construction."
         }
+      },
+      "step": "Étape {n} sur {total}",
+      "live": {
+        "title": "Ce que vous voyez",
+        "dusk": "Coucher de soleil sur la ville",
+        "night": "Éclairage de la ville : {pct} %",
+        "build": "{n} étages sur {total} posés",
+        "facade": "Vitrage posé sur {n} étages sur {total}",
+        "xray": "Vue rayons X : les murs deviennent transparents",
+        "clash": "Recherche de conflits au niveau {floor}",
+        "final": "Terminé : les 8 systèmes fonctionnent"
+      },
+      "labels": {
+        "street": "Éclairage public",
+        "crane": "La grue lève l’étage suivant",
+        "floor": "Étage {n}",
+        "glass": "La façade vitrée se ferme",
+        "building": "Votre bâtiment"
       }
     },
     "ctaExplore": "Découvrir ce que fait KEM",

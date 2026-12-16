@@ -39,7 +39,7 @@ export default function ExperienceCanvas({ target, dpr, setDpr, lite, visible }:
     >
       <PerformanceMonitor
         onDecline={() => setDpr((d) => Math.max(0.75, d - 0.25))}
-        onIncline={() => setDpr((d) => Math.min(lite ? 1.25 : 1.75, d + 0.25))}
+        onIncline={() => setDpr((d) => Math.min(lite ? 1.75 : 2, d + 0.25))}
       />
       <Suspense fallback={null}>
         <ProgressDriver target={target} />

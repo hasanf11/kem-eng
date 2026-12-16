@@ -83,26 +83,27 @@ export function skyMaterial(u: SharedUniforms) {
   })
 }
 
-/** City blocks with procedural windows that switch on as night falls. */
-export function buildingMaterial(u: SharedUniforms) {
+/**
+ * City buildings modelled in Blender. The first UV set carries the façade layout:
+ * u counts window bays across a face, v holds the façade zone (stored as 1 - zone).
+ * Zones: 0 wall, 1 office glazing, 2 flats, 3 shopfront, 5 balcony doors, 6 light line, 7 metal.
+ */
+export function cityMaterial(u: SharedUniforms) {
   return new THREE.ShaderMaterial({
     uniforms: { ...u },
     vertexShader: /* glsl */ `
       varying vec3 vWorld;
       varying vec3 vNormal;
       varying float vViewDepth;
+      varying vec2 vFacade;
       flat varying float vSeed;
-      varying vec2 vCenter;
-      varying vec3 vLocal;
-      varying vec3 vSize;
+      flat varying float vZone;
       void main() {
         vec4 world = modelMatrix * instanceMatrix * vec4(position, 1.0);
-        vCenter = (modelMatrix * vec4(instanceMatrix[3].xyz, 1.0)).xz;
-        vSize = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz));
-        // metres from the building's lower corner, so windows line up with its edges
-        vLocal = (position + 0.5) * vSize;
         vWorld = world.xyz;
         vNormal = normalize(mat3(modelMatrix * instanceMatrix) * normal);
+        vFacade = vec2(uv.x, position.y);
+        vZone = floor(1.0 - uv.y + 0.5);
         vSeed = fract(sin(dot(instanceMatrix[3].xz, vec2(12.9898, 78.233))) * 43758.5453);
         vec4 mv = viewMatrix * world;
         vViewDepth = -mv.z;
@@ -118,72 +119,131 @@ export function buildingMaterial(u: SharedUniforms) {
       varying vec3 vWorld;
       varying vec3 vNormal;
       varying float vViewDepth;
+      varying vec2 vFacade;
       flat varying float vSeed;
-      varying vec2 vCenter;
-      varying vec3 vLocal;
-      varying vec3 vSize;
+      flat varying float vZone;
       ${hash}
+      ${envChunk}
+
+      vec3 palette(float s) {
+        if (s < 0.2) return vec3(0.34, 0.3, 0.24);   // limestone
+        if (s < 0.4) return vec3(0.42, 0.42, 0.4);   // white render
+        if (s < 0.58) return vec3(0.2, 0.2, 0.21);   // concrete
+        if (s < 0.72) return vec3(0.27, 0.16, 0.11); // terracotta
+        if (s < 0.86) return vec3(0.075, 0.08, 0.09); // dark cladding
+        return vec3(0.33, 0.29, 0.23);               // sandstone
+      }
+
+      // Anti-aliased box: 1 inside lo..hi, softened by one pixel.
+      float boxMask(vec2 f, vec2 lo, vec2 hi, vec2 aa) {
+        vec2 inside = smoothstep(lo - aa, lo + aa, f) - smoothstep(hi - aa, hi + aa, f);
+        return clamp(inside.x * inside.y, 0.0, 1.0);
+      }
+
       void main() {
         vec3 n = normalize(vNormal);
-        vec3 sunDir = normalize(vec3(-1.0, 0.35, -0.35));
-        float diff = max(dot(n, sunDir), 0.0);
-        vec3 base = mix(vec3(0.03, 0.034, 0.045), vec3(0.012, 0.015, 0.022), vSeed);
-        vec3 sunCol = mix(vec3(1.0, 0.45, 0.2), vec3(0.03, 0.05, 0.1), uNight);
-        vec3 col = base * (0.35 + diff * 1.4 * sunCol);
-        col += base * vec3(0.3, 0.32, 0.5) * (0.4 + 0.6 * n.y) * (1.0 - 0.7 * uNight);
+        vec3 V = normalize(cameraPosition - vWorld);
+        int zone = int(vZone + 0.5);
+        bool wall = abs(n.y) < 0.5;
 
-        if (abs(n.y) < 0.5) {
-          bool xFace = abs(n.x) > 0.5;
-          float along = xFace ? vLocal.z : vLocal.x;
-          float faceW = xFace ? vSize.z : vSize.x;
-          float cols = max(1.0, floor(faceW / 2.6));
-          float floors = max(1.0, floor(vSize.y / 3.2));
-          vec2 g = vec2(along / faceW * cols, vLocal.y / 3.2);
+        vec3 albedo = palette(vSeed);
+        if (!wall) albedo = vec3(0.085, 0.085, 0.09);
+        if (zone == 7) albedo = vec3(0.06, 0.065, 0.07);
+
+        // dusk sun, sky light, moonlight and the warm glow of the street lamps from below
+        vec3 sunDir = normalize(vec3(-1.0, 0.35, -0.35));
+        vec3 moonDir = normalize(vec3(-0.55, 0.42, -0.72));
+        vec3 sunCol = vec3(1.0, 0.5, 0.25) * 1.5 * (1.0 - uNight);
+        vec3 amb = mix(vec3(0.22, 0.2, 0.28), vec3(0.03, 0.04, 0.065), uNight) * (0.65 + 0.35 * n.y);
+        vec3 light = sunCol * max(dot(n, sunDir), 0.0) + amb + vec3(0.05, 0.07, 0.11) * max(dot(n, moonDir), 0.0) * uNight;
+        light += vec3(1.0, 0.62, 0.32) * exp(-max(vWorld.y, 0.0) / 5.0) * 0.35 * uNight * (wall ? 1.0 : 0.2);
+        vec3 col = albedo * light;
+        // contact shadow at the foot of each building
+        col *= 0.55 + 0.45 * smoothstep(0.0, 2.5, vWorld.y);
+
+        if (zone == 7) {
+          // metal fins and rails pick up the sky
+          vec3 r = reflect(-V, n);
+          col += envSample(r) * 0.06 * uNight + vec3(0.12, 0.07, 0.04) * (1.0 - uNight) * 0.1;
+        }
+
+        float u = vFacade.x;
+        float y = vFacade.y;
+        if (wall && (zone == 1 || zone == 2 || zone == 3 || zone == 5)) {
+          float fh = zone == 1 ? 3.6 : 3.2;
+          vec2 g = zone == 3 ? vec2(u, y / 4.5) : vec2(u, (y - 4.5) / fh);
+          vec2 lo = vec2(0.28, 0.27);
+          vec2 hi = vec2(0.72, 0.8);
+          if (zone == 1) { lo = vec2(0.035, 0.3); hi = vec2(0.965, 0.97); }
+          if (zone == 5) { lo = vec2(0.14, 0.02); hi = vec2(0.86, 0.8); }
+          if (zone == 3) { lo = vec2(0.05, 0.08); hi = vec2(0.95, 0.8); }
           vec2 cell = floor(g);
           vec2 f = fract(g);
-          // Anti-aliased window: edges are softened by the size of one pixel.
           vec2 aa = max(fwidth(g), vec2(0.0001));
-          vec2 lo = vec2(0.2, 0.3);
-          vec2 hi = vec2(0.8, 0.8);
-          vec2 inside = smoothstep(lo - aa, lo + aa, f) - smoothstep(hi - aa, hi + aa, f);
-          float win = clamp(inside.x * inside.y, 0.0, 1.0);
-          // No windows on the shop floor or the roof parapet.
-          float band = step(1.0, cell.y) * step(cell.y, floors - 1.0);
-          // Far away, a window is smaller than a pixel: show its average glow instead of noise.
-          float detail = 1.0 - smoothstep(0.2, 0.5, max(aa.x, aa.y));
+          float win = boxMask(f, lo, hi, aa);
           float cover = (hi.x - lo.x) * (hi.y - lo.y);
-          float face = xFace ? sign(n.x) * 3.0 : sign(n.z) * 7.0;
-          float r = hash(cell + vec2(vSeed * 91.0 + face, face));
-          float share = mix(0.06, 0.42, uNight);
-          // Each window fades in as night falls, instead of switching abruptly.
-          float litNear = smoothstep(r - 0.025, r + 0.025, share);
-          vec3 warm = vec3(1.0, 0.62, 0.3);
-          vec3 cool = vec3(0.55, 0.75, 1.0);
-          vec3 tint = mix(warm, cool, step(0.78, hash(cell * 1.7 + vec2(3.0 + face, vSeed * 13.0))));
-          float level = 0.35 + 0.65 * fract(r * 13.7);
-          vec3 glowNear = win * litNear * tint * level;
-          vec3 glowFar = cover * share * mix(warm, cool, 0.22) * 0.675;
-          vec3 glow = mix(glowFar, glowNear, detail) * band;
-          float pane = mix(cover, win, detail) * band;
-          vec3 nightPane = vec3(0.008, 0.01, 0.016) + sunCol * 0.03;
-          col = mix(col, nightPane, pane * 0.7);
-          col += glow * (0.18 + 0.9 * uNight);
-          // ground floor shop glow
-          col += vec3(1.0, 0.6, 0.3) * smoothstep(4.0, 0.0, vWorld.y) * 0.12 * uNight;
-        } else {
-          // roofs, with a softly pulsing aircraft warning light on the tallest
-          col *= 0.6;
-          float pulse = pow(0.5 + 0.5 * sin(uTime * 1.6 + vSeed * 20.0), 3.0);
-          float beacon = step(0.93, vSeed) * pulse * smoothstep(0.9, 0.3, length(vWorld.xz - vCenter));
-          col += vec3(3.0, 0.1, 0.05) * beacon * uNight * step(0.5, n.y);
+          // Far away, a window is smaller than a pixel: use its average instead of noise.
+          float detail = 1.0 - smoothstep(0.25, 0.6, max(aa.x, aa.y));
+          float pane = mix(cover, win, detail);
+          if (zone != 3 && g.y < 0.0) pane = 0.0;
+
+          // glass: dark tint with the sky reflected, stronger at grazing angles
+          float ndv = max(dot(n, V), 0.0);
+          float fres = 0.06 + 0.94 * pow(1.0 - ndv, 4.0);
+          vec3 r = reflect(-V, n);
+          vec3 skyDusk = mix(vec3(0.7, 0.3, 0.12), vec3(0.05, 0.04, 0.09), smoothstep(-0.1, 0.5, r.y));
+          vec3 refl = mix(skyDusk, envSample(r) * 1.1, uNight);
+          vec3 glass = vec3(0.006, 0.01, 0.015) + refl * fres;
+
+          // lights behind the glass
+          float face = dot(n, vec3(3.0, 0.0, 7.0));
+          float rr = hash(cell + vec2(vSeed * 91.0 + face, face * 1.3));
+          float share = zone == 3 ? mix(0.15, 0.9, uNight) : mix(0.05, zone == 1 ? 0.5 : 0.42, uNight);
+          float on = smoothstep(rr - 0.025, rr + 0.025, share);
+          vec3 warm = vec3(1.0, 0.64, 0.34);
+          vec3 cool = vec3(0.7, 0.85, 1.0);
+          vec3 tone = zone == 1 ? mix(cool, warm, step(0.75, fract(rr * 9.1))) : mix(warm, cool, step(0.82, fract(rr * 9.1)));
+          float level = 0.35 + 0.65 * fract(rr * 13.7);
+          if (zone == 3) level = 1.1;
+          // rooms have depth: brighter toward the ceiling, with a light line in offices
+          float room = 0.45 + 0.55 * smoothstep(lo.y, hi.y, f.y);
+          if (zone == 1) room += 1.4 * smoothstep(0.86, 0.9, f.y) * (1.0 - smoothstep(0.92, 0.95, f.y));
+          vec3 glowNear = tone * on * level * room;
+          // inside each window: curtains half drawn in some flats, blinds in some offices
+          float lx = (f.x - lo.x) / (hi.x - lo.x);
+          float ly = (f.y - lo.y) / (hi.y - lo.y);
+          if (zone == 2 || zone == 5) {
+            float curtain = step(fract(rr * 3.7), 0.45);
+            glowNear *= mix(1.0, 0.35, curtain * smoothstep(0.22, 0.3, abs(lx - 0.5)));
+          }
+          if (zone == 1) {
+            float blinds = step(fract(rr * 5.3), 0.3);
+            glowNear *= mix(1.0, 0.65 + 0.35 * step(0.5, fract(ly * 12.0)), blinds * detail);
+          }
+          vec3 glowFar = mix(warm, cool, zone == 1 ? 0.5 : 0.2) * share * 0.65;
+          vec3 glow = mix(glowFar, glowNear, detail) * (0.2 + 0.95 * uNight);
+
+          // window frames: a centre mullion in flats and doors, a transom in offices
+          float mid = (lo.x + hi.x) * 0.5;
+          float frameLine = 0.0;
+          if (zone == 2 || zone == 5) frameLine = 1.0 - smoothstep(0.012, 0.012 + aa.x, abs(f.x - mid));
+          if (zone == 1) frameLine = 1.0 - smoothstep(0.01, 0.01 + aa.y, abs(f.y - 0.62));
+          pane *= 1.0 - frameLine * detail * 0.85;
+
+          col = mix(col, glass, pane * 0.92) + glow * pane;
         }
-        // cool moonlight on the faces turned toward the moon, darker toward the street
-        vec3 moonDir = normalize(vec3(-0.55, 0.42, -0.72));
-        col += vec3(0.02, 0.03, 0.05) * max(dot(n, moonDir), 0.0) * uNight;
-        col *= 0.45 + 0.55 * smoothstep(0.0, 18.0, vWorld.y);
-        // a thin light line around the top of the tallest towers
-        float crownLine = step(36.0, vSize.y) * step(abs(n.y), 0.5) * smoothstep(0.7, 0.2, abs(vLocal.y - vSize.y + 0.9));
-        col += mix(vec3(0.4, 0.75, 1.0), vec3(1.0, 0.75, 0.45), step(0.5, fract(vSeed * 7.0))) * crownLine * uNight * 1.6;
+
+        if (zone == 6) {
+          vec3 accent = vSeed < 0.33 ? vec3(0.35, 0.8, 1.0) : vSeed < 0.66 ? vec3(1.0, 0.78, 0.5) : vec3(0.9, 0.95, 1.0);
+          col = accent * (0.12 + 1.15 * uNight);
+        }
+
+        // aircraft warning light on the tallest masts
+        if (zone == 7 && y > 95.0) {
+          float pulse = pow(0.5 + 0.5 * sin(uTime * 1.6 + vSeed * 20.0), 3.0);
+          col += vec3(3.0, 0.1, 0.05) * pulse * uNight;
+        }
+
         col *= 1.0 - 0.7 * uFocus;
         ${fogChunk}
         gl_FragColor = vec4(col, 1.0);

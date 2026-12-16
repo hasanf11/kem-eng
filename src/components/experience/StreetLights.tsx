@@ -3,12 +3,11 @@
 import { useFrame } from '@react-three/fiber'
 import { useLayoutEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
+import { useCityModel } from './cityModel'
 import type { SharedUniforms } from './materials'
-import { CITY_EXTENT, STREET, streetLines } from './world'
+import { lampPoints } from './Streets'
 
-const SPACING = 16
-
-/** Street lights along every street; they warm up as the night falls. */
+/** Street lights (modelled in Blender) along every street; they warm up as the night falls. */
 export function StreetLights({ uniforms, reach }: { uniforms: SharedUniforms; reach: number }) {
   const poles = useRef<THREE.InstancedMesh>(null)
   const heads = useRef<THREE.InstancedMesh>(null)
@@ -16,29 +15,24 @@ export function StreetLights({ uniforms, reach }: { uniforms: SharedUniforms; re
   const headMat = useRef<THREE.MeshBasicMaterial>(null)
   const poolMat = useRef<THREE.MeshBasicMaterial>(null)
 
-  const points = useMemo(() => {
-    const pts: [number, number][] = []
-    const lim = CITY_EXTENT * reach
-    for (const line of streetLines) {
-      if (Math.abs(line) > lim) continue
-      for (let s = -lim; s < lim; s += SPACING) {
-        pts.push([s, line - STREET / 2 - 0.6])
-        pts.push([line + STREET / 2 + 0.6, s + SPACING / 2])
-      }
-    }
-    return pts
-  }, [reach])
+  const nodes = useCityModel()
+  const points = useMemo(() => lampPoints(reach), [reach])
 
   useLayoutEffect(() => {
     const m = new THREE.Matrix4()
     const q = new THREE.Quaternion()
     const poolQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0))
-    points.forEach(([x, z], i) => {
-      m.compose(new THREE.Vector3(x, 3, z), q, new THREE.Vector3(1, 1, 1))
+    const up = new THREE.Vector3(0, 1, 0)
+    const one = new THREE.Vector3(1, 1, 1)
+    points.forEach((pt, i) => {
+      q.setFromAxisAngle(up, pt.yaw)
+      m.compose(new THREE.Vector3(pt.x, 0.16, pt.z), q, one)
       poles.current?.setMatrixAt(i, m)
-      m.compose(new THREE.Vector3(x, 6.1, z), q, new THREE.Vector3(1, 1, 1))
       heads.current?.setMatrixAt(i, m)
-      m.compose(new THREE.Vector3(x, 0.04, z), poolQ, new THREE.Vector3(1, 1, 1))
+      // the light falls under the lamp head, 2.5 m out over the road
+      const ox = Math.sin(pt.yaw) * 2.55
+      const oz = Math.cos(pt.yaw) * 2.55
+      m.compose(new THREE.Vector3(pt.x + ox, 0.18, pt.z + oz), poolQ, new THREE.Vector3(1, 1, 1))
       pools.current?.setMatrixAt(i, m)
     })
     for (const r of [poles, heads, pools]) if (r.current) r.current.instanceMatrix.needsUpdate = true
@@ -65,16 +59,14 @@ export function StreetLights({ uniforms, reach }: { uniforms: SharedUniforms; re
 
   return (
     <group>
-      <instancedMesh ref={poles} args={[undefined, undefined, points.length]} frustumCulled={false}>
-        <cylinderGeometry args={[0.08, 0.12, 6, 5]} />
-        <meshStandardMaterial color="#20262e" />
+      <instancedMesh ref={poles} args={[nodes.StreetPole.geometry, undefined, points.length]} frustumCulled={false}>
+        <meshStandardMaterial color="#1c1f23" metalness={0.6} roughness={0.45} />
       </instancedMesh>
-      <instancedMesh ref={heads} args={[undefined, undefined, points.length]} frustumCulled={false}>
-        <sphereGeometry args={[0.28, 8, 6]} />
+      <instancedMesh ref={heads} args={[nodes.StreetLamp.geometry, undefined, points.length]} frustumCulled={false}>
         <meshBasicMaterial ref={headMat} toneMapped={false} />
       </instancedMesh>
       <instancedMesh ref={pools} args={[undefined, undefined, points.length]} frustumCulled={false}>
-        <circleGeometry args={[5, 20]} />
+        <circleGeometry args={[6.5, 24]} />
         <meshBasicMaterial
           ref={poolMat}
           map={poolTexture}

@@ -176,14 +176,22 @@ Articles are written in the admin under Content › Insights (rich text, cover i
 
 ## Home 3D scene models
 
-The tower floors, façade fins, crown, podium, rooftop plant and the night lighting
-(`public/experience/`) are made in Blender by `scripts/blender/kem_assets.py`.
-To change them, edit the script and run it with Blender's Python module:
+Everything in `public/experience/` is made in Blender:
+
+- `scripts/blender/kem_assets.py`: the KEM tower (floors, glass, fins, crown, podium) and the night lighting.
+- `scripts/blender/kem_city.py`: the twelve city building types, cars and buses, pavements and road
+  markings, street lights, traffic signals, trees, and the asphalt and paving textures.
+
+To change them, edit a script and run it with Blender's Python module:
 
 ```bash
 python3.13 -m venv .blender && .blender/bin/pip install bpy
 .blender/bin/python scripts/blender/kem_assets.py -- public/experience
+.blender/bin/python scripts/blender/kem_city.py -- public/experience
 ```
+
+Building windows are not modelled one by one: each façade face carries its window layout in its UV
+coordinates (bays across, façade type), and the site draws and lights the windows from that.
 
 The files are plain glTF and HDR, so the site needs no extra decoders.
 

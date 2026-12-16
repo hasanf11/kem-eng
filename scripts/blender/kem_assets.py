@@ -6,7 +6,6 @@ footprint is modelled in X/Y and height in Z. Blender -Y becomes three +Z
 
 Outputs (argv[1] = output dir):
   tower.glb    Slab, Column, Glass, Frame, Crown, CrownGlow, Podium, PodiumGlow, Trees
-  roofkit.glb  Roof0, Roof1, Roof2 (rooftop plant for the city blocks)
   night.hdr    equirectangular night environment for reflections
 """
 
@@ -276,41 +275,6 @@ def build_tower():
            ['Slab', 'Column', 'Glass', 'Frame', 'Crown', 'CrownGlow', 'Podium', 'PodiumGlow', 'Trees'])
 
 
-# ---------------------------------------------------------------- rooftop plant
-
-def build_roofkit():
-    reset()
-    metal = material('Plant', (0.2, 0.21, 0.23), 0.6, 0.5)
-
-    # Roof0: chillers and a duct run
-    bm = bmesh.new()
-    add_box(bm, -1.2, 0.8, 0.55, 2.4, 1.4, 1.1)
-    add_box(bm, 1.4, 0.8, 0.55, 2.0, 1.4, 1.1)
-    for x in (-1.8, -0.6, 1.0, 1.8):
-        add_cyl(bm, x, 0.8, 1.1, 1.3, 0.35, seg=10)
-    add_box(bm, 0, -1.0, 0.3, 4.5, 0.5, 0.6)
-    add_box(bm, 2.0, -1.8, 0.9, 1.0, 1.0, 1.8)
-    obj_from('Roof0', bm, metal, weld=False)
-
-    # Roof1: water tanks on a frame
-    bm = bmesh.new()
-    add_box(bm, 0, 0, 0.3, 4.0, 2.2, 0.6)
-    for x in (-1.1, 1.1):
-        add_cyl(bm, x, 0, 0.6, 2.4, 0.85, seg=14)
-    add_box(bm, -2.0, 1.8, 1.2, 1.4, 1.4, 2.4)
-    obj_from('Roof1', bm, metal, weld=False)
-
-    # Roof2: lift overrun with an antenna mast
-    bm = bmesh.new()
-    add_box(bm, 0, 0, 1.3, 2.8, 2.4, 2.6)
-    add_cyl(bm, 0.6, 0.4, 2.6, 9.0, 0.08, seg=6)
-    add_cyl(bm, -0.7, -0.5, 2.6, 5.5, 0.05, seg=6)
-    add_box(bm, 2.2, -0.8, 0.4, 1.4, 1.4, 0.8)
-    obj_from('Roof2', bm, metal, weld=False)
-
-    export(os.path.join(OUT, 'roofkit.glb'), ['Roof0', 'Roof1', 'Roof2'])
-
-
 # ---------------------------------------------------------------- night environment
 
 def emissive(name, color, strength):
@@ -441,6 +405,5 @@ def build_environment():
 
 if __name__ == '__main__':
     build_tower()
-    build_roofkit()
     build_environment()
     print('done', sorted(os.listdir(OUT)))

@@ -1,15 +1,17 @@
 'use client'
 
 import { useFrame, useLoader, useThree } from '@react-three/fiber'
-import { Bloom, EffectComposer, Noise, ToneMapping, Vignette } from '@react-three/postprocessing'
+import { Bloom, EffectComposer, Noise, SMAA, ToneMapping, Vignette } from '@react-three/postprocessing'
 import { BlendFunction, ToneMappingMode } from 'postprocessing'
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js'
+import { Annotations } from './Annotations'
 import { City } from './City'
 import { createSharedUniforms, skyMaterial } from './materials'
 import { useExperience } from './store'
 import { StreetLights } from './StreetLights'
+import { Streets } from './Streets'
 import { sampleCamera } from './timeline'
 import { Clash } from './Clash'
 import { Systems } from './Systems'
@@ -121,14 +123,24 @@ export function Scene() {
     <>
       <CameraRig />
       <Atmosphere uniforms={uniforms} />
-      <City uniforms={uniforms} density={lite ? 0.55 : 0.85} />
-      <StreetLights uniforms={uniforms} reach={lite ? 0.45 : 0.75} />
-      <Traffic uniforms={uniforms} count={lite ? 60 : 180} />
+      <Streets uniforms={uniforms} reach={lite ? 0.5 : 0.7} />
+      <City uniforms={uniforms} density={lite ? 0.7 : 0.85} />
+      <StreetLights uniforms={uniforms} reach={lite ? 0.55 : 0.75} />
+      <Traffic uniforms={uniforms} count={lite ? 110 : 180} />
       <Tower uniforms={uniforms} towerUniforms={towerUniforms} />
       <Crane />
       <Systems />
       <Clash />
-      {!lite && (
+      <Annotations />
+      {/* Phones get the same glow, colour grading and vignette, with a cheaper edge smoothing. */}
+      {lite ? (
+        <EffectComposer multisampling={0}>
+          <SMAA />
+          <Bloom mipmapBlur intensity={1.05} luminanceThreshold={0.8} luminanceSmoothing={0.25} radius={0.7} levels={6} />
+          <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
+          <Vignette eskil={false} offset={0.22} darkness={0.7} />
+        </EffectComposer>
+      ) : (
         <EffectComposer multisampling={4}>
           <Bloom mipmapBlur intensity={1.05} luminanceThreshold={0.8} luminanceSmoothing={0.25} radius={0.75} />
           <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
