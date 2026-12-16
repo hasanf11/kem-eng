@@ -4,8 +4,8 @@ import { useTexture } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { useLayoutEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
-import { useCityModel } from './cityModel'
-import type { SharedUniforms } from './materials'
+import { useCityModel, useLeaves } from './cityModel'
+import { foliageMaterial, type SharedUniforms } from './materials'
 import { BLOCK, GRID, rng, streetLines } from './world'
 
 const TEXTURES = { map: '/experience/asphalt.webp', roughnessMap: '/experience/asphalt-rough.webp', paving: '/experience/paving.webp' }
@@ -25,6 +25,13 @@ export function lampPoints(reach: number) {
   return pts
 }
 
+/** Street trees from leaf cards: a broad shade tree, an olive and a date palm. */
+const TREE_TYPES = [
+  { trunk: 'TreeBroadTrunk', leaves: 'TreeBroadLeaves' },
+  { trunk: 'TreeOliveTrunk', leaves: 'TreeOliveLeaves' },
+  { trunk: 'PalmTrunk', leaves: 'PalmLeaves' },
+] as const
+
 const tiles = (() => {
   const out: { x: number; z: number }[] = []
   for (let bx = -GRID; bx < GRID; bx++) for (let bz = -GRID; bz < GRID; bz++) out.push({ x: bx * BLOCK, z: bz * BLOCK })
@@ -37,8 +44,10 @@ export function Streets({ uniforms, reach }: { uniforms: SharedUniforms; reach: 
   const tex = useTexture(TEXTURES)
   const pavement = useRef<THREE.InstancedMesh>(null)
   const markings = useRef<THREE.InstancedMesh>(null)
-  const trunks = useRef<THREE.InstancedMesh>(null)
-  const crowns = useRef<THREE.InstancedMesh>(null)
+  const trunks = useRef<(THREE.InstancedMesh | null)[]>([])
+  const crowns = useRef<(THREE.InstancedMesh | null)[]>([])
+  const leaves = useLeaves()
+  const leafMaterial = useMemo(() => foliageMaterial(uniforms, leaves, true), [uniforms, leaves])
   const signals = useRef<THREE.InstancedMesh>(null)
   const signalLamps = useRef<THREE.InstancedMesh>(null)
 
@@ -61,7 +70,7 @@ export function Streets({ uniforms, reach }: { uniforms: SharedUniforms; reach: 
     const rand = rng(5)
     const lamps = lampPoints(reach)
     const lim = GRID * BLOCK * reach
-    const out: { x: number; z: number; s: number; r: number }[] = []
+    const out: { x: number; z: number; s: number; r: number; type: number }[] = []
     for (const t of tiles) {
       if (Math.abs(t.x) > lim || Math.abs(t.z) > lim) continue
       if (t.x === 0 && t.z === 0) continue // the tower podium
@@ -69,15 +78,21 @@ export function Streets({ uniforms, reach }: { uniforms: SharedUniforms; reach: 
       const spots: [number, number][] = []
       for (let s = -10.5; s <= 10.5; s += 7) spots.push([s, 13.7], [s, -13.7], [13.7, s], [-13.7, s])
       if (plaza) for (const a of [-7, 0, 7]) for (const b of [-7, 7]) spots.push([a, b])
+      // each street side keeps one kind of tree; palms line the square
+      const kinds = [0, 1, 2, 0].map(() => (rand() < 0.5 ? 0 : rand() < 0.55 ? 1 : 2))
       for (const [dx, dz] of spots) {
         const x = t.x + dx
         const z = t.z + dz
         if (lamps.some((l) => Math.hypot(l.x - x, l.z - z) < 3)) continue
-        out.push({ x, z, s: 0.8 + rand() * 0.45, r: rand() * Math.PI * 2 })
+        const side = Math.abs(dx) > 13 ? (dx > 0 ? 0 : 1) : Math.abs(dz) > 13 ? (dz > 0 ? 2 : 3) : -1
+        const type = side < 0 ? 2 : kinds[side]
+        out.push({ x, z, s: (type === 2 ? 0.9 : 0.8) + rand() * 0.35, r: rand() * Math.PI * 2, type })
       }
     }
     return out
   }, [reach])
+
+  const treesByType = useMemo(() => TREE_TYPES.map((_, k) => trees.filter((t) => t.type === k)), [trees])
 
   const signalSpots = useMemo(() => {
     const lim = GRID * BLOCK * reach
@@ -109,18 +124,21 @@ export function Streets({ uniforms, reach }: { uniforms: SharedUniforms; reach: 
       pavement.current?.setMatrixAt(i, m)
       markings.current?.setMatrixAt(i, m)
     })
-    trees.forEach((t, i) => {
-      m.compose(new THREE.Vector3(t.x, 0.16, t.z), q.setFromAxisAngle(up, t.r), new THREE.Vector3(t.s, t.s, t.s))
-      trunks.current?.setMatrixAt(i, m)
-      crowns.current?.setMatrixAt(i, m)
+    TREE_TYPES.forEach((_, k) => {
+      treesByType[k].forEach((t, i) => {
+        m.compose(new THREE.Vector3(t.x, 0.16, t.z), q.setFromAxisAngle(up, t.r), new THREE.Vector3(t.s, t.s, t.s))
+        trunks.current[k]?.setMatrixAt(i, m)
+        crowns.current[k]?.setMatrixAt(i, m)
+      })
     })
     signalSpots.forEach((s, i) => {
       m.compose(new THREE.Vector3(s.x, 0.16, s.z), q.setFromAxisAngle(up, s.yaw), one)
       signals.current?.setMatrixAt(i, m)
       signalLamps.current?.setMatrixAt(i, m)
     })
-    for (const r of [pavement, markings, trunks, crowns, signals, signalLamps]) if (r.current) r.current.instanceMatrix.needsUpdate = true
-  }, [trees, signalSpots])
+    for (const r of [pavement, markings, signals, signalLamps]) if (r.current) r.current.instanceMatrix.needsUpdate = true
+    for (const mesh of [...trunks.current, ...crowns.current]) if (mesh) mesh.instanceMatrix.needsUpdate = true
+  }, [treesByType, signalSpots])
 
   // Signals cycle green, amber, red; the two directions of a crossing take turns.
   const lampColor = useMemo(() => new THREE.Color(), [])
@@ -154,13 +172,31 @@ export function Streets({ uniforms, reach }: { uniforms: SharedUniforms; reach: 
       <instancedMesh ref={markings} args={[nodes.Markings.geometry, undefined, tiles.length]} frustumCulled={false}>
         <meshStandardMaterial color="#c9ccce" emissive="#202225" roughness={0.55} polygonOffset polygonOffsetFactor={-2} />
       </instancedMesh>
-      <instancedMesh ref={trunks} args={[nodes.TreeTrunk.geometry, undefined, Math.max(1, trees.length)]} count={trees.length} frustumCulled={false}>
-        <meshStandardMaterial color="#3a2c22" emissive="#120c06" roughness={0.9} />
-      </instancedMesh>
-      <instancedMesh ref={crowns} args={[nodes.TreeCrown.geometry, undefined, Math.max(1, trees.length)]} count={trees.length} frustumCulled={false}>
-        {/* a little warm light from the street lamps below */}
-        <meshStandardMaterial color="#2f5a34" emissive="#1a1a0c" roughness={0.8} flatShading envMapIntensity={1.1} />
-      </instancedMesh>
+      {TREE_TYPES.map((type, k) => {
+        const n = treesByType[k].length
+        return (
+          <group key={type.trunk}>
+            <instancedMesh
+              ref={(el) => {
+                trunks.current[k] = el
+              }}
+              args={[nodes[type.trunk].geometry, undefined, Math.max(1, n)]}
+              count={n}
+              frustumCulled={false}
+            >
+              <meshStandardMaterial color="#4a3a2c" emissive="#140d07" roughness={0.9} />
+            </instancedMesh>
+            <instancedMesh
+              ref={(el) => {
+                crowns.current[k] = el
+              }}
+              args={[nodes[type.leaves].geometry, leafMaterial, Math.max(1, n)]}
+              count={n}
+              frustumCulled={false}
+            />
+          </group>
+        )
+      })}
       <instancedMesh ref={signals} args={[nodes.SignalPole.geometry, undefined, Math.max(1, signalSpots.length)]} count={signalSpots.length} frustumCulled={false}>
         <meshStandardMaterial color="#1c1f23" metalness={0.6} roughness={0.45} />
       </instancedMesh>

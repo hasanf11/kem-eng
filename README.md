@@ -181,8 +181,11 @@ Everything in `public/experience/` is made in Blender:
 - `scripts/blender/kem_assets.py`: the KEM tower and the night lighting. The tower follows KEM's "Tower with
   curved balconies" project: wavy white balconies with planters, a rounded glass nose, a perforated podium
   screen (`screen.webp`, `screen-glow.webp`) and a roof garden with a pavilion.
-- `scripts/blender/kem_city.py`: the twelve city building types, cars and buses, pavements and road
-  markings, street lights, traffic signals, trees, and the asphalt and paving textures.
+- `scripts/blender/kem_city.py`: the twelve city building types (with rooftop water tanks, solar water
+  heaters, dishes and wall AC units), cars and buses, pavements and road markings, street lights, traffic
+  signals, street trees (shade tree, olive, date palm), and the asphalt and paving textures.
+- `scripts/blender/foliage.py`: the leaf texture (`leaves.webp`) and the leaf-card plants used by both
+  scripts: every tree crown and planter is built from small cards showing clusters of leaves.
 
 To change them, edit a script and run it with Blender's Python module:
 
@@ -193,7 +196,8 @@ python3.13 -m venv .blender && .blender/bin/pip install bpy
 ```
 
 Building windows are not modelled one by one: each façade face carries its window layout in its UV
-coordinates (bays across, façade type), and the site draws and lights the windows from that.
+coordinates (bays across, façade type), and the site draws and lights the windows from that, with
+sills, floor bands, curtains, blinds and a room behind each lit window.
 
 The files are plain glTF and HDR, so the site needs no extra decoders.
 

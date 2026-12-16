@@ -19,7 +19,7 @@ import { Crane, Tower, type TowerUniforms } from './Tower'
 import { Traffic } from './Traffic'
 
 const duskFog = new THREE.Color('#3a2a3e')
-const nightFog = new THREE.Color('#05090e')
+const nightFog = new THREE.Color('#0a1119')
 const duskSun = new THREE.Color('#ff9a5c')
 const nightSun = new THREE.Color('#5b7ea8')
 const nightHemi = new THREE.Color('#8fb3d9')
@@ -84,12 +84,12 @@ function Atmosphere({ uniforms }: { uniforms: ReturnType<typeof createSharedUnif
       scene.fog.density = uniforms.uFogDensity.value
     }
     if (sun.current) {
-      sun.current.intensity = THREE.MathUtils.lerp(2.2, 0.25, n)
+      sun.current.intensity = THREE.MathUtils.lerp(2.4, 0.45, n)
       sun.current.color.copy(duskSun).lerp(nightSun, n)
     }
-    scene.environmentIntensity = THREE.MathUtils.lerp(0.9, 0.55, n)
+    scene.environmentIntensity = THREE.MathUtils.lerp(1.0, 0.78, n)
     if (hemi.current) {
-      hemi.current.intensity = THREE.MathUtils.lerp(0.9, 0.35, n)
+      hemi.current.intensity = THREE.MathUtils.lerp(1.0, 0.62, n)
       hemi.current.color.copy(nightHemi)
     }
   })
@@ -138,13 +138,13 @@ export function Scene() {
           <SMAA />
           <Bloom mipmapBlur intensity={1.05} luminanceThreshold={0.8} luminanceSmoothing={0.25} radius={0.7} levels={6} />
           <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
-          <Vignette eskil={false} offset={0.22} darkness={0.7} />
+          <Vignette eskil={false} offset={0.22} darkness={0.55} />
         </EffectComposer>
       ) : (
         <EffectComposer multisampling={4}>
           <Bloom mipmapBlur intensity={1.05} luminanceThreshold={0.8} luminanceSmoothing={0.25} radius={0.75} />
           <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
-          <Vignette eskil={false} offset={0.22} darkness={0.7} />
+          <Vignette eskil={false} offset={0.22} darkness={0.55} />
           <Noise premultiply blendFunction={BlendFunction.SOFT_LIGHT} opacity={0.1} />
         </EffectComposer>
       )}

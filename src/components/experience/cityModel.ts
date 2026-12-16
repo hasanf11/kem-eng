@@ -1,4 +1,6 @@
-import { useGLTF } from '@react-three/drei'
+import { useGLTF, useTexture } from '@react-three/drei'
+import { useMemo } from 'react'
+import { SRGBColorSpace } from 'three'
 import type * as THREE from 'three'
 
 /** City buildings, vehicles and street furniture modelled in Blender (scripts/blender/kem_city.py). */
@@ -36,4 +38,20 @@ export type CityNodes = Record<string, THREE.Mesh>
 
 export function useCityModel() {
   return useGLTF(CITY_MODEL, false, false).nodes as unknown as CityNodes
+}
+
+/** Leaf atlas for every tree and planter (scripts/blender/foliage.py). */
+export const LEAVES = '/experience/leaves.webp'
+useTexture.preload(LEAVES)
+
+export function useLeaves() {
+  const map = useTexture(LEAVES)
+  useMemo(() => {
+    // the models carry glTF UVs, which expect an unflipped image
+    map.flipY = false
+    map.colorSpace = SRGBColorSpace
+    map.anisotropy = 4
+    map.needsUpdate = true
+  }, [map])
+  return map
 }

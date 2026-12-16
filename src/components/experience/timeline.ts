@@ -82,7 +82,7 @@ export function easeInOut(t: number) {
 }
 
 export type Phases = {
-  /** 0 = dusk, 1 = full night */
+  /** 0 = dusk, 1 = full night (the page opens just after sunset, at 0.34) */
   night: number
   /** construction progress, 0 = empty plot, 1 = structure topped out */
   build: number
@@ -102,7 +102,7 @@ export function getPhases(p: number): Phases {
   const xrayIn = smooth(range(p, 0.585, 0.615))
   const xrayOut = smooth(range(p, 0.91, 0.945))
   return {
-    night: smooth(range(p, 0.04, 0.19)),
+    night: 0.34 + 0.66 * smooth(range(p, 0.04, 0.19)),
     build: range(p, 0.22, 0.455),
     facade: smooth(range(p, 0.48, 0.565)),
     xray: xrayIn * (1 - xrayOut),
@@ -122,8 +122,9 @@ export type CameraKey = { p: number; pos: Vec3; target: Vec3 }
 
 /** Camera path: position and look-at target at points along the scroll. */
 export const cameraKeys: CameraKey[] = [
-  { p: 0, pos: [210, 120, 250], target: [0, 14, 0] },
-  { p: 0.08, pos: [130, 60, 170], target: [0, 10, 0] },
+  // opens on the city at sunset, the first windows already lit
+  { p: 0, pos: [122, 53, 164], target: [7, 9.5, 2.4] },
+  { p: 0.08, pos: [104, 44, 150], target: [10, 8, 8] },
   { p: 0.14, pos: [62, 3.5, 118], target: [58, 5, 20] },
   { p: 0.2, pos: [24, 5, 92], target: [0, 12, 0] },
   { p: 0.28, pos: [46, 26, 70], target: [0, 16, 0] },

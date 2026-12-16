@@ -12,17 +12,22 @@ Building façades carry their window layout in the first UV set:
   u = window bay across the face (whole number of bays per face)
   v = façade zone (exported as 1 - zone):
       0 solid wall, 1 office glazing, 2 flats (punched windows), 3 shopfront,
-      5 balcony doors, 6 light line, 7 metal fins and rails
+      5 balcony doors, 6 light line, 7 metal fins and rails,
+      8 rooftop and wall equipment (AC units, tanks, dishes), 9 solar panels
 Floor heights in the shader: shops 0-4.5 m, flats 3.2 m, offices 3.6 m.
 """
 
 import math
 import os
+import random
 import sys
 
 import bpy  # noqa: I001  (bpy must load before bmesh)
 import bmesh
 from mathutils import Matrix, Vector
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import foliage  # noqa: E402
 
 OUT = sys.argv[sys.argv.index('--') + 1] if '--' in sys.argv else sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
@@ -32,7 +37,7 @@ FH_R = 3.2
 FH_O = 3.6
 BAY = {1: 1.5, 2: 3.2, 3: 3.0, 5: 3.2}
 
-SOLID, OFFICE, FLATS, SHOP, ROOF, DOORS, ACCENT, METAL = 0, 1, 2, 3, 4, 5, 6, 7
+SOLID, OFFICE, FLATS, SHOP, ROOF, DOORS, ACCENT, METAL, KIT, SOLAR = 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
 
 
 def reset():
@@ -166,7 +171,7 @@ def facade_uv(b):
                 loop[uv].uv = ((loop.vert.co.dot(t) - lo) / w * nb, z)
         else:
             for loop in f.loops:
-                loop[uv].uv = (loop.vert.co.x / 3.0, z if z in (ACCENT, METAL) else ROOF)
+                loop[uv].uv = (loop.vert.co.x / 3.0, z if z in (ACCENT, METAL, KIT, SOLAR) else ROOF)
 
 
 def plain_uv(bm, scale):
@@ -260,14 +265,57 @@ def rooftop_plant(b, z, spread=3.0, seed=1):
     b.box(-spread * 0.4, spread * 0.3, z + 0.6, 2.2, 1.4, 1.2)
     b.box(spread * 0.5, spread * 0.3, z + 0.6, 1.8, 1.4, 1.2)
     for i in range(3):
-        b.cyl(-spread * 0.4 - 0.6 + i * 0.6, spread * 0.3, z + 1.2, z + 1.35, 0.25, seg=8)
+        b.cyl(-spread * 0.4 - 0.6 + i * 0.6, spread * 0.3, z + 1.2, z + 1.35, 0.25, seg=8, z=METAL)
     b.box(0.6, -spread * 0.5, z + 1.2, 2.6, 2.2, 2.4)
 
 
 def water_tanks(b, z, xs=(-1.0, 1.0), y=0.0):
     b.box(sum(xs) / len(xs), y, z + 0.25, abs(xs[-1] - xs[0]) + 2.0, 1.8, 0.5)
     for x in xs:
-        b.cyl(x, y, z + 0.5, z + 2.2, 0.8, seg=12)
+        b.cyl(x, y, z + 0.5, z + 2.2, 0.8, seg=12, z=KIT)
+
+
+def ac_units(b, poly, z0, floors, fh, seed, share=0.35, faces=None):
+    """Split AC units hung on the walls under some windows, as on most Beirut flats."""
+    rnd = random.Random(seed)
+    n = len(poly)
+    for i in range(n):
+        if faces is not None and i not in faces:
+            continue
+        a, c = Vector(poly[i]), Vector(poly[(i + 1) % n])
+        edge = c - a
+        w = edge.length
+        if w < 4:
+            continue
+        t = edge.normalized()
+        out = Vector((t.y, -t.x))
+        bays = max(1, round(w / 3.2))
+        for k in range(floors):
+            for j in range(bays):
+                if rnd.random() > share:
+                    continue
+                p = a + t * (w * (j + 0.5) / bays + 0.9) + out * 0.2
+                z = z0 + k * fh + 0.55
+                b.box(p.x, p.y, z, 0.8 if abs(t.x) > 0.5 else 0.32, 0.32 if abs(t.x) > 0.5 else 0.8, 0.55, KIT)
+
+
+def solar_heaters(b, top, spots):
+    """Solar water heaters: a tilted panel with its tank on a steel frame."""
+    for x, y in spots:
+        m = Matrix.Translation((x, y, top + 0.75)) @ Matrix.Rotation(math.radians(-35), 4, 'X') @ Matrix.Diagonal((1.0, 2.0, 0.08, 1))
+        bmesh.ops.create_cube(b.bm, size=1.0, matrix=m)
+        b.untagged(SOLAR)
+        m = Matrix.Translation((x, y + 0.95, top + 1.45)) @ Matrix.Rotation(math.pi / 2, 4, 'Y')
+        bmesh.ops.create_cone(b.bm, cap_ends=True, segments=10, radius1=0.28, radius2=0.28, depth=1.1, matrix=m)
+        b.untagged(KIT)
+        b.box(x, y + 0.4, top + 0.35, 1.0, 0.08, 0.7, METAL)
+
+
+def dish(b, x, y, z):
+    b.cyl(x, y, z, z + 0.9, 0.04, seg=5, z=METAL)
+    m = Matrix.Translation((x, y - 0.1, z + 1.05)) @ Matrix.Rotation(math.radians(70), 4, 'X')
+    bmesh.ops.create_cone(b.bm, cap_ends=True, segments=10, radius1=0.4, radius2=0.08, depth=0.18, matrix=m)
+    b.untagged(KIT)
 
 
 # ---------------------------------------------------------------- building types
@@ -281,6 +329,9 @@ def B0(b):  # 3-storey walk-up with front balconies
     parapet(b, p, top)
     water_tanks(b, top, xs=(-1.5, 1.0), y=1.5)
     b.box(2.5, -2.5, top + 1.2, 2.4, 2.4, 2.4)
+    solar_heaters(b, top, [(-2.5, -2.6)])
+    dish(b, 3.5, 3.6, top)
+    ac_units(b, p, BASE, 3, FH_R, 1, faces=(0, 1, 3))
 
 
 def B1(b):  # 5 floors of flats with a set-back penthouse
@@ -294,6 +345,9 @@ def B1(b):  # 5 floors of flats with a set-back penthouse
     b.prism(pent, top, top + FH_R, DOORS)
     b.ring(grow(pent, 0.6), grow(pent, 0.0), top + FH_R, top + FH_R + 0.3)
     b.ring(p, grow(p, -0.05), top + 0.3, top + 1.3, METAL)
+    solar_heaters(b, top + FH_R + 0.3, [(-1.5, -1.0), (1.5, -1.0)])
+    dish(b, -4.6, 4.6, top + 0.3)
+    ac_units(b, p, BASE, 5, FH_R, 2, faces=(0, 2))
 
 
 def B2(b):  # shops with two office floors
@@ -314,6 +368,8 @@ def B3(b):  # slim tower of flats, balconies on every floor
     parapet(b, p, top, 1.2)
     b.box(1.5, 1.5, top + 1.5, 3.0, 3.0, 3.0)
     b.ring(grow(p, 0.06), grow(p, -0.02), top + 1.0, top + 1.2, ACCENT)
+    solar_heaters(b, top, [(-2.2, -2.0)])
+    water_tanks(b, top, xs=(-2.5,), y=2.6)
 
 
 def B4(b):  # slim office tower with rounded corners
@@ -364,6 +420,10 @@ def L2(b):  # 7 floors of flats with long balconies front and back
     parapet(b, p, top)
     water_tanks(b, top, xs=(-3, -1, 1, 3), y=-3)
     b.box(5, 4, top + 1.3, 3, 3, 2.6)
+    solar_heaters(b, top, [(-6.5, 3.5), (-4.0, 3.5), (-1.5, 3.5)])
+    dish(b, 7.5, -6.5, top)
+    dish(b, 8.4, -5.0, top)
+    ac_units(b, p, BASE, 7, FH_R, 3, faces=(1, 3))
 
 
 def L3(b):  # tall office tower with a set-back top and crown
@@ -391,6 +451,8 @@ def L4(b):  # tower of flats with rounded corners and wrap-around balconies
     parapet(b, p, top, 1.4)
     b.box(0, 0, top + 1.8, 6, 5, 3.6)
     b.ring(grow(p, 0.08), grow(p, -0.02), top + 1.2, top + 1.4, ACCENT)
+    water_tanks(b, top, xs=(-4.5, -2.8), y=5.2)
+    solar_heaters(b, top, [(4.5, -5.0)])
 
 
 def L5(b):  # hotel with fins on the front
@@ -404,6 +466,7 @@ def L5(b):  # hotel with fins on the front
     b.ring(grow(p, 0.3), grow(p, -0.2), top, top + 2.2)
     b.ring(grow(p, 0.32), grow(p, 0.2), top + 1.0, top + 1.25, ACCENT)
     rooftop_plant(b, top, 5.0)
+    ac_units(b, p, BASE, 10, FH_R, 5, share=0.3, faces=(1, 2, 3))
 
 
 def L6(b):  # low retail hall with a lit sign band
@@ -524,16 +587,83 @@ def traffic_signal():
     finish('SignalLamp', lamp.bm, mat('Lamp', (1, 1, 1)))
 
 
-def tree():
+def trees():
+    """Three street trees from leaf cards (see foliage.py): a broad shade tree,
+    an olive and a date palm. Trunks and leaves are separate meshes."""
+    rnd = random.Random(12)
+    bark = mat('Bark', (0.15, 0.11, 0.08))
+    leaf = mat('Leaf', (0.3, 0.45, 0.2))
+
+    # broad shade tree, about 7 m
     t = Builder()
-    t.cyl(0, 0, 0, 2.6, 0.16, seg=7, r_top=0.1)
     t.box(0, 0, 0.02, 1.4, 1.4, 0.04)  # tree pit grate
-    finish('TreeTrunk', t.bm, mat('Bark', (0.15, 0.11, 0.08)))
-    c = Builder()
-    c.ico(0, 0, 3.6, 1.7, sub=1, scale=(1, 1, 0.8))
-    c.ico(0.5, -0.3, 4.5, 1.25, sub=1, scale=(1, 1, 0.85))
-    c.ico(-0.4, 0.35, 5.2, 0.9, sub=1)
-    finish('TreeCrown', c.bm, mat('Leaf', (0.07, 0.16, 0.08)))
+    foliage.branch(t.bm, Vector((0, 0, 0)), Vector((0.1, 0.05, 2.7)), 0.2, 0.14)
+    for k in range(5):
+        a = k * math.tau / 5 + rnd.random() * 0.5
+        tip = Vector((math.cos(a) * 1.7, math.sin(a) * 1.7, 4.3 + rnd.random() * 1.2))
+        foliage.branch(t.bm, Vector((0.1, 0.05, 2.5)), tip, 0.11, 0.04, seg=5)
+    finish('TreeBroadTrunk', t.bm, bark)
+    c = foliage.Cards()
+    foliage.crown(c, rnd, Vector((0, 0, 5.0)), (2.7, 2.7, 2.1), 85, 1.9, foliage.BROAD)
+    c.finish('TreeBroadLeaves', leaf)
+
+    # olive, about 4.5 m, gnarled and low
+    t = Builder()
+    t.box(0, 0, 0.02, 1.4, 1.4, 0.04)
+    foliage.branch(t.bm, Vector((0, 0, 0)), Vector((0.25, -0.1, 1.5)), 0.22, 0.16, seg=6)
+    for a in (0.3, 2.4, 4.4):
+        tip = Vector((math.cos(a) * 1.4, math.sin(a) * 1.4, 3.1))
+        foliage.branch(t.bm, Vector((0.25, -0.1, 1.4)), tip, 0.12, 0.05, seg=5)
+    finish('TreeOliveTrunk', t.bm, bark)
+    c = foliage.Cards()
+    foliage.crown(c, rnd, Vector((0.2, 0, 3.4)), (2.2, 2.2, 1.4), 70, 1.45, foliage.FINE)
+    c.finish('TreeOliveLeaves', leaf)
+
+    # date palm, about 10 m: a ringed, slightly leaning trunk and arching fronds
+    t = Builder()
+    t.box(0, 0, 0.02, 1.4, 1.4, 0.04)
+    H = 9.2
+    rings = 34
+    prev = None
+    for i in range(rings + 1):
+        z = H * i / rings
+        lean = 0.5 * (z / H) ** 2
+        r = 0.27 - 0.07 * (z / H) + (0.025 if i % 2 else 0.0) + 0.12 * math.exp(-z * 2.5)
+        ring = [t.bm.verts.new((lean + r * math.cos(k * math.tau / 9), r * math.sin(k * math.tau / 9), z)) for k in range(9)]
+        if prev:
+            for k in range(9):
+                t.bm.faces.new((prev[k], prev[(k + 1) % 9], ring[(k + 1) % 9], ring[k]))
+        prev = ring
+    t.bm.faces.new(prev)
+    for k in range(10):  # old frond stubs under the crown
+        a = k * math.tau / 10
+        foliage.branch(t.bm, Vector((0.5, 0, H - 0.6)), Vector((0.5 + math.cos(a) * 0.6, math.sin(a) * 0.6, H - 0.95)), 0.06, 0.03, seg=4)
+    finish('PalmTrunk', t.bm, bark)
+    c = foliage.Cards()
+    top = Vector((0.5, 0, H))
+    for k in range(18):
+        a = k * math.tau / 18 + rnd.random() * 0.2
+        lift = 0.75 - 1.25 * (k % 3) / 2 + rnd.uniform(-0.15, 0.15)
+        out = Vector((math.cos(a), math.sin(a), 0))
+        side = Vector((-out.y, out.x, 0))
+        pts, ws, ss, ns, ao = [], [], [], [], []
+        p = top.copy()
+        d = (out + Vector((0, 0, lift))).normalized()
+        L = 3.6 + rnd.random() * 0.8
+        for i in range(7):
+            t_ = i / 6
+            pts.append(p.copy())
+            ws.append(2.3 * (0.35 + 0.65 * math.sin(math.pi * min(1.0, t_ * 1.1 + 0.08))))
+            ss.append(side)
+            nm = d.cross(side).normalized()
+            if nm.z < 0:
+                nm = -nm
+            ns.append((nm + out * 0.4).normalized())
+            ao.append(0.55 + 0.45 * t_)
+            p = p + d * (L / 6)
+            d = (d + Vector((0, 0, -0.22))).normalized()
+        c.strip(pts, ws, ss, ns, foliage.PALM, ao)
+    c.finish('PalmLeaves', leaf)
 
 
 def street_tile():
@@ -585,6 +715,7 @@ def export(path, names):
     bpy.ops.export_scene.gltf(
         filepath=path, export_format='GLB', use_selection=True, export_apply=True,
         export_yup=True, export_normals=True, export_materials='EXPORT', export_extras=False,
+        export_vertex_color='ACTIVE',
     )
 
 
@@ -597,7 +728,7 @@ def build_city():
     lamps()
     street_light()
     traffic_signal()
-    tree()
+    trees()
     street_tile()
     names = [o.name for o in bpy.context.scene.objects]
     export(os.path.join(OUT, 'city.glb'), names)
@@ -785,4 +916,5 @@ def build_textures():
 if __name__ == '__main__':
     build_city()
     build_textures()
+    foliage.build_leaf_atlas(OUT)
     print('done', sorted(os.listdir(OUT)))

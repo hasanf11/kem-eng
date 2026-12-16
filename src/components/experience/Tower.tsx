@@ -4,7 +4,8 @@ import { useGLTF, useTexture } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
-import { glassMaterial, type SharedUniforms } from './materials'
+import { useLeaves } from './cityModel'
+import { foliageMaterial, glassMaterial, type SharedUniforms } from './materials'
 import { useExperience } from './store'
 import { easeInOut } from './timeline'
 import { CRANE, FLOOR_H, FLOORS, TOWER_W } from './world'
@@ -25,7 +26,7 @@ useTexture.preload(Object.values(SCREEN))
 type TowerPart =
   | 'SlabA' | 'SlabB' | 'GreenA' | 'GreenB' | 'SoffitA' | 'SoffitB' | 'Column' | 'Glass' | 'Frame'
   | 'Crown' | 'CrownGreen' | 'CrownGlow' | 'Base' | 'BaseScreen' | 'BaseGlass' | 'BaseGreen'
-  | 'Podium' | 'PodiumGlow' | 'Trees'
+  | 'Podium' | 'PodiumGlow' | 'Trees' | 'TreeTrunks'
 type TowerNodes = Record<TowerPart, THREE.Mesh>
 
 export type TowerUniforms = { uLit: { value: number }; uXray: { value: number } }
@@ -64,6 +65,8 @@ export function Tower({ uniforms, towerUniforms }: { uniforms: SharedUniforms; t
   const baseGlassMat = useRef<THREE.MeshStandardMaterial>(null)
 
   const glassMat = useMemo(() => glassMaterial(uniforms, towerUniforms), [uniforms, towerUniforms])
+  const leaves = useLeaves()
+  const leafMat = useMemo(() => foliageMaterial(uniforms, leaves), [uniforms, leaves])
 
   useMemo(() => {
     for (const t of [screenTex.map, screenTex.glow]) {
@@ -157,7 +160,7 @@ export function Tower({ uniforms, towerUniforms }: { uniforms: SharedUniforms; t
     glowColor.copy(WARM).multiplyScalar((0.25 + 2.4 * lit) * (0.3 + 0.7 * night))
     glowMats.current.forEach((mat) => mat.color.copy(glowColor))
     // the white balcony bands catch that light, as in KEM's evening renders
-    const bounce = (0.04 + 0.55 * lit) * night
+    const bounce = (0.16 + 0.4 * lit) * night
     whiteMats.current.forEach((mat) => {
       mat.emissiveIntensity = bounce
     })
@@ -181,7 +184,6 @@ export function Tower({ uniforms, towerUniforms }: { uniforms: SharedUniforms; t
     if (mat) glowMats.current[i] = mat
   }
   const white = { color: '#e9e5dd', emissive: '#ffdcb4', roughness: 0.42, envMapIntensity: 1.1 }
-  const leaf = { color: '#2f6a3a', emissive: '#0c1a08', roughness: 0.8, flatShading: true, envMapIntensity: 0.9 }
 
   return (
     <group>
@@ -192,9 +194,10 @@ export function Tower({ uniforms, towerUniforms }: { uniforms: SharedUniforms; t
       <mesh geometry={nodes.PodiumGlow.geometry}>
         <meshBasicMaterial ref={podiumGlow} toneMapped={false} />
       </mesh>
-      <mesh geometry={nodes.Trees.geometry}>
-        <meshStandardMaterial {...leaf} />
+      <mesh geometry={nodes.TreeTrunks.geometry}>
+        <meshStandardMaterial color="#4a3a2c" emissive="#140d07" roughness={0.9} />
       </mesh>
+      <mesh geometry={nodes.Trees.geometry} material={leafMat} />
       <mesh ref={core} position={[0, 0, 0]}>
         <boxGeometry args={[6, 1, 6]} />
         <meshStandardMaterial ref={addStructure(0)} color="#9aa3ad" roughness={0.85} />
@@ -214,11 +217,9 @@ export function Tower({ uniforms, towerUniforms }: { uniforms: SharedUniforms; t
             ref={(el) => {
               greens.current[i] = el
             }}
-            args={[nodes[`Green${v}`].geometry, undefined, HALF_FLOORS]}
+            args={[nodes[`Green${v}`].geometry, leafMat, HALF_FLOORS]}
             frustumCulled={false}
-          >
-            <meshStandardMaterial {...leaf} />
-          </instancedMesh>
+          />
           <instancedMesh
             ref={(el) => {
               soffits.current[i] = el
@@ -266,18 +267,14 @@ export function Tower({ uniforms, towerUniforms }: { uniforms: SharedUniforms; t
         <mesh geometry={nodes.BaseGlass.geometry}>
           <meshStandardMaterial ref={baseGlassMat} color="#0b1418" emissive={WARM} metalness={0.2} roughness={0.08} envMapIntensity={1.5} />
         </mesh>
-        <mesh geometry={nodes.BaseGreen.geometry}>
-          <meshStandardMaterial {...leaf} />
-        </mesh>
+        <mesh geometry={nodes.BaseGreen.geometry} material={leafMat} />
       </group>
       {/* roof: tall white band, glass pavilion and roof garden */}
       <group ref={crown}>
         <mesh geometry={nodes.Crown.geometry}>
           <meshStandardMaterial ref={addWhite(3)} {...white} />
         </mesh>
-        <mesh geometry={nodes.CrownGreen.geometry}>
-          <meshStandardMaterial {...leaf} />
-        </mesh>
+        <mesh geometry={nodes.CrownGreen.geometry} material={leafMat} />
         <mesh geometry={nodes.CrownGlow.geometry}>
           <meshBasicMaterial ref={addGlow(2)} toneMapped={false} />
         </mesh>

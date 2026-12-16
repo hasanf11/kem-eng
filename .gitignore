@@ -24,3 +24,4 @@ npm-debug.log*
 coverage/
 /media
 .blender/
+__pycache__/

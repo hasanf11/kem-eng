@@ -20,6 +20,9 @@ import bpy  # noqa: I001  (bpy must load before bmesh)
 import bmesh
 from mathutils import Matrix, Vector
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import foliage  # noqa: E402
+
 OUT = sys.argv[sys.argv.index('--') + 1] if '--' in sys.argv else sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 
@@ -137,6 +140,7 @@ def export(path, names):
         export_normals=True,
         export_materials='EXPORT',
         export_extras=False,
+        export_vertex_color='ACTIVE',
     )
 
 
@@ -249,7 +253,8 @@ def runs(rows, keep):
     return out
 
 
-def bushes(bm, rows, seed, z, every=3.2, skip=0.35, min_w=0.6):
+def bushes(cards, rows, seed, z, every=3.2, skip=0.35, min_w=0.6):
+    """Planters on the balustrade line: leaf-card shrubs (see foliage.py) that spill over the edge."""
     import random
     rnd = random.Random(seed)
     s_last = -99.0
@@ -264,14 +269,14 @@ def bushes(bm, rows, seed, z, every=3.2, skip=0.35, min_w=0.6):
         s_last = acc
         if rnd.random() < skip:
             continue
-        # planters sit on the balustrade line so the plants spill over the edge
         c = p + n * (d - 0.3)
-        r = 0.5 + rnd.random() * 0.35
-        add_sphere(bm, c.x, c.y, z + r * 0.3, r, sub=1)
+        out = Vector((n.x, n.y, 0)).normalized()
+        r = 0.55 + rnd.random() * 0.35
+        cell = foliage.BLOOM if rnd.random() < 0.45 else foliage.BROAD
+        foliage.bush(cards, rnd, Vector((c.x, c.y, z)), r, cell, n=6, spill=out if rnd.random() < 0.8 else None)
         if rnd.random() < 0.6:
-            add_sphere(bm, c.x + n.y * 0.7, c.y - n.x * 0.7, z + r * 0.15, r * 0.75, sub=1)
-        if rnd.random() < 0.4:
-            add_sphere(bm, c.x + n.x * 0.25, c.y + n.y * 0.25, z - r * 0.5, r * 0.6, sub=1)
+            side = Vector((out.y, -out.x, 0)) * 0.75
+            foliage.bush(cards, rnd, Vector((c.x, c.y, z)) + side, r * 0.75, foliage.BROAD, n=4)
 
 
 def plan_uv_ring(bm, pts, z0, z1, tile=3.0, outward=True):
@@ -299,7 +304,7 @@ def build_tower():
     alu = material('Aluminium', (0.42, 0.45, 0.5), 1.0, 0.32)
     glow = material('Glow', (1.0, 0.8, 0.55), emit=(1.0, 0.8, 0.55))
     stone = material('Stone', (0.18, 0.19, 0.21), 0.0, 0.7)
-    leaf = material('Leaf', (0.05, 0.16, 0.1), 0.0, 0.8)
+    leaf = material('Leaf', (0.3, 0.45, 0.2), 0.0, 0.8)
     screen = material('Screen', (0.8, 0.8, 0.78), 0.4, 0.4)
 
     # Floor slabs in two versions (alternate floors), each with its wavy balcony band,
@@ -313,9 +318,9 @@ def build_tower():
             strip(bm, run, lambda w: -0.19 - 0.25 * w, lambda w: 0.19 + 0.95 * w, 0.22)
         obj_from(f'Slab{tag}', bm, white, weld=False)
 
-        bm = bmesh.new()
-        bushes(bm, rows, seed, 0.19 + 0.95, every=2.6, skip=0.3)
-        obj_from(f'Green{tag}', bm, leaf, weld=False)
+        cards = foliage.Cards()
+        bushes(cards, rows, seed, 0.19 + 0.95, every=2.6, skip=0.3)
+        cards.finish(f'Green{tag}', leaf)
 
         bm = bmesh.new()
         for run in runs(rows, lambda r: r[3] > 0.3):
@@ -353,12 +358,13 @@ def build_tower():
     add_prism(bm, rounded_rect(4.2, 2.8, 0.8, 4), 0.0, 3.2)
     add_prism(bm, rounded_rect(4.8, 3.4, 1.0, 4), 3.2, 3.5)
     obj_from('Crown', bm, white, weld=False)
-    bm = bmesh.new()
-    bushes(bm, rows, 21, 0.1, every=2.2, skip=0.1, min_w=0.3)
-    for x, y in ((-4.5, -3.0), (3.5, -4.5)):
-        add_sphere(bm, x, y, 3.4, 1.4, sub=2)
-        add_sphere(bm, x + 0.4, y - 0.3, 4.4, 1.0, sub=2)
-    obj_from('CrownGreen', bm, leaf, weld=False)
+    import random
+    rnd = random.Random(5)
+    cards = foliage.Cards()
+    bushes(cards, rows, 21, 0.1, every=2.2, skip=0.1, min_w=0.3)
+    for x, y in ((-4.5, -3.0), (3.5, -4.5)):  # two small roof-garden trees
+        foliage.crown(cards, rnd, Vector((x, y, 3.6)), (1.5, 1.5, 1.2), 26, 1.2, foliage.FINE)
+    cards.finish('CrownGreen', leaf)
     bm = bmesh.new()
     for run in runs(rows, lambda r: r[3] > 0.3):
         top = [(p, n, d - 0.05, w) for p, n, d, w in run]
@@ -386,10 +392,10 @@ def build_tower():
         j = (i + 1) % len(pts)
         bm.faces.new((lo[i], lo[j], hi[j], hi[i]))
     obj_from('BaseGlass', bm, glass, weld=False)
-    bm = bmesh.new()
+    cards = foliage.Cards()
     ledge = [(Vector(p), n, 1.9, 1.0) for p, n in zip(plan(0.0, 0.8), normals(plan(0.0, 0.8)))]
-    bushes(bm, ledge, 33, 7.0, every=1.6, skip=0.15, min_w=0.0)
-    obj_from('BaseGreen', bm, leaf, weld=False)
+    bushes(cards, ledge, 33, 7.0, every=1.6, skip=0.15, min_w=0.0)
+    cards.finish('BaseGreen', leaf)
 
     # Podium: stepped plinth, plaza paving, planters, an entrance canopy toward the square.
     bm = bmesh.new()
@@ -409,19 +415,22 @@ def build_tower():
     add_ring(bm, rounded_rect(13.65, 13.65, 2.0, 6), rounded_rect(13.55, 13.55, 1.96, 6), 0.45, 0.5)
     obj_from('PodiumGlow', bm, glow, weld=False)
 
-    bm = bmesh.new()
     spots = [(-10.5, -12.6), (-6.5, -12.6), (6.5, -12.6), (10.5, -12.6)]
     spots += [(x, y) for y in (-4.0, 1.0, 6.0, 11.0) for x in (-12.6, 12.6)]
-    for i, (x, y) in enumerate(spots):
-        r = 0.85 + 0.25 * ((i * 37) % 5) / 4
-        add_cyl(bm, x, y, 1.4, 2.6, 0.1, seg=6)
-        add_sphere(bm, x, y, 2.6 + r * 0.8, r, sub=1)
-    obj_from('Trees', bm, leaf, weld=False)
+    bm = bmesh.new()
+    cards = foliage.Cards()
+    for i, (x, y) in enumerate(spots):  # olive trees in the podium planters
+        r = 1.0 + 0.3 * ((i * 37) % 5) / 4
+        foliage.branch(bm, Vector((x, y, 1.4)), Vector((x + 0.15, y, 2.4)), 0.13, 0.09, seg=6)
+        foliage.crown(cards, rnd, Vector((x + 0.15, y, 2.5 + r * 0.7)), (r * 1.2, r * 1.2, r * 0.85), 22, 1.1, foliage.FINE)
+        foliage.bush(cards, rnd, Vector((x, y, 1.4)), 0.5, foliage.BLOOM, n=4)
+    obj_from('TreeTrunks', bm, material('Bark', (0.15, 0.11, 0.08), 0.0, 0.9), weld=False)
+    cards.finish('Trees', leaf)
 
     export(os.path.join(OUT, 'tower.glb'),
            ['SlabA', 'SlabB', 'GreenA', 'GreenB', 'SoffitA', 'SoffitB', 'Column', 'Glass', 'Frame',
             'Crown', 'CrownGreen', 'CrownGlow', 'Base', 'BaseScreen', 'BaseGlass', 'BaseGreen',
-            'Podium', 'PodiumGlow', 'Trees'])
+            'Podium', 'PodiumGlow', 'Trees', 'TreeTrunks'])
 
 
 # ---------------------------------------------------------------- podium screen texture

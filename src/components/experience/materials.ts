@@ -55,8 +55,8 @@ export function skyMaterial(u: SharedUniforms) {
         vec3 duskHorizon = vec3(0.95, 0.36, 0.12);
         vec3 duskMid = vec3(0.2, 0.08, 0.2);
         vec3 duskTop = vec3(0.01, 0.015, 0.05);
-        vec3 nightHorizon = vec3(0.003, 0.014, 0.022);
-        vec3 nightTop = vec3(0.0006, 0.001, 0.003);
+        vec3 nightHorizon = vec3(0.008, 0.024, 0.036);
+        vec3 nightTop = vec3(0.0012, 0.002, 0.005);
         vec3 dusk = mix(duskHorizon, duskMid, smoothstep(0.0, 0.18, h));
         dusk = mix(dusk, duskTop, smoothstep(0.15, 0.6, h));
         vec3 night = mix(nightHorizon, nightTop, smoothstep(0.0, 0.45, h));
@@ -86,7 +86,8 @@ export function skyMaterial(u: SharedUniforms) {
 /**
  * City buildings modelled in Blender. The first UV set carries the façade layout:
  * u counts window bays across a face, v holds the façade zone (stored as 1 - zone).
- * Zones: 0 wall, 1 office glazing, 2 flats, 3 shopfront, 5 balcony doors, 6 light line, 7 metal.
+ * Zones: 0 wall, 1 office glazing, 2 flats, 3 shopfront, 5 balcony doors, 6 light line, 7 metal,
+ * 8 rooftop and wall equipment, 9 solar panels.
  */
 export function cityMaterial(u: SharedUniforms) {
   return new THREE.ShaderMaterial({
@@ -126,12 +127,19 @@ export function cityMaterial(u: SharedUniforms) {
       ${envChunk}
 
       vec3 palette(float s) {
-        if (s < 0.2) return vec3(0.34, 0.3, 0.24);   // limestone
-        if (s < 0.4) return vec3(0.42, 0.42, 0.4);   // white render
-        if (s < 0.58) return vec3(0.2, 0.2, 0.21);   // concrete
-        if (s < 0.72) return vec3(0.27, 0.16, 0.11); // terracotta
-        if (s < 0.86) return vec3(0.075, 0.08, 0.09); // dark cladding
-        return vec3(0.33, 0.29, 0.23);               // sandstone
+        if (s < 0.2) return vec3(0.5, 0.44, 0.35);   // limestone
+        if (s < 0.4) return vec3(0.58, 0.57, 0.54);  // white render
+        if (s < 0.58) return vec3(0.33, 0.33, 0.34); // concrete
+        if (s < 0.72) return vec3(0.44, 0.29, 0.2);  // ochre render
+        if (s < 0.86) return vec3(0.13, 0.14, 0.155); // dark cladding
+        return vec3(0.48, 0.41, 0.31);               // sandstone
+      }
+
+      float vnoise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
       }
 
       // Anti-aliased box: 1 inside lo..hi, softened by one pixel.
@@ -147,24 +155,35 @@ export function cityMaterial(u: SharedUniforms) {
         bool wall = abs(n.y) < 0.5;
 
         vec3 albedo = palette(vSeed);
-        if (!wall) albedo = vec3(0.085, 0.085, 0.09);
-        if (zone == 7) albedo = vec3(0.06, 0.065, 0.07);
+        // weathering: soft patches of dirt across the façade
+        float grime = vnoise(vec2(dot(vWorld.xz, vec2(0.7, 0.7)) * 0.35, vWorld.y * 0.18) + vSeed * 17.0);
+        albedo *= 0.86 + 0.24 * grime;
+        if (!wall) albedo = vec3(0.15, 0.145, 0.14) * (0.8 + 0.4 * vnoise(vWorld.xz * 1.7));
+        if (zone == 7) albedo = vec3(0.09, 0.095, 0.1);
+        if (zone == 8) albedo = vec3(0.62, 0.63, 0.62);
 
         // dusk sun, sky light, moonlight and the warm glow of the street lamps from below
         vec3 sunDir = normalize(vec3(-1.0, 0.35, -0.35));
         vec3 moonDir = normalize(vec3(-0.55, 0.42, -0.72));
-        vec3 sunCol = vec3(1.0, 0.5, 0.25) * 1.5 * (1.0 - uNight);
-        vec3 amb = mix(vec3(0.22, 0.2, 0.28), vec3(0.03, 0.04, 0.065), uNight) * (0.65 + 0.35 * n.y);
-        vec3 light = sunCol * max(dot(n, sunDir), 0.0) + amb + vec3(0.05, 0.07, 0.11) * max(dot(n, moonDir), 0.0) * uNight;
-        light += vec3(1.0, 0.62, 0.32) * exp(-max(vWorld.y, 0.0) / 5.0) * 0.35 * uNight * (wall ? 1.0 : 0.2);
+        vec3 sunCol = vec3(1.0, 0.55, 0.3) * 1.6 * (1.0 - uNight);
+        vec3 amb = mix(vec3(0.3, 0.27, 0.34), vec3(0.075, 0.09, 0.13), uNight) * (0.7 + 0.3 * n.y);
+        vec3 light = sunCol * max(dot(n, sunDir), 0.0) + amb + vec3(0.09, 0.11, 0.16) * max(dot(n, moonDir), 0.0) * uNight;
+        light += vec3(1.0, 0.62, 0.32) * exp(-max(vWorld.y, 0.0) / 6.0) * 0.5 * uNight * (wall ? 1.0 : 0.2);
         vec3 col = albedo * light;
         // contact shadow at the foot of each building
         col *= 0.55 + 0.45 * smoothstep(0.0, 2.5, vWorld.y);
 
-        if (zone == 7) {
-          // metal fins and rails pick up the sky
-          vec3 r = reflect(-V, n);
-          col += envSample(r) * 0.06 * uNight + vec3(0.12, 0.07, 0.04) * (1.0 - uNight) * 0.1;
+        vec3 r0 = reflect(-V, n);
+        if (zone == 7 || zone == 8) {
+          // metal and equipment pick up the sky
+          col += envSample(r0) * (zone == 7 ? 0.08 : 0.04) * uNight + vec3(0.12, 0.07, 0.04) * (1.0 - uNight) * 0.1;
+        }
+        if (zone == 9) {
+          // solar panels: dark blue glass with a fine cell grid and the sky in them
+          vec2 cg = fract(vWorld.xz * 2.4);
+          float grid = step(0.92, max(cg.x, cg.y));
+          float fres = 0.08 + 0.92 * pow(1.0 - max(dot(n, V), 0.0), 4.0);
+          col = vec3(0.01, 0.02, 0.05) + mix(vec3(0.6, 0.3, 0.15), envSample(r0) * 1.2, uNight) * fres + grid * 0.04;
         }
 
         float u = vFacade.x;
@@ -187,47 +206,68 @@ export function cityMaterial(u: SharedUniforms) {
           float pane = mix(cover, win, detail);
           if (zone != 3 && g.y < 0.0) pane = 0.0;
 
+          // the wall between the windows: a slab band at every floor and a stone sill under each window
+          if (zone != 3 && g.y >= 0.0) {
+            float band = 1.0 - smoothstep(0.06, 0.06 + aa.y, f.y);
+            col *= mix(1.0, 1.12, band * detail);
+            if (zone == 2) {
+              float sill = boxMask(f, vec2(lo.x - 0.04, lo.y - 0.05), vec2(hi.x + 0.04, lo.y), aa);
+              col *= 1.0 + 0.3 * sill * detail;
+              // rain streaks under the sill
+              float streak = boxMask(f, vec2(lo.x, 0.08), vec2(hi.x, lo.y - 0.05), aa) * (1.0 - f.y / lo.y);
+              col *= 1.0 - 0.18 * streak * detail * vnoise(vec2(f.x * 30.0 + cell.x * 7.0, cell.y));
+            }
+          }
+
           // glass: dark tint with the sky reflected, stronger at grazing angles
           float ndv = max(dot(n, V), 0.0);
           float fres = 0.06 + 0.94 * pow(1.0 - ndv, 4.0);
-          vec3 r = reflect(-V, n);
-          vec3 skyDusk = mix(vec3(0.7, 0.3, 0.12), vec3(0.05, 0.04, 0.09), smoothstep(-0.1, 0.5, r.y));
-          vec3 refl = mix(skyDusk, envSample(r) * 1.1, uNight);
-          vec3 glass = vec3(0.006, 0.01, 0.015) + refl * fres;
+          vec3 skyDusk = mix(vec3(0.7, 0.32, 0.14), vec3(0.06, 0.05, 0.1), smoothstep(-0.1, 0.5, r0.y));
+          vec3 refl = mix(skyDusk, envSample(r0) * 1.1, uNight);
+          vec3 glass = vec3(0.008, 0.012, 0.018) + refl * fres;
 
-          // lights behind the glass
-          float face = dot(n, vec3(3.0, 0.0, 7.0));
-          float rr = hash(cell + vec2(vSeed * 91.0 + face, face * 1.3));
-          float share = zone == 3 ? mix(0.15, 0.9, uNight) : mix(0.05, zone == 1 ? 0.5 : 0.42, uNight);
-          float on = smoothstep(rr - 0.025, rr + 0.025, share);
-          vec3 warm = vec3(1.0, 0.64, 0.34);
-          vec3 cool = vec3(0.7, 0.85, 1.0);
+          // Lights behind the glass. The face key is rounded so every pixel of a window
+          // agrees on it (an unrounded normal made the windows sparkle).
+          vec3 nq = floor(n * 2.0 + 0.5);
+          float face = nq.x * 3.0 + nq.z * 7.0;
+          float rr = hash(cell * 0.731 + vec2(floor(vSeed * 97.0) + face, face * 1.3 + 0.5));
+          float share = zone == 3 ? mix(0.2, 0.9, uNight) : mix(0.08, zone == 1 ? 0.52 : 0.46, uNight);
+          float on = step(rr, share);
+          vec3 warm = vec3(1.0, 0.66, 0.36);
+          vec3 cool = vec3(0.72, 0.86, 1.0);
           vec3 tone = zone == 1 ? mix(cool, warm, step(0.75, fract(rr * 9.1))) : mix(warm, cool, step(0.82, fract(rr * 9.1)));
-          float level = 0.35 + 0.65 * fract(rr * 13.7);
+          float level = 0.45 + 0.55 * fract(rr * 13.7);
           if (zone == 3) level = 1.1;
-          // rooms have depth: brighter toward the ceiling, with a light line in offices
-          float room = 0.45 + 0.55 * smoothstep(lo.y, hi.y, f.y);
-          if (zone == 1) room += 1.4 * smoothstep(0.86, 0.9, f.y) * (1.0 - smoothstep(0.92, 0.95, f.y));
-          vec3 glowNear = tone * on * level * room;
-          // inside each window: curtains half drawn in some flats, blinds in some offices
           float lx = (f.x - lo.x) / (hi.x - lo.x);
           float ly = (f.y - lo.y) / (hi.y - lo.y);
+          // a room behind each window: brighter toward the ceiling, a shadow under the lintel,
+          // furniture against the back wall, and a light line in offices
+          float room = 0.4 + 0.6 * smoothstep(0.0, 1.0, ly);
+          room *= 1.0 - 0.55 * smoothstep(0.88, 1.0, ly);
+          float furn = step(ly, 0.32 + 0.2 * fract(rr * 4.3)) * step(abs(lx - fract(rr * 2.9)), 0.22);
+          room *= 1.0 - 0.6 * furn * step(0.4, fract(rr * 6.1));
+          if (zone == 1) room += 1.4 * smoothstep(0.86, 0.9, f.y) * (1.0 - smoothstep(0.92, 0.95, f.y));
+          vec3 glowNear = tone * on * level * room;
+          // curtains half drawn in some flats (lit fabric), blinds in some offices
           if (zone == 2 || zone == 5) {
             float curtain = step(fract(rr * 3.7), 0.45);
-            glowNear *= mix(1.0, 0.35, curtain * smoothstep(0.22, 0.3, abs(lx - 0.5)));
+            float side = smoothstep(0.24, 0.3, abs(lx - 0.5));
+            glowNear = mix(glowNear, tone * on * level * 0.55 * vec3(1.0, 0.92, 0.82), curtain * side);
           }
           if (zone == 1) {
             float blinds = step(fract(rr * 5.3), 0.3);
             glowNear *= mix(1.0, 0.65 + 0.35 * step(0.5, fract(ly * 12.0)), blinds * detail);
           }
-          vec3 glowFar = mix(warm, cool, zone == 1 ? 0.5 : 0.2) * share * 0.65;
-          vec3 glow = mix(glowFar, glowNear, detail) * (0.2 + 0.95 * uNight);
+          vec3 glowFar = mix(warm, cool, zone == 1 ? 0.5 : 0.2) * share * 0.7;
+          vec3 glow = mix(glowFar, glowNear, detail) * (0.25 + 1.0 * uNight);
 
-          // window frames: a centre mullion in flats and doors, a transom in offices
+          // window frames: a centre mullion in flats and doors, a transom in offices, and a slim surround
           float mid = (lo.x + hi.x) * 0.5;
           float frameLine = 0.0;
           if (zone == 2 || zone == 5) frameLine = 1.0 - smoothstep(0.012, 0.012 + aa.x, abs(f.x - mid));
           if (zone == 1) frameLine = 1.0 - smoothstep(0.01, 0.01 + aa.y, abs(f.y - 0.62));
+          float surround = win - boxMask(f, lo + 0.02, hi - 0.02, aa);
+          frameLine = max(frameLine, surround);
           pane *= 1.0 - frameLine * detail * 0.85;
 
           col = mix(col, glass, pane * 0.92) + glow * pane;
@@ -319,4 +359,62 @@ export function glassMaterial(u: SharedUniforms, extra: { uLit: { value: number 
       }
     `,
   })
+}
+
+/**
+ * Leaf cards (scripts/blender/foliage.py): the leaf atlas cut out by its alpha, the
+ * crown-shaped normals kept on both sides, a light breeze, and the warm light of the
+ * street lamps on the lower leaves at night. dim follows the city when the tower is in focus.
+ */
+export function foliageMaterial(u: SharedUniforms, map: THREE.Texture, dim = false) {
+  const m = new THREE.MeshStandardMaterial({
+    map,
+    alphaTest: 0.5,
+    side: THREE.DoubleSide,
+    vertexColors: true,
+    roughness: 0.8,
+    envMapIntensity: 0.7,
+  })
+  m.onBeforeCompile = (shader) => {
+    shader.uniforms.uNight = u.uNight
+    shader.uniforms.uTime = u.uTime
+    shader.uniforms.uFocus = u.uFocus
+    shader.vertexShader =
+      'uniform float uTime;\nvarying float vWorldY;\n' +
+      shader.vertexShader
+        .replace(
+          '#include <begin_vertex>',
+          /* glsl */ `#include <begin_vertex>
+          float phase = 0.0;
+          #ifdef USE_INSTANCING
+            phase = instanceMatrix[3].x * 0.31 + instanceMatrix[3].z * 0.17;
+          #endif
+          transformed.x += sin(uTime * 1.1 + phase + position.y * 0.6) * 0.035;
+          transformed.z += cos(uTime * 0.9 + phase + position.x * 0.5) * 0.03;`,
+        )
+        .replace(
+          '#include <project_vertex>',
+          /* glsl */ `#include <project_vertex>
+          vec4 leafWorld = vec4(transformed, 1.0);
+          #ifdef USE_INSTANCING
+            leafWorld = instanceMatrix * leafWorld;
+          #endif
+          vWorldY = (modelMatrix * leafWorld).y;`,
+        )
+    shader.fragmentShader =
+      'uniform float uNight;\nuniform float uFocus;\nvarying float vWorldY;\n' +
+      shader.fragmentShader
+        .replace('#include <normal_fragment_begin>', THREE.ShaderChunk.normal_fragment_begin.replace('normal *= faceDirection;', ''))
+        .replace(
+          '#include <emissivemap_fragment>',
+          /* glsl */ `#include <emissivemap_fragment>
+          // light passing through the leaves, and the street lamps below them at night
+          totalEmissiveRadiance += diffuseColor.rgb * (vec3(0.16, 0.2, 0.12) + vec3(1.0, 0.66, 0.36) * exp(-max(vWorldY, 0.0) / 6.0) * 1.6 * uNight);`,
+        )
+        .replace(
+          '#include <dithering_fragment>',
+          dim ? '#include <dithering_fragment>\ngl_FragColor.rgb *= 1.0 - 0.7 * uFocus;' : '#include <dithering_fragment>',
+        )
+  }
+  return m
 }
