@@ -70,10 +70,10 @@ function buildParts(step: number): Record<DisciplineCode, Part> {
 
   // Low current: CCTV at corners, data riser, detectors
   for (let i = 0; i < FLOORS; i += 3)
-    for (const x of [-EDGE, EDGE]) for (const z of [-EDGE, EDGE]) p.LC.dots.push({ p: [x, i * FLOOR_H + 2.8, z], r: 0.28 })
-  for (const [x, z] of [[-14, -14], [14, -14], [-14, 14], [14, 14]] as const) p.LC.dots.push({ p: [x, 3, z], r: 0.35 })
+    for (const x of [-EDGE, EDGE]) for (const z of [-EDGE, EDGE]) p.LC.dots.push({ p: [x, i * FLOOR_H + 2.8, z], r: 0.42 })
+  for (const [x, z] of [[-14, -14], [14, -14], [-14, 14], [14, 14]] as const) p.LC.dots.push({ p: [x, 3, z], r: 0.5 })
   p.LC.boxes.push({ p: [2.2, H / 2, -3.4], s: [0.22, H, 0.22] })
-  for (const i of floors) for (const [x, z] of [[0, 6.6], [0, -6.6], [6.6, 0], [-6.6, 0]] as const) p.LC.dots.push({ p: [x, ceil(i) + 0.3, z], r: 0.12 })
+  for (const i of floors) for (const [x, z] of [[0, 6.6], [0, -6.6], [6.6, 0], [-6.6, 0]] as const) p.LC.dots.push({ p: [x, ceil(i) + 0.3, z], r: 0.2 })
 
   // BMS: controller on every floor and the backbone
   p.BM.boxes.push({ p: [2.7, H / 2, 3.2], s: [0.12, H, 0.12] })
@@ -188,8 +188,9 @@ function DisciplineMesh({ index, part }: { index: number; part: Part }) {
     // While a new system is being introduced, the ones shown before it step back.
     const active = activeDiscipline(reveal)
     const behind = active >= 0 && index < active
-    const glow = (0.25 + (index === 0 ? 1.4 : 2.1) * r) * (focus ? 0.8 : 1) * (behind ? 0.6 : 1)
-    const fade = Math.min(1, xray * 1.2) * (behind ? 0.4 : 1)
+    // the systems already shown step well back so the one in close-up stands out
+    const glow = (0.25 + (index === 0 ? 1.4 : 2.1) * r) * (focus ? 0.8 : 1) * (behind ? 0.4 : 1)
+    const fade = Math.min(1, xray * 1.2) * (behind ? 0.16 : 1)
     boxMat.color.copy(color).multiplyScalar(glow)
     dotMat.color.copy(color).multiplyScalar(glow * 1.3)
     boxMat.opacity = fade
@@ -215,7 +216,7 @@ function DisciplineMesh({ index, part }: { index: number; part: Part }) {
 function Lifts() {
   const state = useExperience()
   const cars = useRef<THREE.Group>(null)
-  const mat = useRef<THREE.MeshBasicMaterial>(null)
+  const mat = useMemo(() => new THREE.MeshBasicMaterial({ color: '#ec4899', toneMapped: false }), [])
   useFrame(({ clock }) => {
     const { xray, reveal, clash } = state.current.phases
     const r = disciplineReveal(6, reveal) * xray
@@ -224,14 +225,13 @@ function Lifts() {
     cars.current.children.forEach((c, i) => {
       c.position.y = 1.5 + ((Math.sin(clock.elapsedTime * 0.35 + i * 2.1) + 1) / 2) * (H - 3)
     })
-    mat.current?.color.set('#ec4899').multiplyScalar(0.4 + 1.6 * r)
+    mat.color.set('#ec4899').multiplyScalar(0.4 + 2.4 * r)
   })
   return (
     <group ref={cars}>
       {[-1.3, 1.3].map((x) => (
-        <mesh key={x} position={[x, 2, 0]}>
-          <boxGeometry args={[1.6, 2.6, 1.6]} />
-          <meshBasicMaterial ref={x < 0 ? mat : undefined} color="#ec4899" toneMapped={false} />
+        <mesh key={x} position={[x, 2, 0]} material={mat}>
+          <boxGeometry args={[1.7, 2.8, 1.7]} />
         </mesh>
       ))}
     </group>

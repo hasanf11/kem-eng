@@ -68,6 +68,9 @@ export function Tower({ uniforms, towerUniforms }: { uniforms: SharedUniforms; t
   const screenMat = useRef<THREE.MeshStandardMaterial>(null)
   const baseGlassMat = useRef<THREE.MeshStandardMaterial>(null)
   const outlineMat = useRef<THREE.LineBasicMaterial>(null)
+  const podiumTrees = useRef<THREE.Group>(null)
+  const baseGreen = useRef<THREE.Mesh>(null)
+  const crownGreen = useRef<THREE.Mesh>(null)
 
   const glassMat = useMemo(() => glassMaterial(uniforms, towerUniforms), [uniforms, towerUniforms])
   const outline = useMemo(() => {
@@ -115,6 +118,8 @@ export function Tower({ uniforms, towerUniforms }: { uniforms: SharedUniforms; t
     const { floorsDone, f } = craneCycle(build)
     const { m, q, p, s } = tmp
     const planting = xray < 0.5
+    // in the X-ray all planting steps aside so the camera can get close to the equipment
+    for (const r of [podiumTrees, baseGreen, crownGreen]) if (r.current) r.current.visible = planting
 
     for (let i = 0; i < FLOORS; i++) {
       const visible = i < floorsDone
@@ -213,10 +218,12 @@ export function Tower({ uniforms, towerUniforms }: { uniforms: SharedUniforms; t
       <mesh geometry={nodes.PodiumGlow.geometry}>
         <meshBasicMaterial ref={podiumGlow} toneMapped={false} />
       </mesh>
-      <mesh geometry={nodes.TreeTrunks.geometry}>
-        <meshStandardMaterial color="#4a3a2c" emissive="#140d07" roughness={0.9} />
-      </mesh>
-      <mesh geometry={nodes.Trees.geometry} material={leafMat} />
+      <group ref={podiumTrees}>
+        <mesh geometry={nodes.TreeTrunks.geometry}>
+          <meshStandardMaterial color="#4a3a2c" emissive="#140d07" roughness={0.9} />
+        </mesh>
+        <mesh geometry={nodes.Trees.geometry} material={leafMat} />
+      </group>
       <mesh ref={core} position={[0, 0, 0]}>
         <boxGeometry args={[6, 1, 6]} />
         <meshStandardMaterial ref={addStructure(0)} color="#9aa3ad" roughness={0.85} />
@@ -289,14 +296,14 @@ export function Tower({ uniforms, towerUniforms }: { uniforms: SharedUniforms; t
         <mesh geometry={nodes.BaseGlass.geometry}>
           <meshStandardMaterial ref={baseGlassMat} color="#0b1418" emissive={WARM} metalness={0.2} roughness={0.08} envMapIntensity={1.5} />
         </mesh>
-        <mesh geometry={nodes.BaseGreen.geometry} material={leafMat} />
+        <mesh ref={baseGreen} geometry={nodes.BaseGreen.geometry} material={leafMat} />
       </group>
       {/* roof: tall white band, glass pavilion and roof garden */}
       <group ref={crown}>
         <mesh geometry={nodes.Crown.geometry}>
           <meshStandardMaterial ref={addWhite(3, 7)} {...white} />
         </mesh>
-        <mesh geometry={nodes.CrownGreen.geometry} material={leafMat} />
+        <mesh ref={crownGreen} geometry={nodes.CrownGreen.geometry} material={leafMat} />
         <mesh geometry={nodes.CrownGlow.geometry}>
           <meshBasicMaterial ref={addGlow(2)} toneMapped={false} />
         </mesh>

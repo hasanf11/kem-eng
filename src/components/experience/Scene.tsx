@@ -34,8 +34,7 @@ function CameraRig() {
   useFrame((_, dt) => {
     const { pos, target } = sampleCamera(state.current.progress)
     const portrait = size.width < size.height
-    // phones step back to fit the tall frame, a little less in the X-ray so the systems stay large
-    const pull = portrait ? 1.45 - 0.3 * state.current.phases.xray : 1
+    const pull = portrait ? 1.45 : 1
     desired.target.set(...target)
     desired.pos.set(...pos).sub(desired.target).multiplyScalar(pull).add(desired.target)
     // subtle parallax from the pointer

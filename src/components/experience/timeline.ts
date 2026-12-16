@@ -25,11 +25,11 @@ export const CLASH_FLOOR = 10
 
 /**
  * How far (0 to 1) the discipline at `index` is revealed, for an overall reveal phase.
- * Each discipline draws itself in the first half of its slot, then holds so it can be read.
+ * Each discipline draws itself in the first third of its slot, then holds while the camera looks closely at it.
  */
 export function disciplineReveal(index: number, reveal: number) {
   const slot = 1 / disciplines.length
-  return Math.min(1, Math.max(0, (reveal - index * slot) / (slot * 0.5)))
+  return Math.min(1, Math.max(0, (reveal - index * slot) / (slot * 0.3)))
 }
 
 /** The discipline being introduced (index), or -1 before the first and once all are shown together. */
@@ -133,11 +133,33 @@ export const cameraKeys: CameraKey[] = [
   { p: 0.45, pos: [-50, 62, 62], target: [0, 44, 0] },
   { p: 0.51, pos: [-30, 26, 58], target: [0, 30, 0] },
   { p: 0.57, pos: [34, 52, 60], target: [0, 46, 0] },
-  // X-ray: a slow turn around the whole building so every system can be followed from roof to ground
-  { p: 0.6, pos: [-92, 58, 115], target: [0, 42, 0] },
-  { p: 0.65, pos: [-32, 56, 142], target: [0, 42, 0] },
-  { p: 0.7, pos: [43, 54, 138], target: [0, 41, 0] },
-  { p: 0.75, pos: [103, 52, 106], target: [0, 41, 0] },
+  // X-ray: one wide look at the see-through building, then the camera moves in close
+  // to the equipment of each system while it is introduced (see the reveal slots in getPhases)
+  { p: 0.595, pos: [-70, 50, 88], target: [0, 40, 0] },
+  // 1 HVAC: duct rings on the upper floors, then the chillers on the roof
+  { p: 0.609, pos: [-32, 50, 38], target: [0, 45, 0] },
+  { p: 0.619, pos: [-24, 88, 26], target: [-1, 77, -2] },
+  // 2 plumbing: roof tanks and pumps, then the risers and branch pipes
+  { p: 0.629, pos: [26, 86, 28], target: [3, 76, 3] },
+  { p: 0.641, pos: [-30, 40, 28], target: [-4, 35, 2] },
+  // 3 firefighting: sprinkler mains under the ceilings, then the fire pump set at the base
+  { p: 0.651, pos: [24, 30, 26], target: [0, 33, 0] },
+  { p: 0.662, pos: [-25, 8, 3], target: [-10, 1.5, -7] },
+  // 4 electrical: generators and transformer at street level, then the cable trays
+  { p: 0.672, pos: [-34, 13, 24], target: [-9, 2, 6] },
+  { p: 0.683, pos: [22, 50, -30], target: [0, 45, -5] },
+  // 5 low current: CCTV and data on a corner of the upper floors
+  { p: 0.694, pos: [30, 66, 30], target: [7, 61, 7] },
+  { p: 0.704, pos: [30, 50, 32], target: [6, 46, 5] },
+  // 6 BMS: the controllers climbing the backbone, floor by floor
+  { p: 0.714, pos: [20, 28, 26], target: [2.7, 27, 3.2] },
+  { p: 0.726, pos: [18, 52, 24], target: [2.7, 49, 3.2] },
+  // 7 special systems: the lift shafts and cars in the core
+  { p: 0.736, pos: [-22, 34, 22], target: [0, 33, 0] },
+  { p: 0.747, pos: [-20, 60, 20], target: [0, 57, 0] },
+  // 8 the whole BIM model, all systems together
+  { p: 0.759, pos: [-46, 42, 54], target: [0, 37, 0] },
+  { p: 0.772, pos: [-52, 46, 62], target: [0, 38, 0] },
   { p: 0.8, pos: [30, 42, 40], target: [0, 36, 2] },
   { p: 0.84, pos: [12, 42, 26], target: [0.5, 36.4, 4] },
   { p: 0.9, pos: [-9, 40, 24], target: [0.5, 36.4, 4] },
