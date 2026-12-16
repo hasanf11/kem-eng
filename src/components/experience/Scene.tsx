@@ -1,9 +1,11 @@
 'use client'
 
-import { useFrame, useThree } from '@react-three/fiber'
-import { Bloom, EffectComposer, Vignette } from '@react-three/postprocessing'
-import { useMemo, useRef } from 'react'
+import { useFrame, useLoader, useThree } from '@react-three/fiber'
+import { Bloom, EffectComposer, Noise, ToneMapping, Vignette } from '@react-three/postprocessing'
+import { BlendFunction, ToneMappingMode } from 'postprocessing'
+import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
+import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js'
 import { City } from './City'
 import { createSharedUniforms, skyMaterial } from './materials'
 import { useExperience } from './store'
@@ -45,8 +47,24 @@ function CameraRig() {
   return null
 }
 
+/** Night environment rendered in Blender; lights the metal, stone and glass. */
+export const ENV_MAP = '/experience/night.hdr'
+
 function Atmosphere({ uniforms }: { uniforms: ReturnType<typeof createSharedUniforms> }) {
   const state = useExperience()
+  const env = useLoader(HDRLoader, ENV_MAP)
+  const { scene: envScene } = useThree()
+  useEffect(() => {
+    env.mapping = THREE.EquirectangularReflectionMapping
+    env.minFilter = THREE.LinearFilter
+    env.magFilter = THREE.LinearFilter
+    env.needsUpdate = true
+    envScene.environment = env
+    uniforms.uEnv.value = env
+    return () => {
+      envScene.environment = null
+    }
+  }, [env, envScene, uniforms])
   const sky = useMemo(() => skyMaterial(uniforms), [uniforms])
   const sun = useRef<THREE.DirectionalLight>(null)
   const hemi = useRef<THREE.HemisphereLight>(null)
@@ -67,6 +85,7 @@ function Atmosphere({ uniforms }: { uniforms: ReturnType<typeof createSharedUnif
       sun.current.intensity = THREE.MathUtils.lerp(2.2, 0.25, n)
       sun.current.color.copy(duskSun).lerp(nightSun, n)
     }
+    scene.environmentIntensity = THREE.MathUtils.lerp(0.9, 0.55, n)
     if (hemi.current) {
       hemi.current.intensity = THREE.MathUtils.lerp(0.9, 0.35, n)
       hemi.current.color.copy(nightHemi)
@@ -111,8 +130,10 @@ export function Scene() {
       <Clash />
       {!lite && (
         <EffectComposer multisampling={4}>
-          <Bloom mipmapBlur intensity={0.9} luminanceThreshold={0.85} luminanceSmoothing={0.2} />
-          <Vignette eskil={false} offset={0.2} darkness={0.75} />
+          <Bloom mipmapBlur intensity={1.05} luminanceThreshold={0.8} luminanceSmoothing={0.25} radius={0.75} />
+          <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
+          <Vignette eskil={false} offset={0.22} darkness={0.7} />
+          <Noise premultiply blendFunction={BlendFunction.SOFT_LIGHT} opacity={0.1} />
         </EffectComposer>
       )}
     </>

@@ -9,6 +9,8 @@ export function createSharedUniforms() {
     uFogDensity: { value: 0.0032 },
     /** Dims the surrounding city while the camera focuses on the tower. */
     uFocus: { value: 0 },
+    /** Night environment rendered in Blender (equirectangular HDR). */
+    uEnv: { value: null as THREE.Texture | null },
   }
 }
 export type SharedUniforms = ReturnType<typeof createSharedUniforms>
@@ -16,6 +18,14 @@ export type SharedUniforms = ReturnType<typeof createSharedUniforms>
 const fogChunk = /* glsl */ `
   float fogFactor = 1.0 - exp(-uFogDensity * uFogDensity * vViewDepth * vViewDepth);
   col = mix(col, uFogColor, clamp(fogFactor, 0.0, 1.0));
+`
+
+const envChunk = /* glsl */ `
+  uniform sampler2D uEnv;
+  vec3 envSample(vec3 d) {
+    vec2 uv = vec2(atan(d.z, d.x) * 0.1591549 + 0.5, asin(clamp(d.y, -1.0, 1.0)) * 0.3183099 + 0.5);
+    return texture2D(uEnv, uv).rgb;
+  }
 `
 
 const hash = /* glsl */ `
@@ -51,6 +61,13 @@ export function skyMaterial(u: SharedUniforms) {
         dusk = mix(dusk, duskTop, smoothstep(0.15, 0.6, h));
         vec3 night = mix(nightHorizon, nightTop, smoothstep(0.0, 0.45, h));
         vec3 col = mix(dusk, night, uNight);
+        // city glow on the horizon and a soft blue band above it
+        float haze = exp(-max(h, 0.0) * 28.0);
+        col += (vec3(0.045, 0.03, 0.026) * haze + vec3(0.006, 0.026, 0.04) * exp(-max(h, 0.0) * 7.0)) * uNight;
+        // moon with a wide halo
+        vec3 moonDir = normalize(vec3(-0.55, 0.42, -0.72));
+        float md = max(dot(vDir, moonDir), 0.0);
+        col += vec3(0.75, 0.85, 1.0) * (smoothstep(0.99955, 0.9997, md) * 2.4 + pow(md, 60.0) * 0.07 + pow(md, 8.0) * 0.015) * uNight;
         // low sun glow in the west at dusk
         vec3 sunDir = normalize(vec3(-1.0, 0.04, -0.35));
         float sun = pow(max(dot(vDir, sunDir), 0.0), 24.0);
@@ -160,6 +177,13 @@ export function buildingMaterial(u: SharedUniforms) {
           float beacon = step(0.93, vSeed) * pulse * smoothstep(0.9, 0.3, length(vWorld.xz - vCenter));
           col += vec3(3.0, 0.1, 0.05) * beacon * uNight * step(0.5, n.y);
         }
+        // cool moonlight on the faces turned toward the moon, darker toward the street
+        vec3 moonDir = normalize(vec3(-0.55, 0.42, -0.72));
+        col += vec3(0.02, 0.03, 0.05) * max(dot(n, moonDir), 0.0) * uNight;
+        col *= 0.45 + 0.55 * smoothstep(0.0, 18.0, vWorld.y);
+        // a thin light line around the top of the tallest towers
+        float crownLine = step(36.0, vSize.y) * step(abs(n.y), 0.5) * smoothstep(0.7, 0.2, abs(vLocal.y - vSize.y + 0.9));
+        col += mix(vec3(0.4, 0.75, 1.0), vec3(1.0, 0.75, 0.45), step(0.5, fract(vSeed * 7.0))) * crownLine * uNight * 1.6;
         col *= 1.0 - 0.7 * uFocus;
         ${fogChunk}
         gl_FragColor = vec4(col, 1.0);
@@ -198,32 +222,39 @@ export function glassMaterial(u: SharedUniforms, extra: { uLit: { value: number 
       varying vec3 vNormal;
       varying float vViewDepth;
       ${hash}
+      ${envChunk}
       void main() {
         vec3 n = normalize(vNormal);
-        vec3 viewDir = normalize(cameraPosition - vWorld);
-        float fres = pow(1.0 - max(dot(n, viewDir), 0.0), 3.0);
-        vec3 r = reflect(-viewDir, n);
+        vec3 V = normalize(cameraPosition - vWorld);
+        float ndv = max(dot(n, V), 0.0);
+        float fres = 0.05 + 0.95 * pow(1.0 - ndv, 4.0);
+        vec3 r = reflect(-V, n);
         vec3 skyDusk = mix(vec3(0.8, 0.3, 0.1), vec3(0.06, 0.04, 0.1), smoothstep(-0.1, 0.5, r.y));
-        vec3 skyNight = mix(vec3(0.01, 0.04, 0.06), vec3(0.001, 0.003, 0.008), smoothstep(-0.1, 0.5, r.y));
-        vec3 refl = mix(skyDusk, skyNight, uNight);
-        vec3 col = vec3(0.004, 0.025, 0.035) + refl * (0.3 + 0.7 * fres);
+        vec3 refl = mix(skyDusk, envSample(r) * 1.4, uNight);
 
-        float u = abs(n.x) > 0.5 ? vWorld.z : vWorld.x;
-        vec2 g = vec2(u / 2.0, vWorld.y / 3.4);
-        vec2 f = fract(g);
-        vec2 aa = max(fwidth(g), vec2(0.0001));
-        vec2 lo = vec2(0.04, 0.05);
-        vec2 hi = vec2(0.96, 0.95);
-        vec2 inside = smoothstep(lo - aa, lo + aa, f) - smoothstep(hi - aa, hi + aa, f);
-        float mull = 1.0 - clamp(inside.x * inside.y, 0.0, 1.0);
-        float rr = hash(floor(g));
+        // one pane per 2 m between the fins, one row per floor
+        vec3 t = normalize(cross(vec3(0.0, 1.0, 0.0), n));
+        vec2 g = vec2(dot(vWorld, t) / 2.0, (vWorld.y - 0.2) / 3.4);
+        vec2 cell = floor(g);
+        float rr = hash(cell);
         float lit = smoothstep(rr - 0.03, rr + 0.03, 0.35 + 0.55 * uLit) * uNight;
-        col += vec3(0.9, 0.75, 0.5) * lit * (0.08 + 0.9 * uLit) * (0.6 + 0.4 * fract(rr * 7.3)) * (1.0 - mull);
-        col = mix(col, vec3(0.05, 0.08, 0.1), mull * 0.9);
-        col += vec3(0.05, 0.6, 0.75) * mull * uLit * uNight * 1.6;
+
+        // rooms behind the glass: a back wall 3.5 m inside gives the ceiling lights depth
+        vec3 back = vWorld - V * (3.5 / max(ndv, 0.3));
+        float fy = fract((back.y - 0.2) / 3.4);
+        float ceiling = smoothstep(0.78, 0.82, fy) * (1.0 - smoothstep(0.85, 0.88, fy));
+        float room = 0.25 + 0.75 * smoothstep(0.05, 0.8, fy);
+        vec3 tone = mix(vec3(1.0, 0.74, 0.46), vec3(0.78, 0.9, 1.0), step(0.78, fract(rr * 5.1)));
+        vec3 interior = tone * lit * (0.08 + 0.85 * uLit) * (room * 0.55 + ceiling * 2.2) * (0.6 + 0.4 * fract(rr * 7.3));
+
+        vec3 col = vec3(0.004, 0.02, 0.028) * (1.0 - fres) + interior * (1.0 - fres * 0.8) + refl * fres;
+        // teal line along each floor edge once the tower is lit
+        vec2 aa = max(fwidth(g), vec2(0.0001));
+        float edge = 1.0 - smoothstep(0.0, 0.03 + aa.y, fract(g.y));
+        col += vec3(0.05, 0.6, 0.75) * edge * uLit * uNight * 2.2;
 
         ${fogChunk}
-        float alpha = mix(0.92, 0.14, uXray);
+        float alpha = mix(mix(0.9, 0.97, fres), 0.12, uXray);
         gl_FragColor = vec4(col, alpha);
       }
     `,

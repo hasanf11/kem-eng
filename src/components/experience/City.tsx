@@ -1,5 +1,6 @@
 'use client'
 
+import { useGLTF } from '@react-three/drei'
 import { useLayoutEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { buildingMaterial, type SharedUniforms } from './materials'
@@ -7,10 +8,18 @@ import { BLOCK, CITY_EXTENT, GRID, rng, STREET, streetLines } from './world'
 
 type Props = { uniforms: SharedUniforms; density: number }
 
+/** Rooftop plant modelled in Blender (see scripts/blender/kem_assets.py). */
+const ROOF_MODEL = '/experience/roofkit.glb'
+useGLTF.preload(ROOF_MODEL, false, false)
+const ROOF_KINDS = ['Roof0', 'Roof1', 'Roof2'] as const
+type RoofNodes = Record<(typeof ROOF_KINDS)[number], THREE.Mesh>
+
 /** Surrounding city blocks, streets and lane markings. */
 export function City({ uniforms, density }: Props) {
   const buildings = useRef<THREE.InstancedMesh>(null)
   const dashes = useRef<THREE.InstancedMesh>(null)
+  const roofs = useRef<(THREE.InstancedMesh | null)[]>([])
+  const { nodes: roofNodes } = useGLTF(ROOF_MODEL, false, false) as unknown as { nodes: RoofNodes }
 
   const layout = useMemo(() => {
     const rand = rng(7)
@@ -49,6 +58,24 @@ export function City({ uniforms, density }: Props) {
     return items
   }, [density])
 
+  // Plant on the larger roofs, one of three kinds per building
+  const roofLayout = useMemo(() => {
+    const rand = rng(21)
+    const kinds: { x: number; y: number; z: number; s: number; rot: number }[][] = ROOF_KINDS.map(() => [])
+    for (const b of layout) {
+      if (Math.min(b.w, b.d) < 7 || rand() > 0.8) continue
+      const kind = Math.floor(rand() * ROOF_KINDS.length)
+      kinds[kind].push({
+        x: b.x + (rand() - 0.5) * b.w * 0.2,
+        y: b.h,
+        z: b.z + (rand() - 0.5) * b.d * 0.2,
+        s: THREE.MathUtils.clamp(Math.min(b.w, b.d) / 10, 0.75, 1.5),
+        rot: Math.floor(rand() * 4) * (Math.PI / 2),
+      })
+    }
+    return kinds
+  }, [layout])
+
   const dashLayout = useMemo(() => {
     const items: { x: number; z: number; rot: number }[] = []
     for (const line of streetLines) {
@@ -85,7 +112,16 @@ export function City({ uniforms, density }: Props) {
       })
       dash.instanceMatrix.needsUpdate = true
     }
-  }, [layout, dashLayout])
+    roofLayout.forEach((items, k) => {
+      const mesh = roofs.current[k]
+      if (!mesh) return
+      items.forEach((r, i) => {
+        m.compose(new THREE.Vector3(r.x, r.y, r.z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), r.rot), new THREE.Vector3(r.s, r.s, r.s))
+        mesh.setMatrixAt(i, m)
+      })
+      mesh.instanceMatrix.needsUpdate = true
+    })
+  }, [layout, dashLayout, roofLayout])
 
   return (
     <group>
@@ -97,11 +133,11 @@ export function City({ uniforms, density }: Props) {
         <group key={line}>
           <mesh rotation-x={-Math.PI / 2} position={[0, 0.005, line]}>
             <planeGeometry args={[CITY_EXTENT * 2, STREET]} />
-            <meshStandardMaterial color="#06080b" roughness={0.6} metalness={0.2} />
+            <meshStandardMaterial color="#05070a" roughness={0.32} metalness={0.55} envMapIntensity={0.7} />
           </mesh>
           <mesh rotation-x={-Math.PI / 2} position={[line, 0.006, 0]}>
             <planeGeometry args={[STREET, CITY_EXTENT * 2]} />
-            <meshStandardMaterial color="#06080b" roughness={0.6} metalness={0.2} />
+            <meshStandardMaterial color="#05070a" roughness={0.32} metalness={0.55} envMapIntensity={0.7} />
           </mesh>
         </group>
       ))}
@@ -109,6 +145,19 @@ export function City({ uniforms, density }: Props) {
         <planeGeometry args={[1, 1]} />
         <meshBasicMaterial color="#5c6670" transparent opacity={0.5} />
       </instancedMesh>
+      {ROOF_KINDS.map((kind, k) => (
+        <instancedMesh
+          key={kind}
+          ref={(el) => {
+            roofs.current[k] = el
+          }}
+          args={[roofNodes[kind].geometry, undefined, Math.max(1, roofLayout[k].length)]}
+          count={roofLayout[k].length}
+          frustumCulled={false}
+        >
+          <meshStandardMaterial color="#262a31" metalness={0.6} roughness={0.5} envMapIntensity={0.5} />
+        </instancedMesh>
+      ))}
       <instancedMesh ref={buildings} args={[undefined, material, layout.length]} frustumCulled={false}>
         <boxGeometry args={[1, 1, 1]} />
       </instancedMesh>

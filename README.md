@@ -174,6 +174,19 @@ Visitors choose which cookies they allow in the cookie banner, and can change th
 
 Articles are written in the admin under Content › Insights (rich text, cover image, category and disciplines) and questions under Content › FAQ. Both have drafts: only published entries appear on `/insights` and `/faq`. Until the first article or question is published, the site shows clearly marked sample content. Managers and editors can write both.
 
+## Home 3D scene models
+
+The tower floors, façade fins, crown, podium, rooftop plant and the night lighting
+(`public/experience/`) are made in Blender by `scripts/blender/kem_assets.py`.
+To change them, edit the script and run it with Blender's Python module:
+
+```bash
+python3.13 -m venv .blender && .blender/bin/pip install bpy
+.blender/bin/python scripts/blender/kem_assets.py -- public/experience
+```
+
+The files are plain glTF and HDR, so the site needs no extra decoders.
+
 ## Interactive 3D case studies
 
 Up to three projects can carry an interactive 3D case study (`/projects/<slug>/3d`). In the admin, pick the case study in the project's sidebar ("Case study"). Each case study is an illustrative model defined in `src/content/caseStudies/`, with a guided tour of its systems, layer toggles per discipline, an x-ray slider and a section cut. Case studies are switched on in `liveCaseStudies` in `src/lib/nav.ts`. Three are included: a high-rise tower (`tower`), a hospital extension built beside a working hospital (`hospital`) and a beach resort with its own utility plants (`resort`).

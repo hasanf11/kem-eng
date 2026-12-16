@@ -1,5 +1,6 @@
 'use client'
 
+import { useGLTF } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
@@ -10,6 +11,15 @@ import { CRANE, FLOOR_H, FLOORS, TOWER_W } from './world'
 
 const COLS_PER_SIDE = 4
 const COLUMNS = (COLS_PER_SIDE - 1) * 4
+
+/** Tower parts modelled in Blender (see scripts/blender/kem_assets.py). Plain glTF: no decoders needed. */
+export const TOWER_MODEL = '/experience/tower.glb'
+useGLTF.preload(TOWER_MODEL, false, false)
+
+type TowerNodes = Record<'Slab' | 'Column' | 'Glass' | 'Frame' | 'Crown' | 'CrownGlow' | 'Podium' | 'PodiumGlow' | 'Trees', THREE.Mesh>
+
+/** Centre of each chamfered corner, pushed out to the corner fin. */
+const CORNER = TOWER_W / 2 + 0.15 - 0.7 + 0.45
 
 export type TowerUniforms = { uLit: { value: number }; uXray: { value: number } }
 
@@ -28,8 +38,11 @@ export function Tower({ uniforms, towerUniforms }: { uniforms: SharedUniforms; t
   const columns = useRef<THREE.InstancedMesh>(null)
   const core = useRef<THREE.Mesh>(null)
   const glass = useRef<THREE.InstancedMesh>(null)
-  const crown = useRef<THREE.Mesh>(null)
+  const frame = useRef<THREE.InstancedMesh>(null)
+  const crown = useRef<THREE.Group>(null)
   const crownMat = useRef<THREE.MeshBasicMaterial>(null)
+  const podiumGlow = useRef<THREE.MeshBasicMaterial>(null)
+  const { nodes } = useGLTF(TOWER_MODEL, false, false) as unknown as { nodes: TowerNodes }
   const workLights = useRef<THREE.Mesh>(null)
   const structure = useRef<THREE.MeshStandardMaterial[]>([])
   const stripMat = useMemo(() => new THREE.MeshBasicMaterial({ toneMapped: false, transparent: true, opacity: 0 }), [])
@@ -38,7 +51,7 @@ export function Tower({ uniforms, towerUniforms }: { uniforms: SharedUniforms; t
 
   const columnOffsets = useMemo(() => {
     const out: [number, number][] = []
-    const half = TOWER_W / 2 - 0.6
+    const half = TOWER_W / 2 - 1.1
     for (let i = 0; i < COLS_PER_SIDE; i++) {
       const t = -half + (i * (half * 2)) / (COLS_PER_SIDE - 1)
       out.push([t, -half], [half, t], [-t, half], [-half, -t])
@@ -47,18 +60,9 @@ export function Tower({ uniforms, towerUniforms }: { uniforms: SharedUniforms; t
   }, [])
 
   const tmp = useMemo(() => ({ m: new THREE.Matrix4(), q: new THREE.Quaternion(), p: new THREE.Vector3(), s: new THREE.Vector3() }), [])
-  const sides = useMemo(
-    () => [
-      { pos: [0, TOWER_W / 2 + 0.15] as const, rot: 0 },
-      { pos: [TOWER_W / 2 + 0.15, 0] as const, rot: Math.PI / 2 },
-      { pos: [0, -TOWER_W / 2 - 0.15] as const, rot: Math.PI },
-      { pos: [-TOWER_W / 2 - 0.15, 0] as const, rot: -Math.PI / 2 },
-    ],
-    [],
-  )
-
   useFrame(() => {
     const { build, facade, xray } = state.current.phases
+    const top = FLOORS * FLOOR_H
     // X-ray: the structure turns translucent so the services show through
     structure.current.forEach((mat) => {
       mat.opacity = 1 - 0.88 * xray
@@ -77,10 +81,10 @@ export function Tower({ uniforms, towerUniforms }: { uniforms: SharedUniforms; t
     if (slabs.current && columns.current) {
       for (let i = 0; i < FLOORS; i++) {
         const visible = i < floorsDone
-        m.compose(p.set(0, (i + 1) * FLOOR_H, 0), q.identity(), visible ? s.set(TOWER_W + 0.6, 0.38, TOWER_W + 0.6) : s.set(0, 0, 0))
+        m.compose(p.set(0, (i + 1) * FLOOR_H, 0), q.identity(), visible ? s.set(1, 1, 1) : s.set(0, 0, 0))
         slabs.current.setMatrixAt(i, m)
         columnOffsets.forEach(([cx, cz], c) => {
-          m.compose(p.set(cx, i * FLOOR_H + FLOOR_H / 2, cz), q.identity(), visible ? s.set(0.55, FLOOR_H, 0.55) : s.set(0, 0, 0))
+          m.compose(p.set(cx, i * FLOOR_H + FLOOR_H / 2, cz), q.identity(), visible ? s.set(1, FLOOR_H, 1) : s.set(0, 0, 0))
           columns.current!.setMatrixAt(i * COLUMNS + c, m)
         })
       }
@@ -95,21 +99,16 @@ export function Tower({ uniforms, towerUniforms }: { uniforms: SharedUniforms; t
       core.current.position.y = h / 2
     }
 
-    // Glass façade closes from the bottom up
-    if (glass.current) {
+    // Glass façade and its fins close from the bottom up
+    if (glass.current && frame.current) {
       for (let i = 0; i < FLOORS; i++) {
         const k = THREE.MathUtils.clamp(facade * (FLOORS + 4) - i, 0, 1)
-        sides.forEach((side, si) => {
-          const scaleY = k * FLOOR_H
-          m.compose(
-            p.set(side.pos[0], i * FLOOR_H + scaleY / 2 + 0.2, side.pos[1]),
-            q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), side.rot),
-            k > 0 ? s.set(TOWER_W + 0.3, scaleY, 0.12) : s.set(0, 0, 0),
-          )
-          glass.current!.setMatrixAt(i * 4 + si, m)
-        })
+        m.compose(p.set(0, i * FLOOR_H + 0.2, 0), q.identity(), k > 0 ? s.set(1, k * FLOOR_H, 1) : s.set(0, 0, 0))
+        glass.current.setMatrixAt(i, m)
+        frame.current.setMatrixAt(i, m)
       }
       glass.current.instanceMatrix.needsUpdate = true
+      frame.current.instanceMatrix.needsUpdate = true
     }
 
     // Work lights on the top deck while building
@@ -121,52 +120,65 @@ export function Tower({ uniforms, towerUniforms }: { uniforms: SharedUniforms; t
 
     // Crown appears with the façade
     if (crown.current && crownMat.current) {
-      const top = FLOORS * FLOOR_H
-      crown.current.position.y = top + 2.2
-      crown.current.scale.setScalar(Math.max(0.0001, THREE.MathUtils.smoothstep(facade, 0.85, 1)))
+      crown.current.position.y = top + 0.2
+      const grow = THREE.MathUtils.smoothstep(facade, 0.85, 1)
+      crown.current.scale.set(1, Math.max(0.0001, grow), 1)
+      crown.current.visible = grow > 0.001
       const lit = towerUniforms.uLit.value
-      crownMat.current.color.setRGB(0.12 + lit * 0.4, 0.64 + lit * 2.2, 0.7 + lit * 2.4)
+      crownMat.current.color.setRGB(0.12 + lit * 0.5, 0.64 + lit * 2.6, 0.7 + lit * 2.9)
+    }
+    if (podiumGlow.current) {
+      const n = uniforms.uNight.value
+      podiumGlow.current.color.setRGB(0.1 * (0.4 + 2 * n), 0.64 * (0.4 + 2 * n), 0.72 * (0.4 + 2 * n))
     }
   })
 
   return (
     <group>
-      {/* site hoarding and podium */}
-      <mesh position={[0, 0.1, 0]} receiveShadow>
-        <boxGeometry args={[30, 0.2, 30]} />
-        <meshStandardMaterial color="#1a1f27" roughness={0.9} />
+      {/* podium, plaza and planting */}
+      <mesh geometry={nodes.Podium.geometry} receiveShadow>
+        <meshStandardMaterial color="#20242b" roughness={0.55} metalness={0.15} envMapIntensity={0.8} />
+      </mesh>
+      <mesh geometry={nodes.PodiumGlow.geometry}>
+        <meshBasicMaterial ref={podiumGlow} toneMapped={false} />
+      </mesh>
+      <mesh geometry={nodes.Trees.geometry}>
+        <meshStandardMaterial color="#163026" roughness={0.85} flatShading envMapIntensity={0.6} />
       </mesh>
       <mesh ref={core} position={[0, 0, 0]}>
         <boxGeometry args={[6, 1, 6]} />
         <meshStandardMaterial ref={(m) => { if (m) structure.current[0] = m }} color="#9aa3ad" roughness={0.85} />
       </mesh>
-      <instancedMesh ref={slabs} args={[undefined, undefined, FLOORS]} frustumCulled={false}>
-        <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial ref={(m) => { if (m) structure.current[1] = m }} color="#b7bec6" roughness={0.8} />
+      <instancedMesh ref={slabs} args={[nodes.Slab.geometry, undefined, FLOORS]} frustumCulled={false}>
+        <meshStandardMaterial ref={(m) => { if (m) structure.current[1] = m }} color="#c3c9d0" roughness={0.6} envMapIntensity={0.9} />
       </instancedMesh>
-      <instancedMesh ref={columns} args={[undefined, undefined, FLOORS * COLUMNS]} frustumCulled={false}>
-        <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial ref={(m) => { if (m) structure.current[2] = m }} color="#8d959e" roughness={0.85} />
+      <instancedMesh ref={columns} args={[nodes.Column.geometry, undefined, FLOORS * COLUMNS]} frustumCulled={false}>
+        <meshStandardMaterial ref={(m) => { if (m) structure.current[2] = m }} color="#9aa2ab" roughness={0.7} />
       </instancedMesh>
-      <instancedMesh ref={glass} args={[undefined, glassMat, FLOORS * 4]} frustumCulled={false}>
-        <boxGeometry args={[1, 1, 1]} />
+      <instancedMesh ref={frame} args={[nodes.Frame.geometry, undefined, FLOORS]} frustumCulled={false}>
+        <meshStandardMaterial ref={(m) => { if (m) structure.current[3] = m }} color="#aab3bf" metalness={0.9} roughness={0.26} envMapIntensity={2.4} />
       </instancedMesh>
+      <instancedMesh ref={glass} args={[nodes.Glass.geometry, glassMat, FLOORS]} frustumCulled={false} renderOrder={2} />
       <mesh ref={workLights}>
         <boxGeometry args={[TOWER_W - 1, 0.15, TOWER_W - 1]} />
         <meshBasicMaterial color={[2.2, 1.9, 1.4]} toneMapped={false} transparent opacity={0.25} />
       </mesh>
-      {/* corner light strips for the finished tower */}
+      {/* light strips on the chamfered corners of the finished tower */}
       {[-1, 1].flatMap((x) =>
         [-1, 1].map((z) => (
-          <mesh key={`${x}${z}`} material={stripMat} position={[x * (TOWER_W / 2 + 0.25), (FLOORS * FLOOR_H) / 2, z * (TOWER_W / 2 + 0.25)]}>
-            <boxGeometry args={[0.2, FLOORS * FLOOR_H, 0.2]} />
+          <mesh key={`${x}${z}`} material={stripMat} position={[x * CORNER, (FLOORS * FLOOR_H) / 2, z * CORNER]}>
+            <boxGeometry args={[0.16, FLOORS * FLOOR_H, 0.16]} />
           </mesh>
         )),
       )}
-      <mesh ref={crown}>
-        <boxGeometry args={[TOWER_W + 0.6, 4, TOWER_W + 0.6]} />
-        <meshBasicMaterial ref={crownMat} toneMapped={false} wireframe />
-      </mesh>
+      <group ref={crown}>
+        <mesh geometry={nodes.Crown.geometry}>
+          <meshStandardMaterial color="#9aa4b0" metalness={0.9} roughness={0.25} envMapIntensity={1.6} />
+        </mesh>
+        <mesh geometry={nodes.CrownGlow.geometry}>
+          <meshBasicMaterial ref={crownMat} toneMapped={false} />
+        </mesh>
+      </group>
     </group>
   )
 }
