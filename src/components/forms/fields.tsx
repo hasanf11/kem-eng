@@ -95,11 +95,11 @@ export const Checkbox = forwardRef<HTMLInputElement, { label: ReactNode; error?:
   return (
     <div className={cn('grid gap-1', className)}>
       <label htmlFor={id} className="flex cursor-pointer items-start gap-3 text-sm text-paper/90">
-        <input ref={ref} id={id} type="checkbox" aria-invalid={!!error} className="mt-0.5 h-4 w-4 shrink-0 accent-teal-bright" {...props} />
+        <input ref={ref} id={id} type="checkbox" aria-invalid={!!error} className="mt-0.5 h-5 w-5 shrink-0 accent-teal-bright sm:h-4 sm:w-4" {...props} />
         <span>{label}</span>
       </label>
       {error && (
-        <p role="alert" className="ps-7 text-xs text-red-300">
+        <p role="alert" className="ps-8 text-xs text-red-300 sm:ps-7">
           {t.has(`errors.${error.message}` as 'errors.required') ? t(`errors.${error.message}` as 'errors.required') : t('errors.invalid')}
         </p>
       )}

@@ -19,8 +19,8 @@ export async function Footer() {
     <footer data-theme="dark" className="relative mt-24 border-t border-white/5 bg-[#0a1118] text-paper">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_20rem_at_15%_0%,rgb(23_126_141/0.16),transparent_70%)]" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-teal-bright/60 to-transparent" />
-      <div className="container-kem grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12">
-        <div className="sm:col-span-2 lg:col-span-4">
+      <div className="container-kem grid grid-cols-2 gap-x-6 gap-y-10 py-14 sm:gap-12 sm:py-16 lg:grid-cols-12">
+        <div className="col-span-2 lg:col-span-4">
           <Link href="/" aria-label="KEM Engineering" className="inline-block">
             <Logo variant="stacked" />
           </Link>
@@ -31,11 +31,11 @@ export async function Footer() {
         {footerNav.map((group) => (
           <nav key={group.group} aria-label={t(`footer.${group.group}`)} className="lg:col-span-2">
             <h2 className="text-sm font-semibold text-white">{t(`footer.${group.group}`)}</h2>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-3 space-y-0.5 sm:mt-4">
               {group.group === 'services'
                 ? disciplines.map((d) => (
                     <li key={d.code}>
-                      <Link href={`/services/${d.slug}`} className="flex items-center gap-2 text-sm text-mist transition hover:text-white">
+                      <Link href={`/services/${d.slug}`} className="flex items-center gap-2 py-1.5 text-sm text-mist transition hover:text-white">
                         <span className="h-1.5 w-1.5 rounded-full" style={{ background: d.color }} />
                         {tr(d.name, locale)}
                       </Link>
@@ -43,7 +43,7 @@ export async function Footer() {
                   ))
                 : group.items.map((item) => (
                     <li key={item.key}>
-                      <Link href={item.href} className="text-sm text-mist transition hover:text-white">
+                      <Link href={item.href} className="block py-1.5 text-sm text-mist transition hover:text-white">
                         {t(`nav.${item.key}`)}
                       </Link>
                     </li>
@@ -54,28 +54,28 @@ export async function Footer() {
 
         <div className="lg:col-span-2">
           <h2 className="text-sm font-semibold text-white">{t('footer.reach')}</h2>
-          <ul className="mt-4 space-y-3 text-sm text-mist">
+          <ul className="mt-3 space-y-0.5 text-sm text-mist sm:mt-4">
             <li>
-              <a href={`mailto:${site.email}`} className="flex items-center gap-3 hover:text-white">
+              <a href={`mailto:${site.email}`} className="flex items-center gap-3 py-2 hover:text-white">
                 <Icon name="mail" className="h-4 w-4 text-teal-bright" /> {site.email}
               </a>
             </li>
             <li>
-              <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="flex items-center gap-3 hover:text-white" dir="ltr">
+              <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="flex items-center gap-3 py-2 hover:text-white" dir="ltr">
                 <Icon name="phone" className="h-4 w-4 text-teal-bright" /> {site.phone}
               </a>
             </li>
             <li>
-              <a href={`tel:${site.secondOffice.phone.replace(/\s/g, '')}`} className="flex items-center gap-3 hover:text-white" dir="ltr">
+              <a href={`tel:${site.secondOffice.phone.replace(/\s/g, '')}`} className="flex items-center gap-3 py-2 hover:text-white" dir="ltr">
                 <Icon name="phone" className="h-4 w-4 text-teal-bright" /> {site.secondOffice.phone}
               </a>
             </li>
             <li>
-              <a href={whatsappUrl(undefined, site.whatsapp)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-white">
+              <a href={whatsappUrl(undefined, site.whatsapp)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 py-2 hover:text-white">
                 <Icon name="whatsapp" className="h-4 w-4 text-teal-bright" /> {t('common.whatsapp')}
               </a>
             </li>
-            <li className="flex items-center gap-3">
+            <li className="flex items-center gap-3 py-2">
               <Icon name="pin" className="h-4 w-4 text-teal-bright" /> {t('footer.builtFor')}
             </li>
           </ul>
@@ -92,7 +92,7 @@ export async function Footer() {
       <div className="border-t border-white/5">
         <div className="container-kem flex flex-col items-start gap-3 py-6 text-xs text-mist [[data-assistant]_&]:pb-24">
           <p>{t('footer.rights', { year })}</p>
-          <nav aria-label={t('legal.nav')} className="flex flex-wrap gap-x-4 gap-y-1">
+          <nav aria-label={t('legal.nav')} className="flex flex-wrap gap-x-4 gap-y-1 [&>*]:py-1">
             {legalNav.map((item) => (
               <Link key={item.key} href={item.href} className="hover:text-white">
                 {t(`legal.short.${item.key}`)}

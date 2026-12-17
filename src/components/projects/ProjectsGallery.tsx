@@ -31,12 +31,12 @@ export function ProjectsGallery({ projects }: { projects: Project[] }) {
   )
 
   const sectors = projectTypes.filter((s) => projects.some((p) => p.sector === s))
-  const select = 'rounded-full border border-line bg-ink px-4 py-2.5 text-sm text-white focus:border-teal-bright'
+  const select = 'w-full min-w-0 rounded-full border border-line bg-ink px-4 py-2.5 text-sm text-white focus:border-teal-bright sm:w-auto'
   const active = Object.values(f).some(Boolean)
 
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-3" role="group" aria-label={t('projects.filters')}>
+      <div className="grid grid-cols-2 items-center gap-2 sm:flex sm:flex-wrap sm:gap-3" role="group" aria-label={t('projects.filters')}>
         <select aria-label={t('calc.projectType')} value={f.sector} onChange={(e) => setF({ ...f, sector: e.target.value })} className={select}>
           <option value="">{t('projects.allSectors')}</option>
           {sectors.map((s) => (
@@ -61,31 +61,31 @@ export function ProjectsGallery({ projects }: { projects: Project[] }) {
             </option>
           ))}
         </select>
-        <div className="flex gap-1 rounded-full border border-line p-1">
+        <div className="col-span-2 flex gap-1 rounded-full border border-line p-1 sm:col-span-1">
           {(['', ...locations] as const).map((r) => (
             <button
               key={r || 'all'}
               type="button"
               aria-pressed={f.region === r}
               onClick={() => setF({ ...f, region: r })}
-              className={cn('rounded-full px-3.5 py-1.5 text-sm transition', f.region === r ? 'bg-teal text-on-teal' : 'text-mist hover:text-white')}
+              className={cn('flex-1 rounded-full px-3.5 py-2 text-sm transition sm:flex-none sm:py-1.5', f.region === r ? 'bg-teal text-on-teal' : 'text-mist hover:text-white')}
             >
               {r ? t(`calc.locations.${r}`) : t('projects.allRegions')}
             </button>
           ))}
         </div>
         {active && (
-          <button type="button" onClick={() => setF(empty)} className="text-sm text-teal-soft underline">
+          <button type="button" onClick={() => setF(empty)} className="justify-self-start py-2 text-sm text-teal-soft underline">
             {t('projects.reset')}
           </button>
         )}
-        <p className="ms-auto text-sm text-mist" aria-live="polite">
+        <p className="justify-self-end text-sm text-mist sm:ms-auto" aria-live="polite">
           {t('projects.count', { count: shown.length })}
         </p>
       </div>
 
       {shown.length ? (
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
           {shown.map((p) => (
             <li key={p.slug}>
               <ProjectCard project={p} href={projectLinksLive ? `/projects/${p.slug}` : undefined} />

@@ -4,7 +4,8 @@
     "deploymentEnabled": {
       "*": false,
       "**": false,
-      "stage": true
+      "stage": true,
+      "full-site": true
     }
   }
 }

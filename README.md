@@ -90,7 +90,8 @@ Work happens on `dev`. Each finished release unit is marked with a `release/NN-<
 The `stage` branch is a preview of the website for review. It opens only the home page and the services pages, with the full header and footer; every other page shows a short "coming soon" page, and the admin and API routes are closed.
 
 - Deploy the `stage` branch on Vercel with one variable: `STAGE_PREVIEW=1`. No database, keys or other services are needed.
-- `vercel.json` lets Vercel build only the `stage` branch. Before going live, change it so `main` builds (for example `"main": true`) or remove the rule.
+- The `full-site` branch deploys the whole website for internal review; it ignores `STAGE_PREVIEW` and shows every page.
+- `vercel.json` lets Vercel build only the `stage` and `full-site` branches. Before going live, change it so `main` builds (for example `"main": true`) or remove the rule.
 - The preview is kept out of search results.
 
 ## Going live on kem-eng.com

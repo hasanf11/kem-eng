@@ -12,7 +12,7 @@ export function InsightCard({ insight: a }: { insight: InsightSummary }) {
   const locale = useLocale()
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-ink transition hover:border-white/20">
-      <div className="relative aspect-[16/9] overflow-hidden bg-night">
+      <div className={`relative overflow-hidden bg-night ${a.cover ? 'aspect-[16/9]' : 'aspect-[16/5] sm:aspect-[16/9]'}`}>
         {a.cover ? (
           <Image src={a.cover.url} alt={a.cover.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition duration-500 group-hover:scale-[1.03]" />
         ) : (
