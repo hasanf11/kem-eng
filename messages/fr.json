@@ -1483,5 +1483,12 @@
     "engineeringReport": "Un second avis indépendant",
     "submittalsApproval": "Faites approuver vos soumissions plus vite",
     "portal": "Suivez votre projet, vos plans et vos soumissions"
+  },
+  "comingSoon": {
+    "eyebrow": "Bientôt disponible",
+    "title": "Cette page est en cours de finition.",
+    "lead": "Elle ouvrira avec le site complet. En attendant, faites la visite sur la page d'accueil ou découvrez ce que KEM conçoit.",
+    "services": "Découvrir nos services",
+    "home": "Retour à l'accueil"
   }
 }

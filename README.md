@@ -85,12 +85,20 @@ To apply migrations by hand (for example before a large deployment), run `npm ru
 
 Work happens on `dev`. Each finished release unit is marked with a `release/NN-<name>` branch. Release branches are merged into `main` in order with "Squash and merge". Never push to `main` directly and never rewrite a release branch.
 
+## Preview build (stage)
+
+The `stage` branch is a preview of the website for review. It opens only the home page and the services pages, with the full header and footer; every other page shows a short "coming soon" page, and the admin and API routes are closed.
+
+- Deploy the `stage` branch on Vercel with one variable: `STAGE_PREVIEW=1`. No database, keys or other services are needed.
+- `vercel.json` lets Vercel build only the `stage` branch. Before going live, change it so `main` builds (for example `"main": true`) or remove the rule.
+- The preview is kept out of search results.
+
 ## Going live on kem-eng.com
 
 Every production account is opened in KEM's name with KEM's work email, and the developer is added as an administrator. Production keys go only into KEM's Vercel project.
 
 1. **Supabase** (KEM, Pro plan): create the production project in a region close to KEM's clients (for example Frankfurt). Create the two storage buckets and the Auth settings described above, with `https://kem-eng.com` as the Site URL.
-2. **Vercel** (KEM, Pro plan): import the repository with `main` as the production branch, add every variable from `.env.example` with production values (`NEXT_PUBLIC_SITE_URL=https://kem-eng.com`), and switch on Analytics and Speed Insights.
+2. **Vercel** (KEM, Pro plan): import the repository with `main` as the production branch (allow `main` in `vercel.json`, see Preview build), add every variable from `.env.example` with production values (`NEXT_PUBLIC_SITE_URL=https://kem-eng.com`), and switch on Analytics and Speed Insights.
 3. **Domain**: in Vercel › Settings › Domains, add `kem-eng.com` and `www.kem-eng.com` (redirect `www` to the main domain), then create the DNS records Vercel shows at the domain registrar. HTTPS certificates are issued automatically.
 4. **Resend**: add and verify the `kem-eng.com` domain (DNS records shown by Resend), then set `EMAIL_FROM` and `KEM_INBOX_EMAIL`.
 5. **Cloudflare Turnstile**: create a widget for `kem-eng.com` and `www.kem-eng.com` and set its two keys.
