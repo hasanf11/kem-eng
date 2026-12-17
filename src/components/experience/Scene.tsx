@@ -12,7 +12,7 @@ import { createSharedUniforms, skyMaterial } from './materials'
 import { useExperience } from './store'
 import { StreetLights } from './StreetLights'
 import { Streets } from './Streets'
-import { sampleCamera } from './timeline'
+import { portraitPull, sampleCamera } from './timeline'
 import { Clash } from './Clash'
 import { Systems } from './Systems'
 import { Crane, Tower, type TowerUniforms } from './Tower'
@@ -34,7 +34,7 @@ function CameraRig() {
   useFrame((_, dt) => {
     const { pos, target } = sampleCamera(state.current.progress)
     const portrait = size.width < size.height
-    const pull = portrait ? 1.45 : 1
+    const pull = portrait ? portraitPull(pos[1]) : 1
     desired.target.set(...target)
     desired.pos.set(...pos).sub(desired.target).multiplyScalar(pull).add(desired.target)
     // subtle parallax from the pointer

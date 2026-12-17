@@ -126,9 +126,14 @@ export const cameraKeys: CameraKey[] = [
   // opens on the city at sunset, the first windows already lit
   { p: 0, pos: [122, 53, 164], target: [7, 9.5, 2.4] },
   { p: 0.08, pos: [104, 44, 150], target: [10, 8, 8] },
-  { p: 0.14, pos: [62, 3.5, 118], target: [58, 5, 20] },
-  { p: 0.2, pos: [24, 5, 92], target: [0, 12, 0] },
-  { p: 0.28, pos: [46, 26, 70], target: [0, 16, 0] },
+  // night: drop straight down into a street (never through the blocks), look along it, then rise out of it
+  { p: 0.115, pos: [62, 24, 150], target: [58, 5, 40] },
+  { p: 0.14, pos: [61.5, 4.5, 124], target: [58, 5, 20] },
+  { p: 0.16, pos: [61.5, 4.5, 116], target: [57, 5.5, 20] },
+  { p: 0.19, pos: [61.5, 32, 112], target: [20, 12, 20] },
+  // construction: over the rooftops toward the plot
+  { p: 0.22, pos: [58, 44, 86], target: [0, 10, 0] },
+  { p: 0.28, pos: [42, 32, 62], target: [0, 16, 0] },
   { p: 0.37, pos: [6, 40, 84], target: [2, 30, 0] },
   { p: 0.45, pos: [-50, 62, 62], target: [0, 44, 0] },
   { p: 0.51, pos: [-30, 26, 58], target: [0, 30, 0] },
@@ -146,7 +151,7 @@ export const cameraKeys: CameraKey[] = [
   { p: 0.651, pos: [24, 30, 26], target: [0, 33, 0] },
   { p: 0.662, pos: [-25, 8, 3], target: [-10, 1.5, -7] },
   // 4 electrical: generators and transformer at street level, then the cable trays
-  { p: 0.672, pos: [-34, 13, 24], target: [-9, 2, 6] },
+  { p: 0.672, pos: [-34, 16, 24], target: [-9, 2, 6] },
   { p: 0.683, pos: [22, 50, -30], target: [0, 45, -5] },
   // 5 low current: CCTV and data on a corner of the upper floors
   { p: 0.694, pos: [30, 66, 30], target: [7, 61, 7] },
@@ -166,6 +171,14 @@ export const cameraKeys: CameraKey[] = [
   { p: 0.95, pos: [90, 46, 130], target: [0, 38, 0] },
   { p: 1, pos: [150, 70, 195], target: [0, 38, 0] },
 ]
+
+/**
+ * How much further back the camera sits on a portrait (phone) screen, so the building fits the narrow view.
+ * Close to the ground it stays where it is: pulling back there would push it into trees and buildings.
+ */
+export function portraitPull(height: number) {
+  return 1 + 0.45 * smooth(range(height, 6, 26))
+}
 
 export function sampleCamera(p: number): { pos: Vec3; target: Vec3 } {
   const keys = cameraKeys
