@@ -23,6 +23,9 @@ export type Project = {
   cover?: { url: string; alt: string } | null
   gallery: { url: string; alt: string }[]
   videoUrl?: string | null
+  videoPoster?: string | null
+  /** True for videos taller than they are wide. */
+  videoPortrait?: boolean
   featured?: boolean
   /** Which interactive 3D case study, if any, belongs to this project. */
   caseStudy?: 'tower' | 'hospital' | 'resort' | null

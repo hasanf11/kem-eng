@@ -38,18 +38,24 @@ function fromCms(doc: Portfolio, locale: Locale): Project {
   }
 }
 
+/** Featured projects come first; the rest keep their order. Samples never lead. */
+function featuredFirst(list: Project[]) {
+  const lead = (p: Project) => !!p.featured && !p.sample
+  return [...list.filter(lead), ...list.filter((p) => !lead(p))]
+}
+
 /** Published portfolio from the admin; KEM's built-in portfolio until projects are entered there. */
 export async function getProjects(locale: Locale): Promise<Project[]> {
   try {
     const payload = await getPayloadClient()
     if (payload) {
       const res = await payload.find({ collection: 'portfolio', locale, limit: 200, depth: 1, sort: '-year', where: { _status: { equals: 'published' } } })
-      if (res.docs.length) return res.docs.map((d) => fromCms(d, locale))
+      if (res.docs.length) return featuredFirst(res.docs.map((d) => fromCms(d, locale)))
     }
   } catch (e) {
     console.error('[content] portfolio unavailable, showing samples', e instanceof Error ? e.message : e)
   }
-  return [...kemProjects, ...sampleProjects]
+  return featuredFirst([...kemProjects, ...sampleProjects])
 }
 
 export async function getProject(slug: string, locale: Locale) {

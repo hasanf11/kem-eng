@@ -161,7 +161,7 @@ export default async function ProjectPage({ params }: Props) {
         <section className="container-kem mt-16">
           <h2 className="heading-md">{t('projects.detail.video')}</h2>
           <div className="mt-6">
-            <ProjectVideo url={p.videoUrl} title={title} />
+            <ProjectVideo url={p.videoUrl} title={title} poster={p.videoPoster} portrait={p.videoPortrait} />
           </div>
         </section>
       )}

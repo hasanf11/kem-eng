@@ -28,7 +28,7 @@ export const site = {
   mapQuery: 'Bir Hasan, Beirut, Lebanon',
   regions: ['Lebanon', 'Africa', 'Gulf'],
   standards: ['ASHRAE', 'NFPA', 'BS / BS EN', 'IEC', 'FIDIC', 'BIM'],
-  partners: ['Siemens', 'Eaton', 'Ekinex'],
+  partners: ['Siemens', 'Schneider Electric', 'Eaton', 'Ekinex'],
   social: {
     instagram: 'https://www.instagram.com/kassirwael/',
     linkedin: 'https://www.linkedin.com/',

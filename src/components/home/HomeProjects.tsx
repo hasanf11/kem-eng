@@ -5,7 +5,7 @@ import { ButtonLink } from '@/components/ui/Button'
 import { Icon } from '@/components/ui/Icon'
 import { showcaseItems } from '@/lib/content/showcase'
 
-const FEATURED = ['emilian', 'iris', 'beyond', 'mixed-use-development', 'aria']
+const FEATURED = ['euphoria', 'emilian', 'iris', 'beyond', 'mixed-use-development']
 
 /** Home page section with a selection of KEM's project pictures. */
 export async function HomeProjects() {

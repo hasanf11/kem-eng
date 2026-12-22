@@ -1,11 +1,14 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
+import Image from 'next/image'
 import { useState } from 'react'
 import { Icon } from '@/components/ui/Icon'
 
 /** YouTube or Vimeo links become a privacy-friendly embed; other links play as a video file. */
 export function toEmbed(url: string): { kind: 'iframe' | 'file'; src: string } | null {
+  // Videos stored with the site.
+  if (/^\/(?!\/)/.test(url)) return { kind: 'file', src: url }
   try {
     const u = new URL(url)
     const host = u.hostname.replace(/^www\./, '')
@@ -20,25 +23,31 @@ export function toEmbed(url: string): { kind: 'iframe' | 'file'; src: string } |
   return null
 }
 
-export function ProjectVideo({ url, title }: { url: string; title: string }) {
+export function ProjectVideo({ url, title, poster, portrait }: { url: string; title: string; poster?: string | null; portrait?: boolean }) {
   const t = useTranslations('projects.detail')
   const [play, setPlay] = useState(false)
   const embed = toEmbed(url)
   if (!embed) return null
   return (
-    <div className="relative aspect-video overflow-hidden rounded-[var(--radius-card)] border border-line bg-ink">
+    <div className={`relative overflow-hidden ${portrait ? 'aspect-[9/16] w-full max-w-sm' : 'aspect-video'} rounded-[var(--radius-card)] border border-line bg-ink`}>
       {play ? (
         embed.kind === 'iframe' ? (
           <iframe src={`${embed.src}${embed.src.includes('?') ? '&' : '?'}autoplay=1`} title={title} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen className="absolute inset-0 h-full w-full" />
         ) : (
-          <video src={embed.src} controls autoPlay playsInline className="absolute inset-0 h-full w-full" />
+          <video src={embed.src} poster={poster ?? undefined} controls autoPlay playsInline className="absolute inset-0 h-full w-full" />
         )
       ) : (
         <button type="button" onClick={() => setPlay(true)} className="group absolute inset-0 flex flex-col items-center justify-center gap-3 text-white">
-          <span className="rounded-full bg-teal p-5 text-on-teal transition group-hover:scale-110">
+          {poster && (
+            <>
+              <Image src={poster} alt="" fill sizes="24rem" className="object-cover" />
+              <span className="absolute inset-0 bg-black/40" />
+            </>
+          )}
+          <span className="relative rounded-full bg-teal p-5 text-on-teal transition group-hover:scale-110">
             <Icon name="play" className="h-7 w-7" />
           </span>
-          <span className="text-sm text-mist">{t('playVideo')}</span>
+          <span className={`relative text-sm ${poster ? 'text-white' : 'text-mist'}`}>{t('playVideo')}</span>
         </button>
       )}
     </div>

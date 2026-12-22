@@ -63,35 +63,42 @@ const cities: Record<string, T> = {
   'Airport Residential, Accra': { en: 'Airport Residential, Accra', ar: 'Airport Residential، أكرا', fr: 'Airport Residential, Accra' },
   Lubumbashi: { en: 'Lubumbashi', ar: 'لوبومباشي', fr: 'Lubumbashi' },
   Beirut: { en: 'Beirut', ar: 'بيروت', fr: 'Beyrouth' },
+  Bamako: { en: 'Bamako', ar: 'باماكو', fr: 'Bamako' },
+  Zrariyeh: { en: 'Zrariyeh', ar: 'الزرارية', fr: 'Zrariyeh' },
+  Ainata: { en: 'Ainata', ar: 'عيناثا', fr: 'Aïnata' },
+  Ansar: { en: 'Ansar', ar: 'أنصار', fr: 'Ansar' },
+  'Kaakayet Aljisr': { en: 'Kaakayet Aljisr', ar: 'قعقعية الجسر', fr: 'Kaakayet Aljisr' },
+  'Al Nasrieh': { en: 'Al Nasrieh', ar: 'الناصرية', fr: 'Nassiriya' },
 }
 
 type Row = { name: string; city?: string; country: string; kind: string; year?: number; role?: string; featured?: boolean; status?: ProjectStatus }
 
 /** KEM's portfolio, as listed by KEM. */
 const rows: Row[] = [
+  { name: 'Euphoria', city: 'Airport Residential, Accra', country: 'Ghana', kind: 'Mixed-use', role: 'MEP design', featured: true, status: 'design' },
   { name: 'Emilian Residence', city: 'Accra', country: 'Ghana', kind: 'Residential', year: 2026, role: 'MEP execution', status: 'construction' },
-  { name: 'Prestige Mixed-Use Project', country: 'Ghana', kind: 'Mixed-use', year: 2025, role: 'Full MEP design', featured: true, status: 'design' },
-  { name: 'Beyond Residence', country: 'Ghana', kind: 'Residential', year: 2024, role: 'MEP execution', status: 'construction' },
-  { name: 'Trivium Residential Building', country: 'Côte d’Ivoire', kind: 'Residential', year: 2024, role: 'MEP design and construction management', status: 'construction' },
-  { name: 'Kama Mixed-Use Project', country: 'Mali', kind: 'Mixed-use', year: 2024, role: 'MEP design and construction management', status: 'construction' },
-  { name: 'Saleh Villa', country: 'Lebanon', kind: 'Private residence', year: 2023, role: 'MEP design and execution' },
-  { name: 'MK Residence', country: 'Lebanon', kind: 'Private residence', year: 2023, role: 'MEP design and execution' },
-  { name: 'GKL Residence', country: 'Ghana', kind: 'Residential', year: 2022, role: 'MEP design' },
+  { name: 'Prestige Mixed-Use Project', city: 'Accra', country: 'Ghana', kind: 'Mixed-use', year: 2025, role: 'Full MEP design', featured: true, status: 'design' },
+  { name: 'Beyond Residence', city: 'Accra', country: 'Ghana', kind: 'Residential', year: 2024, role: 'MEP execution', status: 'construction' },
+  { name: 'Trivium Residential Building', city: 'Abidjan', country: 'Côte d’Ivoire', kind: 'Residential', year: 2024, role: 'MEP design and construction management', status: 'construction' },
+  { name: 'Kama Mixed-Use Project', city: 'Bamako', country: 'Mali', kind: 'Mixed-use', year: 2024, role: 'MEP design and construction management', status: 'construction' },
+  { name: 'Saleh Villa', city: 'Zrariyeh', country: 'Lebanon', kind: 'Private residence', year: 2023, role: 'MEP design and execution' },
+  { name: 'MK Residence', city: 'Ainata', country: 'Lebanon', kind: 'Private residence', year: 2023, role: 'MEP design and execution' },
+  { name: 'GKL Residence', city: 'Accra', country: 'Ghana', kind: 'Residential', year: 2022, role: 'MEP design' },
   { name: 'G-Furniture Showroom', city: 'Lubumbashi', country: 'DR Congo', kind: 'Commercial', year: 2021, role: 'MEP design and construction management' },
   { name: 'Auto-Lubumbashi', city: 'Lubumbashi', country: 'DR Congo', kind: 'Commercial', year: 2021, role: 'MEP design and construction management' },
-  { name: 'Fayyad Villa', country: 'Lebanon', kind: 'Private residence', year: 2020, role: 'HVAC execution' },
+  { name: 'Fayyad Villa', city: 'Ansar', country: 'Lebanon', kind: 'Private residence', year: 2020, role: 'HVAC execution' },
   { name: 'Safa Villa', city: 'Zibdine', country: 'Lebanon', kind: 'Villa', year: 2020, role: 'MEP execution' },
   { name: 'Peduase Villa', city: 'Peduase', country: 'Ghana', kind: 'Villa', year: 2020, role: 'MEP execution' },
-  { name: 'Sbeity Residence', country: 'Lebanon', kind: 'Private residence', year: 2018, role: 'MEP design and execution' },
+  { name: 'Sbeity Residence', city: 'Kaakayet Aljisr', country: 'Lebanon', kind: 'Private residence', year: 2018, role: 'MEP design and execution' },
   { name: 'Zambia Villas', country: 'Zambia', kind: 'Villa compound', year: 2018, role: 'Mechanical design' },
   { name: 'Green Island', city: 'Beirut', country: 'Lebanon', kind: 'Office & mixed-use', role: 'Mechanical shop drawings' },
   { name: 'Ridge Mixed Complex', city: 'Accra', country: 'Ghana', kind: 'Office & mixed-use', role: 'Mechanical design' },
-  { name: 'Al Nasrieh Villas', country: 'Iraq', kind: 'Villa compound' },
+  { name: 'Al Nasrieh Villas', city: 'Al Nasrieh', country: 'Iraq', kind: 'Villa compound', role: 'Mechanical design' },
   { name: 'Iris', city: 'Airport Residential, Accra', country: 'Ghana', kind: 'Residential', year: 2017, role: 'Mechanical execution and construction management' },
   { name: 'Perissac Shopping Mall & Hotel Apartments', city: 'Abidjan', country: 'Côte d’Ivoire', kind: 'Hotel & mixed use', year: 2017, role: 'Mechanical design' },
   { name: 'Medrar Medical Center', city: 'South Lebanon', country: 'Lebanon', kind: 'Healthcare', year: 2016, role: 'Mechanical execution', featured: true },
   { name: 'Kin Plaza Arjaan by Rotana', city: 'Kinshasa', country: 'DR Congo', kind: 'Hospitality', year: 2016, role: 'Mechanical construction management' },
-  { name: 'Peduase Valley Resort', country: 'Ghana', kind: 'Hospitality', year: 2016, role: 'Mechanical design and execution' },
+  { name: 'Peduase Valley Resort', city: 'Peduase', country: 'Ghana', kind: 'Hospitality', year: 2016, role: 'Mechanical design and execution' },
   { name: 'Green Residence', city: 'Hamra, Beirut', country: 'Lebanon', kind: 'Residential', year: 2016, role: 'Mechanical design and construction management' },
   { name: 'Atlantic Tower', city: 'Accra', country: 'Ghana', kind: 'Hotel & mixed use', year: 2015, role: 'Mechanical design' },
   { name: 'Sky View', city: 'Juba', country: 'South Sudan', kind: 'Hospitality', year: 2014, role: 'Mechanical design and construction management' },
@@ -103,7 +110,7 @@ const rows: Row[] = [
 export const FOUNDED = 2018
 
 /** Pictures from public/projects that belong to a portfolio project. */
-const pictures: Record<string, string> = { iris: 'iris', 'beyond-residence': 'beyond', 'emilian-residence': 'emilian' }
+const pictures: Record<string, string> = { euphoria: 'euphoria', iris: 'iris', 'beyond-residence': 'beyond', 'emilian-residence': 'emilian' }
 
 const slugify = (s: string) =>
   s
@@ -115,7 +122,7 @@ const slugify = (s: string) =>
 function disciplinesOf(role = ''): DisciplineCode[] {
   if (/MEP/.test(role)) return ['HV', 'PL', 'FF', 'EL', 'LC']
   if (/HVAC/.test(role)) return ['HV']
-  if (/Mechanical/.test(role)) return ['HV', 'FF']
+  if (/Mechanical/.test(role)) return ['HV', 'PL', 'FF']
   return []
 }
 
@@ -152,6 +159,8 @@ export const kemProjects: Project[] = rows.map((r) => {
     cover: images[0] ?? null,
     gallery: images,
     videoUrl: shots?.video?.src ?? null,
+    videoPoster: shots?.video?.poster ?? null,
+    videoPortrait: shots?.video?.portrait,
     featured: !!r.featured,
     earlier,
   }

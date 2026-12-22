@@ -10,7 +10,7 @@ export type ShowcaseProject = {
   built?: boolean
   /** Number of pictures in public/projects/<slug>/, named 01.webp, 02.webp and so on. */
   count: number
-  video?: { src: string; poster: string }
+  video?: { src: string; poster: string; portrait?: boolean }
 }
 
 /**
@@ -25,7 +25,14 @@ export const showcase: ShowcaseProject[] = [
     kind: 'residentialTower',
     built: true,
     count: 4,
-    video: { src: '/projects/iris/flyover.mp4', poster: '/projects/iris/flyover-poster.webp' },
+    video: { src: '/projects/iris/flyover.mp4', poster: '/projects/iris/flyover-poster.webp', portrait: true },
+  },
+  {
+    slug: 'euphoria',
+    name: { en: 'Euphoria' },
+    kind: 'mixedUse',
+    count: 2,
+    video: { src: '/projects/euphoria/film.mp4', poster: '/projects/euphoria/film-poster.webp', portrait: true },
   },
   { slug: 'beyond', name: { en: 'Beyond Residence' }, kind: 'residential', count: 5 },
   {
