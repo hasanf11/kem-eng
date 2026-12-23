@@ -17,7 +17,8 @@ export function MapEmbed() {
         <iframe
           title={t('title')}
           src={`https://www.google.com/maps?q=${q}&output=embed`}
-          className="h-full w-full grayscale-[0.6] dark:grayscale dark:invert-[0.9] dark:hue-rotate-180"
+          // Google's light map turned dark, with its colours kept: blue roads, green parks, red pin.
+          className="h-full w-full [filter:invert(0.9)_hue-rotate(180deg)_saturate(1.5)_contrast(0.95)]"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
         />
