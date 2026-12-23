@@ -7,6 +7,7 @@ export type NavKey = 'home' | 'about' | 'contact' | 'careers' | 'startProjectPag
 export type NavItem = { key: NavKey; href: string }
 
 export const mainNav: NavItem[] = [
+  { key: 'home', href: '/' },
   { key: 'services', href: '/services' },
   { key: 'projects', href: '/projects' },
   { key: 'insights', href: '/insights' },

@@ -46,9 +46,9 @@ export function Header({ searchIndex }: { searchIndex: SearchItem[] }) {
     >
       <div
         data-solid={scrolled || open ? '' : undefined}
-        className="glass-bar pointer-events-auto mx-auto max-w-7xl rounded-2xl transition-[background-color,box-shadow] duration-500"
+        className="glass-bar pointer-events-auto mx-auto max-w-7xl rounded-2xl xl:w-fit transition-[background-color,box-shadow] duration-500"
       >
-        <div className="flex h-14 items-center justify-between gap-3 ps-4 pe-2 sm:ps-5 lg:h-16 lg:pe-3 2xl:gap-6">
+        <div className="flex h-14 items-center justify-between gap-2 ps-3 pe-2 sm:gap-3 sm:ps-5 lg:h-16 lg:pe-3 xl:gap-5">
           <Link href="/" aria-label="KEM Engineering" className="shrink-0">
             <Logo />
           </Link>
@@ -60,25 +60,25 @@ export function Header({ searchIndex }: { searchIndex: SearchItem[] }) {
                 href={item.href}
                 aria-current={isActive(item.href) ? 'page' : undefined}
                 className={cn(
-                  'whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition-colors',
+                  'whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-medium transition-colors',
                   isActive(item.href) ? 'bg-teal/10 text-white' : 'text-mist hover:text-white',
                 )}
               >
                 {t(`nav.${item.key}`)}
               </Link>
             ))}
-            <span aria-hidden className="mx-1.5 h-5 w-px bg-line" />
             <ToolsMenu />
           </nav>
 
-          <div className="hidden shrink-0 items-center gap-2 xl:flex 2xl:gap-3">
+          <div className="hidden shrink-0 items-center gap-2 xl:flex">
             <SearchPalette shortcut items={searchIndex} triggerClassName="flex h-10 w-10 items-center justify-center rounded-full border border-line text-mist transition hover:border-teal-bright hover:text-white" />
             <LanguageSwitcher />
             <HeaderActions />
           </div>
 
-          <div className="flex items-center gap-2 xl:hidden">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2 xl:hidden">
             <SearchPalette items={searchIndex} triggerClassName="flex h-10 w-10 items-center justify-center rounded-full border border-line text-mist" />
+            <LanguageSwitcher />
             <button
               type="button"
               className="relative flex h-10 w-10 items-center justify-center rounded-full border border-line"
@@ -134,9 +134,6 @@ export function Header({ searchIndex }: { searchIndex: SearchItem[] }) {
               <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="text-center text-sm text-mist underline">
                 {t('common.whatsapp')}
               </a>
-              <div className="mt-2 flex justify-center border-t border-line pt-4">
-                <LanguageSwitcher />
-              </div>
             </div>
           </nav>
         </div>
