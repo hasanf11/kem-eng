@@ -28,6 +28,12 @@ function localizeField(input: Field): Field {
 const localizeAdmin = <T extends CollectionConfig['admin'] | GlobalConfig['admin']>(admin: T): T =>
   ({ ...admin, hideAPIURL: true, group: any(admin?.group), ...(admin?.description ? { description: any(admin.description) } : {}) }) as T
 
+const bottomSave = ['/payload/admin/BottomSave#BottomSave']
+const withBottomSave = (admin: CollectionConfig['admin']): CollectionConfig['admin'] => ({
+  ...admin,
+  components: { ...admin?.components, edit: { ...admin?.components?.edit, beforeDocumentControls: bottomSave } },
+})
+
 /** A collection with its names, fields and options in every admin language. */
 export function localizeCollection(c: CollectionConfig): CollectionConfig {
   const plural = c.labels?.plural ?? words(c.slug.replace(/-(.)/g, (_, x: string) => x.toUpperCase()))
@@ -37,7 +43,9 @@ export function localizeCollection(c: CollectionConfig): CollectionConfig {
     // Merged by Payload into its own status field: only the list column changes.
     fields.push({ name: '_status', type: 'select', label: say('Status'), options: [], admin: { components: { Cell: '/payload/admin/cells#StatusCell' } } })
   }
-  return { ...c, labels: { singular: any(singular), plural: any(plural) } as CollectionConfig['labels'], admin: localizeAdmin(c.admin), fields }
+  // Staff accounts carry the bar as a field, because the account page shows the fields but not `beforeDocumentControls`.
+  if (c.auth) fields.push({ name: 'bottomSave', type: 'ui', admin: { disableListColumn: true, components: { Field: bottomSave[0] } } })
+  return { ...c, labels: { singular: any(singular), plural: any(plural) } as CollectionConfig['labels'], admin: c.auth ? localizeAdmin(c.admin) : withBottomSave(localizeAdmin(c.admin)), fields }
 }
 
-export const localizeGlobal = (g: GlobalConfig): GlobalConfig => ({ ...g, label: any(g.label), admin: localizeAdmin(g.admin), fields: g.fields.map(localizeField) })
+export const localizeGlobal = (g: GlobalConfig): GlobalConfig => ({ ...g, label: any(g.label), admin: { ...localizeAdmin(g.admin), components: { ...g.admin?.components, elements: { ...g.admin?.components?.elements, beforeDocumentControls: bottomSave } } }, fields: g.fields.map(localizeField) })

@@ -20,6 +20,15 @@ export const Users: CollectionConfig = {
     update: ({ req, id }) => roleOf(req.user) === 'admin' || (Boolean(req.user) && String(req.user?.id) === String(id)),
     admin: ({ req }) => roleOf(req.user) !== null,
   },
+  hooks: {
+    beforeChange: [
+      // The very first account manages the others, so it is always an administrator.
+      async ({ data, operation, req }) => {
+        if (operation === 'create' && (await req.payload.count({ collection: 'users', req })).totalDocs === 0) data.role = 'admin'
+        return data
+      },
+    ],
+  },
   fields: [
     { name: 'name', type: 'text' },
     {

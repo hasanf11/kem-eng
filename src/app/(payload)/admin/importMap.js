@@ -1,6 +1,7 @@
 import { StatusCell as StatusCell_0aadab158ad40d9f738a3753fa24ab8b } from '../../../payload/admin/cells'
 import { PersonCell as PersonCell_997f610ad5bbba96baeed77e467631ef } from '../../../payload/admin/serverCells'
 import { RequestOverview as RequestOverview_51248455f16c4189603d090c4ea2e472 } from '../../../payload/admin/RequestOverview'
+import { BottomSave as BottomSave_b6206ec31d2a700e0711cd759b0b3fbb } from '../../../payload/admin/BottomSave'
 import { PortalInvite as PortalInvite_91465a393d0a96b4210f1b468ce5a121 } from '../../../payload/admin/PortalInvite'
 import { PhaseRowLabel as PhaseRowLabel_772ea454ce1cbe5bf12e67048d617591 } from '../../../payload/admin/RowLabels'
 import { YesCell as YesCell_0aadab158ad40d9f738a3753fa24ab8b } from '../../../payload/admin/cells'
@@ -43,6 +44,7 @@ export const importMap = {
   "/payload/admin/cells#StatusCell": StatusCell_0aadab158ad40d9f738a3753fa24ab8b,
   "/payload/admin/serverCells#PersonCell": PersonCell_997f610ad5bbba96baeed77e467631ef,
   "/payload/admin/RequestOverview#RequestOverview": RequestOverview_51248455f16c4189603d090c4ea2e472,
+  "/payload/admin/BottomSave#BottomSave": BottomSave_b6206ec31d2a700e0711cd759b0b3fbb,
   "/payload/admin/PortalInvite#PortalInvite": PortalInvite_91465a393d0a96b4210f1b468ce5a121,
   "/payload/admin/RowLabels#PhaseRowLabel": PhaseRowLabel_772ea454ce1cbe5bf12e67048d617591,
   "/payload/admin/cells#YesCell": YesCell_0aadab158ad40d9f738a3753fa24ab8b,

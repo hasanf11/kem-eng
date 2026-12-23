@@ -773,6 +773,38 @@ html[data-theme='dark'] .kem-quick a:hover {
   }
 }
 
+// Save buttons at the bottom of every edit page. The bar sticks to the bottom of the window.
+.collection-edit__form:has(> .kem-save),
+.global-edit form:has(> .kem-save) {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: calc(100dvh - var(--app-header-height));
+}
+.kem-save {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: auto;
+  padding: 12px var(--gutter-h);
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--theme-elevation-100);
+  background: color-mix(in oklab, var(--theme-bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+}
+// Messages appear above the bar, not over its buttons.
+body:has(.kem-save) [data-sonner-toaster][data-y-position='bottom'] {
+  bottom: 76px;
+}
+@media (max-width: 480px) {
+  .kem-save .btn {
+    flex: 1;
+  }
+}
+
 // A website request.
 .kem-request {
   display: grid;

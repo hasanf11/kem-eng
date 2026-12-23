@@ -56,9 +56,9 @@ export default buildConfig({
     supportedLanguages: { en, ar, fr },
     fallbackLanguage: 'en',
     translations: {
-      en: { general: { locale: 'Content language', createNew: 'Add new', noLabel: '—' } },
-      ar: { general: { locale: 'لغة المحتوى', createNew: 'إضافة جديد', noLabel: '—' } },
-      fr: { general: { locale: 'Langue du contenu', createNew: 'Ajouter', noLabel: '—' } },
+      en: { general: { locale: 'Content language', createNew: 'Add new', payloadSettings: 'My preferences', noLabel: '—' } },
+      ar: { general: { locale: 'لغة المحتوى', createNew: 'إضافة جديد', payloadSettings: 'تفضيلاتي', noLabel: '—' } },
+      fr: { general: { locale: 'Langue du contenu', createNew: 'Ajouter', payloadSettings: 'Mes préférences', noLabel: '—' } },
     },
   },
   collections: [Requests, Clients, ClientProjects, Submittals, ClientFiles, Portfolio, Insights, Faqs, LegalPages, AcademyReels, Media, Users, AssistantUsage].map(localizeCollection),
