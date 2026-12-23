@@ -100,7 +100,7 @@ Work happens on `dev`. Each finished release unit is marked with a `release/NN-<
 
 ## Preview build (stage)
 
-The `stage` branch is a preview of the website for review. It opens only the home page and the services pages, with the full header and footer; every other page shows a short "coming soon" page, and the admin and API routes are closed.
+The `stage` branch is a preview of the website for review. It opens every page of the website except the client tools and the client portal, which show a short "coming soon" page. The admin and API routes are closed, so forms explain that they are not sending yet.
 
 - Deploy the `stage` branch on Vercel with one variable: `STAGE_PREVIEW=1`. No database, keys or other services are needed.
 - The `full-site` branch deploys the whole website for internal review; it ignores `STAGE_PREVIEW` and shows every page.

@@ -194,7 +194,6 @@
     "work": {
       "eyebrow": "Our work",
       "title": "Buildings engineered with KEM",
-      "lead": "A selection of towers, homes and mixed-use projects. Tap a project to see all its pictures.",
       "all": "See all projects",
       "leadProjects": "A selection of towers, homes and mixed-use projects. Choose one to see its details and pictures."
     }
@@ -419,6 +418,7 @@
       "number": "Enter a number."
     },
     "submitErrors": {
+      "preview": "This is a preview, so messages are not sent yet. The forms start working with the full website.",
       "server": "Something went wrong and your message was not sent.",
       "rateLimited": "Too many messages in a short time. Please try again in a few minutes.",
       "captcha": "The spam check failed. Please try again.",

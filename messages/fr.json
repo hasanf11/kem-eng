@@ -194,7 +194,6 @@
     "work": {
       "eyebrow": "Nos réalisations",
       "title": "Des bâtiments conçus avec KEM",
-      "lead": "Une sélection de tours, de logements et de projets mixtes. Touchez un projet pour voir toutes ses images.",
       "all": "Voir tous les projets",
       "leadProjects": "Une sélection de tours, de logements et de projets mixtes. Choisissez-en un pour voir ses détails et ses images."
     }
@@ -461,6 +460,7 @@
       "number": "Saisissez un nombre."
     },
     "submitErrors": {
+      "preview": "Ceci est un aperçu : les messages ne sont pas encore envoyés. Les formulaires fonctionneront avec le site complet.",
       "server": "Une erreur est survenue et votre message n’a pas été envoyé.",
       "rateLimited": "Trop de messages en peu de temps. Réessayez dans quelques minutes.",
       "captcha": "La vérification anti-spam a échoué. Veuillez réessayer.",

@@ -11,14 +11,16 @@ export default async function proxy(request: NextRequest) {
   const backend = /^\/(admin|api)(\/|$)/.test(pathname)
 
   if (isStagePreview()) {
-    // Preview build: only the home page and the services pages are open.
+    // Preview build: every page is open except the tools and the client portal; the admin and the API are closed.
     if (backend) {
+      // Forms answer with a clear message: nothing is stored or sent from the preview.
+      if (pathname.startsWith('/api/forms/')) return NextResponse.json({ ok: false, error: 'preview' }, { status: 503 })
       if (pathname.startsWith('/api')) return NextResponse.json({ error: 'Not available' }, { status: 404 })
       return NextResponse.redirect(new URL('/', request.url))
     }
     const { locale, allowed } = stageAllows(pathname)
-    if (!allowed) return NextResponse.redirect(new URL(`${locale ? `/${locale}` : ''}/coming-soon`, request.url))
-    const res = intl(request)
+    // Shown at the page's own address: a redirect would make the menu's preloaded links reload the page endlessly.
+    const res = allowed ? intl(request) : NextResponse.rewrite(new URL(`/${locale || routing.defaultLocale}/coming-soon`, request.url))
     res.headers.set('X-Robots-Tag', 'noindex, nofollow')
     return res
   }

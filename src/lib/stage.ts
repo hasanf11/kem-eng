@@ -1,6 +1,6 @@
 /**
- * Preview build: set STAGE_PREVIEW=1 to publish only the home page and the services pages.
- * Every other page shows a "coming soon" page with the same header and footer.
+ * Preview build: set STAGE_PREVIEW=1 to publish the website without the client tools, the client portal and the admin.
+ * The tools and the portal show a "coming soon" page with the same header and footer.
  */
 export function isStagePreview() {
   // The full-site branch always shows every page, whatever the project's variables say.
@@ -16,6 +16,6 @@ export function stageAllows(pathname: string) {
   const m = pathname.match(/^\/(en|ar|fr)(?=\/|$)/)
   const locale = m?.[1] ?? ''
   const rest = pathname.slice(m ? m[0].length : 0).replace(/\/+$/, '')
-  const allowed = rest === '' || rest === '/coming-soon' || rest === '/services' || rest.startsWith('/services/')
+  const allowed = !/^\/(tools|portal)(\/|$)/.test(rest)
   return { locale, allowed }
 }
