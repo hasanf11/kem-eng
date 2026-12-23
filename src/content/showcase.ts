@@ -1,6 +1,6 @@
 import type { LocalizedText } from './types'
 
-export type ShowcaseKind = 'residentialTower' | 'residential' | 'mixedUse' | 'tower' | 'commercial' | 'estate'
+export type ShowcaseKind = 'residentialTower' | 'residential' | 'mixedUse' | 'education' | 'estate'
 
 export type ShowcaseProject = {
   slug: string
@@ -37,33 +37,33 @@ export const showcase: ShowcaseProject[] = [
   { slug: 'beyond', name: { en: 'Beyond Residence' }, kind: 'residential', count: 5 },
   {
     slug: 'mixed-use-development',
-    name: { en: 'Mixed-use development', ar: 'مشروع متعدد الاستخدامات', fr: 'Projet à usage mixte' },
+    name: { en: 'Prestige Mixed-Use Project' },
     kind: 'mixedUse',
     count: 5,
   },
   { slug: 'aria', name: { en: 'Aria' }, kind: 'residential', count: 3 },
   {
     slug: 'private-estate',
-    name: { en: 'Private estate', ar: 'مجمّع فلل خاص', fr: 'Domaine privé' },
+    name: { en: 'MJC' },
     kind: 'estate',
     count: 8,
   },
   {
     slug: 'curved-balcony-tower',
-    name: { en: 'Tower with curved balconies', ar: 'برج الشرفات المنحنية', fr: 'Tour aux balcons courbes' },
+    name: { en: 'Trivium Residential Building' },
     kind: 'residentialTower',
     count: 7,
   },
   {
     slug: 'copper-tower',
-    name: { en: 'Copper-clad tower', ar: 'البرج النحاسي', fr: 'Tour à façade cuivrée' },
-    kind: 'tower',
+    name: { en: 'GKL Residence' },
+    kind: 'residentialTower',
     count: 3,
   },
   {
     slug: 'woven-facade-building',
-    name: { en: 'Woven-facade building', ar: 'مبنى الواجهة المنسوجة', fr: 'Bâtiment à façade tressée' },
-    kind: 'commercial',
+    name: { en: 'Fanaka University' },
+    kind: 'education',
     count: 2,
   },
 ]

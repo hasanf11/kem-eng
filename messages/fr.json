@@ -821,8 +821,7 @@
         "residentialTower": "Tour résidentielle",
         "residential": "Immeuble résidentiel",
         "mixedUse": "Usage mixte",
-        "tower": "Tour",
-        "commercial": "Bâtiment commercial",
+        "education": "Université",
         "estate": "Domaine privé"
       }
     },

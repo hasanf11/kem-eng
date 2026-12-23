@@ -821,8 +821,7 @@
         "residentialTower": "Residential tower",
         "residential": "Residential building",
         "mixedUse": "Mixed-use",
-        "tower": "Tower",
-        "commercial": "Commercial building",
+        "education": "University",
         "estate": "Private estate"
       }
     },

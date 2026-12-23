@@ -111,7 +111,16 @@ const rows: Row[] = [
 export const FOUNDED = 2018
 
 /** Pictures from public/projects that belong to a portfolio project. */
-const pictures: Record<string, string> = { euphoria: 'euphoria', iris: 'iris', 'beyond-residence': 'beyond', 'emilian-residence': 'emilian' }
+const pictures: Record<string, string> = {
+  euphoria: 'euphoria',
+  iris: 'iris',
+  'beyond-residence': 'beyond',
+  'emilian-residence': 'emilian',
+  'prestige-mixed-use-project': 'mixed-use-development',
+  'trivium-residential-building': 'curved-balcony-tower',
+  'gkl-residence': 'copper-tower',
+  'fanaka-university': 'woven-facade-building',
+}
 
 const slugify = (s: string) =>
   s

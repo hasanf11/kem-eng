@@ -821,8 +821,7 @@
         "residentialTower": "برج سكني",
         "residential": "مبنى سكني",
         "mixedUse": "متعدد الاستخدامات",
-        "tower": "برج",
-        "commercial": "مبنى تجاري",
+        "education": "جامعة",
         "estate": "مجمّع خاص"
       }
     },
