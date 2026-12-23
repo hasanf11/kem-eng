@@ -27,14 +27,15 @@ export const ClientProjects: CollectionConfig = {
       type: 'row',
       fields: [
         { name: 'location', type: 'text', admin: { width: '34%' } },
-        { name: 'status', type: 'select', required: true, defaultValue: 'active', options: adminOptions(projectStatuses), admin: { width: '33%' } },
+        { name: 'status', type: 'select', required: true, defaultValue: 'active', options: adminOptions(projectStatuses), admin: { width: '33%', components: { Cell: '/payload/admin/cells#StatusCell' } } },
         { name: 'currentPhase', type: 'select', required: true, defaultValue: 'concept', options: adminOptions(projectPhases), admin: { width: '33%' } },
       ],
     },
     {
       name: 'phases',
       type: 'array',
-      admin: { description: 'One row per phase, in order. Progress is a percentage.' },
+      labels: { singular: 'Phase', plural: 'Phases' },
+      admin: { description: 'One row per phase, in order. Progress is a percentage.', initCollapsed: true, components: { RowLabel: '/payload/admin/RowLabels#PhaseRowLabel' } },
       defaultValue: projectPhases.map((phase) => ({ phase, status: 'pending', progress: 0 })),
       fields: [
         {
@@ -52,6 +53,7 @@ export const ClientProjects: CollectionConfig = {
     {
       name: 'disciplines',
       type: 'array',
+      labels: { singular: 'Discipline', plural: 'Disciplines' },
       admin: { description: 'Design progress per discipline, in percent.' },
       fields: [
         {
@@ -67,6 +69,7 @@ export const ClientProjects: CollectionConfig = {
       name: 'updates',
       label: 'Progress updates',
       type: 'array',
+      labels: { singular: 'Update', plural: 'Updates' },
       admin: { description: 'Short notes the client sees on the project page, newest first.' },
       fields: [
         { name: 'date', type: 'date', required: true, admin: { date: { pickerAppearance: 'dayOnly' } } },

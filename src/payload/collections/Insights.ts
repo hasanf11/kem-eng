@@ -15,7 +15,7 @@ const categoryLabels: Record<(typeof insightCategories)[number], string> = {
 /** Articles shown under Insights. */
 export const Insights: CollectionConfig = {
   slug: 'insights',
-  labels: { singular: 'Article', plural: 'Insights' },
+  labels: { singular: 'Article', plural: 'Articles' },
   admin: {
     group: 'Content',
     useAsTitle: 'title',

@@ -77,8 +77,8 @@ export interface Config {
     faqs: Faq;
     'legal-pages': LegalPage;
     'academy-reels': AcademyReel;
-    users: User;
     media: Media;
+    users: User;
     'assistant-usage': AssistantUsage;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -105,8 +105,8 @@ export interface Config {
     faqs: FaqsSelect<false> | FaqsSelect<true>;
     'legal-pages': LegalPagesSelect<false> | LegalPagesSelect<true>;
     'academy-reels': AcademyReelsSelect<false> | AcademyReelsSelect<true>;
-    users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
     'assistant-usage': AssistantUsageSelect<false> | AssistantUsageSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -163,22 +163,28 @@ export interface UserAuthOperations {
  */
 export interface Request {
   id: number;
-  type: 'contact' | 'start-project' | 'careers' | 'check-design' | 'tender' | 'report' | 'submittals';
-  status: 'new' | 'review' | 'quoted' | 'progress' | 'done' | 'closed';
   summary: string;
+  status: 'new' | 'review' | 'quoted' | 'progress' | 'done' | 'closed';
   /**
    * KEM staff member following up.
    */
   assignedTo?: (number | null) | User;
+  type: 'contact' | 'start-project' | 'careers' | 'check-design' | 'tender' | 'report' | 'submittals';
   /**
    * Set when the request becomes a client project.
    */
   client?: (number | null) | Client;
+  /**
+   * Only visible to KEM staff.
+   */
+  internalNotes?: string | null;
   name?: string | null;
   email?: string | null;
   phone?: string | null;
   company?: string | null;
   message?: string | null;
+  locale?: string | null;
+  ipHash?: string | null;
   details?:
     | {
         [k: string]: unknown;
@@ -199,12 +205,6 @@ export interface Request {
         id?: string | null;
       }[]
     | null;
-  locale?: string | null;
-  ipHash?: string | null;
-  /**
-   * Only visible to KEM staff.
-   */
-  internalNotes?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -412,6 +412,8 @@ export interface ClientFile {
   focalY?: number | null;
 }
 /**
+ * Projects shown on the website. Save as a draft to prepare one, publish to show it.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "portfolio".
  */
@@ -422,6 +424,9 @@ export interface Portfolio {
    * Used in the address, e.g. waterfront-tower
    */
   slug: string;
+  /**
+   * Shown first on the website.
+   */
   featured?: boolean | null;
   /**
    * Attach one of the interactive 3D case studies.
@@ -467,11 +472,16 @@ export interface Portfolio {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Pictures and videos used on the website.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
 export interface Media {
   id: number;
+  /**
+   * Read aloud to visitors who cannot see the picture, and used by search engines.
+   */
   alt?: string | null;
   prefix?: string | null;
   _objectKey?: string | null;
@@ -719,12 +729,12 @@ export interface PayloadLockedDocument {
         value: number | AcademyReel;
       } | null)
     | ({
-        relationTo: 'users';
-        value: number | User;
-      } | null)
-    | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: number | User;
       } | null)
     | ({
         relationTo: 'assistant-usage';
@@ -777,16 +787,19 @@ export interface PayloadMigration {
  * via the `definition` "requests_select".
  */
 export interface RequestsSelect<T extends boolean = true> {
-  type?: T;
-  status?: T;
   summary?: T;
+  status?: T;
   assignedTo?: T;
+  type?: T;
   client?: T;
+  internalNotes?: T;
   name?: T;
   email?: T;
   phone?: T;
   company?: T;
   message?: T;
+  locale?: T;
+  ipHash?: T;
   details?: T;
   files?:
     | T
@@ -796,9 +809,6 @@ export interface RequestsSelect<T extends boolean = true> {
         size?: T;
         id?: T;
       };
-  locale?: T;
-  ipHash?: T;
-  internalNotes?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1031,31 +1041,6 @@ export interface AcademyReelsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users_select".
- */
-export interface UsersSelect<T extends boolean = true> {
-  name?: T;
-  role?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  resetPasswordRequestedAt?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
-  sessions?:
-    | T
-    | {
-        id?: T;
-        createdAt?: T;
-        expiresAt?: T;
-      };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
@@ -1106,6 +1091,31 @@ export interface MediaSelect<T extends boolean = true> {
               filesize?: T;
               filename?: T;
             };
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users_select".
+ */
+export interface UsersSelect<T extends boolean = true> {
+  name?: T;
+  role?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  email?: T;
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  resetPasswordRequestedAt?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
+  sessions?:
+    | T
+    | {
+        id?: T;
+        createdAt?: T;
+        expiresAt?: T;
       };
 }
 /**

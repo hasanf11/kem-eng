@@ -8,11 +8,12 @@ const label = (v: string) => v.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c
 /** Public project portfolio shown on the website. */
 export const Portfolio: CollectionConfig = {
   slug: 'portfolio',
-  labels: { singular: 'Portfolio project', plural: 'Portfolio' },
+  labels: { singular: 'Project', plural: 'Projects' },
   admin: {
     group: 'Content',
     useAsTitle: 'title',
-    defaultColumns: ['title', 'sector', 'region', 'status', 'featured', '_status'],
+    description: 'Projects shown on the website. Save as a draft to prepare one, publish to show it.',
+    defaultColumns: ['title', 'sector', 'region', 'stage', 'featured', '_status'],
   },
   access: {
     // Visitors only ever see published projects.
@@ -23,9 +24,9 @@ export const Portfolio: CollectionConfig = {
   },
   versions: { drafts: true },
   fields: [
-    { name: 'title', type: 'text', required: true, localized: true },
+    { name: 'title', type: 'text', required: true, localized: true, admin: { components: { Cell: '/payload/admin/serverCells#ProjectCell' } } },
     { name: 'slug', type: 'text', required: true, unique: true, index: true, admin: { position: 'sidebar', description: 'Used in the address, e.g. waterfront-tower' } },
-    { name: 'featured', type: 'checkbox', admin: { position: 'sidebar' } },
+    { name: 'featured', type: 'checkbox', admin: { position: 'sidebar', description: 'Shown first on the website.', components: { Cell: '/payload/admin/cells#YesCell' } } },
     {
       name: 'caseStudy',
       type: 'select',
@@ -37,57 +38,79 @@ export const Portfolio: CollectionConfig = {
       ],
     },
     {
-      type: 'row',
-      fields: [
-        { name: 'sector', type: 'select', required: true, options: projectTypes.map((v) => ({ label: label(v), value: v })) },
-        { name: 'region', type: 'select', required: true, options: locations.map((v) => ({ label: label(v), value: v })) },
+      type: 'tabs',
+      tabs: [
         {
-          name: 'stage',
-          type: 'select',
-          required: true,
-          defaultValue: 'completed',
-          options: [
-            { label: 'Completed', value: 'completed' },
-            { label: 'Under construction', value: 'construction' },
-            { label: 'In design', value: 'design' },
-          ],
-        },
-      ],
-    },
-    {
-      type: 'row',
-      fields: [
-        { name: 'country', type: 'text', localized: true },
-        { name: 'city', type: 'text', localized: true },
-      ],
-    },
-    {
-      type: 'row',
-      fields: [
-        { name: 'year', type: 'number' },
-        { name: 'areaM2', label: 'Area (m²)', type: 'number' },
-        { name: 'floors', type: 'number' },
-      ],
-    },
-    { name: 'disciplines', type: 'select', hasMany: true, options: disciplines.map((d) => ({ label: `${d.code} · ${d.name.en}`, value: d.code })) },
-    { name: 'services', type: 'array', fields: [{ name: 'label', type: 'text', localized: true, required: true }] },
-    { name: 'summary', type: 'textarea', required: true, localized: true },
-    { name: 'description', type: 'array', labels: { singular: 'Paragraph', plural: 'Paragraphs' }, fields: [{ name: 'text', type: 'textarea', localized: true, required: true }] },
-    {
-      name: 'highlights',
-      type: 'array',
-      fields: [
-        {
-          type: 'row',
+          label: 'Details',
           fields: [
-            { name: 'label', type: 'text', localized: true, required: true },
-            { name: 'value', type: 'text', required: true },
+            {
+              type: 'row',
+              fields: [
+                { name: 'sector', type: 'select', required: true, options: projectTypes.map((v) => ({ label: label(v), value: v })) },
+                { name: 'region', type: 'select', required: true, options: locations.map((v) => ({ label: label(v), value: v })) },
+                {
+                  name: 'stage',
+                  type: 'select',
+                  required: true,
+                  defaultValue: 'completed',
+                  admin: { components: { Cell: '/payload/admin/cells#StatusCell' } },
+                  options: [
+                    { label: 'Completed', value: 'completed' },
+                    { label: 'Under construction', value: 'construction' },
+                    { label: 'In design', value: 'design' },
+                  ],
+                },
+              ],
+            },
+            {
+              type: 'row',
+              fields: [
+                { name: 'country', type: 'text', localized: true },
+                { name: 'city', type: 'text', localized: true },
+              ],
+            },
+            {
+              type: 'row',
+              fields: [
+                { name: 'year', type: 'number' },
+                { name: 'areaM2', label: 'Area (m²)', type: 'number' },
+                { name: 'floors', type: 'number' },
+              ],
+            },
+            { name: 'disciplines', type: 'select', hasMany: true, options: disciplines.map((d) => ({ label: `${d.code} · ${d.name.en}`, value: d.code })) },
+            { name: 'services', type: 'array', labels: { singular: 'Service', plural: 'Services' }, admin: { initCollapsed: true, components: { RowLabel: '/payload/admin/RowLabels#TextRowLabel' } }, fields: [{ name: 'label', type: 'text', localized: true, required: true }] },
+          ],
+        },
+        {
+          label: 'Texts',
+          fields: [
+            { name: 'summary', type: 'textarea', required: true, localized: true },
+            { name: 'description', type: 'array', labels: { singular: 'Paragraph', plural: 'Paragraphs' }, fields: [{ name: 'text', type: 'textarea', localized: true, required: true }] },
+            {
+              name: 'highlights',
+              type: 'array',
+              labels: { singular: 'Highlight', plural: 'Highlights' },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'label', type: 'text', localized: true, required: true },
+                    { name: 'value', type: 'text', required: true },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'Pictures and video',
+          fields: [
+            { name: 'cover', type: 'upload', relationTo: 'media' },
+            { name: 'gallery', type: 'upload', relationTo: 'media', hasMany: true },
+            { name: 'videoUrl', type: 'text', admin: { description: 'YouTube or Vimeo link, or a direct MP4 file address.' } },
           ],
         },
       ],
     },
-    { name: 'cover', type: 'upload', relationTo: 'media' },
-    { name: 'gallery', type: 'upload', relationTo: 'media', hasMany: true },
-    { name: 'videoUrl', type: 'text', admin: { description: 'YouTube or Vimeo link, or a direct MP4 file address.' } },
   ],
 }

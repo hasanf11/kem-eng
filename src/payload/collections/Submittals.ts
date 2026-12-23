@@ -12,7 +12,7 @@ export const Submittals: CollectionConfig = {
   admin: {
     group: 'Client portal',
     useAsTitle: 'title',
-    defaultColumns: ['number', 'title', 'project', 'status', 'code', 'updatedAt'],
+    defaultColumns: ['number', 'title', 'project', 'status', 'code', 'dueOn'],
     listSearchableFields: ['number', 'title'],
   },
   access: crud(['manager', 'engineer']),
@@ -68,13 +68,13 @@ export const Submittals: CollectionConfig = {
     {
       type: 'row',
       fields: [
-        { name: 'status', type: 'select', required: true, defaultValue: 'preparing', options: adminOptions(submittalStatuses), admin: { width: '50%' } },
+        { name: 'status', type: 'select', required: true, defaultValue: 'preparing', options: adminOptions(submittalStatuses), admin: { width: '50%', components: { Cell: '/payload/admin/cells#StatusCell' } } },
         {
           name: 'code',
           label: 'Review code',
           type: 'select',
           options: reviewCodes.map((c) => ({ label: codeLabels[c], value: c })),
-          admin: { width: '50%', condition: (data) => data?.status === 'returned' },
+          admin: { width: '50%', condition: (data) => data?.status === 'returned', components: { Cell: '/payload/admin/cells#StatusCell' } },
           validate: (value: unknown, { siblingData }: { siblingData: { status?: string } }) =>
             siblingData?.status === 'returned' && !value ? 'Choose the review code the consultant returned.' : true,
         },

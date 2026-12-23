@@ -194,7 +194,7 @@ Visitors choose which cookies they allow in the cookie banner, and can change th
 
 ## Insights and FAQ
 
-Articles are written in the admin under Content › Insights (rich text, cover image, category and disciplines) and questions under Content › FAQ. Both have drafts: only published entries appear on `/insights` and `/faq`. Until the first article or question is published, the site shows clearly marked sample content. Managers and editors can write both.
+Articles are written in the admin under Content › Articles (rich text, cover image, category and disciplines) and questions under Content › FAQ. Both have drafts: only published entries appear on `/insights` and `/faq`. Until the first article or question is published, the site shows clearly marked sample content. Managers and editors can write both.
 
 ## Home 3D scene models
 

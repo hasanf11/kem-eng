@@ -10,6 +10,7 @@ export const Users: CollectionConfig = {
     defaultColumns: ['name', 'email', 'role'],
     description: 'Staff accounts. Administrators manage accounts and roles.',
   },
+  labels: { singular: 'Staff member', plural: 'Staff accounts' },
   auth: { maxLoginAttempts: 8, lockTime: 15 * 60 * 1000 },
   access: {
     read: staff,

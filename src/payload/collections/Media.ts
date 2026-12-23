@@ -3,7 +3,8 @@ import { allow } from '../access'
 
 export const Media: CollectionConfig = {
   slug: 'media',
-  admin: { group: 'Content' },
+  labels: { singular: 'Photo or video', plural: 'Photos and videos' },
+  admin: { group: 'Content', description: 'Pictures and videos used on the website.' },
   access: { read: () => true, create: allow('manager', 'editor'), update: allow('manager', 'editor'), delete: allow('manager', 'editor') },
   upload: {
     mimeTypes: ['image/*', 'video/*'],
@@ -13,5 +14,5 @@ export const Media: CollectionConfig = {
       { name: 'hero', width: 1920 },
     ],
   },
-  fields: [{ name: 'alt', type: 'text', localized: true }],
+  fields: [{ name: 'alt', label: 'Description of the picture', type: 'text', localized: true, admin: { description: 'Read aloud to visitors who cannot see the picture, and used by search engines.' } }],
 }

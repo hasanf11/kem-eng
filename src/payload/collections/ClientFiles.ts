@@ -41,6 +41,6 @@ export const ClientFiles: CollectionConfig = {
       ],
     },
     { name: 'revision', type: 'text', admin: { description: 'e.g. Rev 02' } },
-    { name: 'visibleToClient', type: 'checkbox', defaultValue: true, admin: { description: 'Untick to keep the file internal. Portal users are emailed when a file is shared.' } },
+    { name: 'visibleToClient', type: 'checkbox', defaultValue: true, admin: { components: { Cell: '/payload/admin/cells#YesCell' }, description: 'Untick to keep the file internal. Portal users are emailed when a file is shared.' } },
   ],
 }

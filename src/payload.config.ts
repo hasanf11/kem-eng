@@ -25,6 +25,7 @@ import { AssistantUsage } from './payload/collections/AssistantUsage'
 import { AssistantSettings } from './payload/globals/AssistantSettings'
 import { CalculatorRates } from './payload/globals/CalculatorRates'
 import { SiteSettings } from './payload/globals/SiteSettings'
+import { localizeCollection, localizeGlobal } from './payload/localize'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -39,7 +40,11 @@ export default buildConfig({
     meta: { titleSuffix: ' · KEM Admin', icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/icon.svg' }] },
     // Built-in avatar: no request to Gravatar.
     avatar: 'default',
+    dateFormat: 'd MMM yyyy, HH:mm',
+    // The dashboard is KEM's own (see Dashboard); Payload's cards would only repeat the menu.
+    dashboard: { widgets: [], defaultLayout: [] },
     components: {
+      beforeNavLinks: ['/payload/admin/NavTop#NavTop'],
       beforeDashboard: ['/payload/admin/Dashboard#Dashboard'],
       actions: ['/payload/admin/AdminPrefs#AdminPrefs'],
       graphics: { Logo: '/payload/admin/Brand#AdminLogo', Icon: '/payload/admin/Brand#AdminIcon' },
@@ -47,9 +52,17 @@ export default buildConfig({
     importMap: { baseDir: path.resolve(dirname) },
   },
   // Interface language of the admin (each person picks it in the top bar); content languages are set under `localization`.
-  i18n: { supportedLanguages: { en, ar, fr }, fallbackLanguage: 'en' },
-  collections: [Requests, Clients, ClientProjects, Submittals, ClientFiles, Portfolio, Insights, Faqs, LegalPages, AcademyReels, Users, Media, AssistantUsage],
-  globals: [SiteSettings, CalculatorRates, AssistantSettings],
+  i18n: {
+    supportedLanguages: { en, ar, fr },
+    fallbackLanguage: 'en',
+    translations: {
+      en: { general: { locale: 'Content language', createNew: 'Add new', noLabel: '—' } },
+      ar: { general: { locale: 'لغة المحتوى', createNew: 'إضافة جديد', noLabel: '—' } },
+      fr: { general: { locale: 'Langue du contenu', createNew: 'Ajouter', noLabel: '—' } },
+    },
+  },
+  collections: [Requests, Clients, ClientProjects, Submittals, ClientFiles, Portfolio, Insights, Faqs, LegalPages, AcademyReels, Media, Users, AssistantUsage].map(localizeCollection),
+  globals: [SiteSettings, CalculatorRates, AssistantSettings].map(localizeGlobal),
   editor: lexicalEditor(),
   localization: {
     locales: [
