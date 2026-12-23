@@ -51,10 +51,11 @@ export function ToolsMenu() {
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
         className={cn(
-          'inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-medium transition-colors',
+          'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-medium transition-colors',
           active || open ? 'bg-teal/10 text-white' : 'text-mist hover:text-white',
         )}
       >
+        <Icon name="grid" className="h-4 w-4 text-teal-bright" />
         {t('nav.tools')}
         <Icon name="chevron" className={cn('h-3.5 w-3.5 transition-transform duration-300', open && 'rotate-180')} />
       </button>
