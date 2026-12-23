@@ -57,11 +57,11 @@ Never copy keys or data from one environment to the other.
 npm run supabase:setup
 ```
 
-The first run creates `.env.supabase` (never committed); fill in its values and run the command again. It creates the tables, closes them to the public web API, creates the storage buckets, checks the sign-in settings, copies the built-in projects and their pictures into the admin, and asks for the first administrator. It says what is left to fix and is safe to run again.
+The first run creates `.env.supabase` (never committed); fill in its values and run the command again. It creates the tables, closes them to the public web API, creates the storage buckets, checks the sign-in settings, copies the built-in projects with their pictures, the articles, the questions and the legal pages into the admin, and asks for the first administrator. It says what is left to fix and is safe to run again.
 
 `npm run supabase:start` runs the website and the admin locally on that same database. It is the live data: changes made there are kept. `npm run dev` never uses `.env.supabase`.
 
-Once projects are in the admin, the website shows the admin's list, and the built-in list in `src/content/kemProjects.ts` is no longer used.
+Once projects, articles or questions are in the admin, the website shows the admin's list and no longer uses the built-in one in `src/content`. Each list is copied only while the admin has none, so later edits and deletions are kept. Legal pages are copied as drafts: the website keeps the built-in text, marked for review, until KEM approves and publishes each page.
 
 ## File storage (Supabase)
 

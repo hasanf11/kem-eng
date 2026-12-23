@@ -4,10 +4,23 @@ import path from 'path'
 import { createInterface } from 'readline'
 import { sql } from '@payloadcms/db-postgres'
 import { createClient } from '@supabase/supabase-js'
-import { getPayload } from 'payload'
+import { createLocalReq, getPayload, type PayloadRequest } from 'payload'
 import config from '../src/payload.config'
+import { contentAr } from '../src/content/i18n/ar'
+import { contentFr } from '../src/content/i18n/fr'
+import { sampleFaqs, sampleInsights } from '../src/content/insights'
 import { kemProjects } from '../src/content/kemProjects'
-import { type LocalizedText, tr } from '../src/content/types'
+import { legalAr } from '../src/content/legal/ar'
+import { legalEn } from '../src/content/legal/en'
+import { legalFr } from '../src/content/legal/fr'
+import { type LocalizedText, registerContentDictionary, tr } from '../src/content/types'
+import { blocksToRichText } from '../src/lib/insights/blocksToRichText'
+import type { ArticleBlock } from '../src/lib/insights/types'
+import { legalPages } from '../src/lib/legal/types'
+import { site } from '../src/lib/site'
+
+registerContentDictionary('ar', contentAr)
+registerContentDictionary('fr', contentFr)
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL!
 const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
@@ -112,7 +125,9 @@ async function main() {
   step('5. Projects')
   let added = 0
   try {
-    for (const p of kemProjects) {
+    // A finished copy is never repeated: projects KEM removed later must not come back.
+    const live = await payload.count({ collection: 'portfolio', where: { _status: { equals: 'published' } } })
+    for (const p of live.totalDocs ? [] : kemProjects) {
       const found = await payload.count({ collection: 'portfolio', where: { slug: { equals: p.slug } } })
       if (found.totalDocs) continue
       const pictures: number[] = []
@@ -181,7 +196,71 @@ async function main() {
     fix(`The projects were not fully copied (${reason(e)}). Check the S3 keys, then run this again: it continues where it stopped.`)
   }
 
-  step('6. First administrator')
+  step('6. Articles, questions and legal pages')
+  const say = (value: string, locale: 'en' | 'ar' | 'fr') => tr({ en: value }, locale)
+  /** Copies a whole list or nothing, and only while the admin has none, so later edits and deletions are kept. */
+  const copyInto = async (collection: 'insights' | 'faqs' | 'legal-pages', name: string, done: string, copy: (req: PayloadRequest) => Promise<number>) => {
+    const { totalDocs } = await payload.count({ collection })
+    if (totalDocs) return ok(`${name}: ${totalDocs} already in the admin, left as they are`)
+    const req = await createLocalReq({}, payload)
+    const transaction = await payload.db.beginTransaction()
+    if (!transaction) return fix(`${name}: the copy could not start. Run this again.`)
+    req.transactionID = transaction
+    try {
+      const count = await copy(req)
+      await payload.db.commitTransaction(transaction)
+      ok(`${name}: ${count} ${done}`)
+    } catch (e) {
+      await payload.db.rollbackTransaction(transaction)
+      fix(`${name}: nothing was copied (${reason(e)}). Run this again.`)
+    }
+  }
+
+  await copyInto('insights', 'Articles', 'copied and published', async (req) => {
+    for (const a of sampleInsights) {
+      const blocks = a.body.kind === 'blocks' ? a.body.value : []
+      const words = (locale: 'en' | 'ar' | 'fr') => ({
+        title: say(a.title, locale),
+        excerpt: say(a.excerpt, locale),
+        body: blocksToRichText(blocks.map((b): ArticleBlock => (b.type === 'ul' ? { ...b, items: b.items.map((i) => say(i, locale)) } : { ...b, text: say(b.text, locale) }))),
+      })
+      const doc = await payload.create({
+        collection: 'insights',
+        locale: 'en',
+        req,
+        data: { ...words('en'), slug: a.slug, category: a.category, disciplines: a.disciplines, publishedAt: a.publishedAt, author: a.author, _status: 'published' },
+      })
+      for (const locale of ['ar', 'fr'] as const) await payload.update({ collection: 'insights', id: doc.id, locale, req, data: { ...words(locale), _status: 'published' } })
+    }
+    return sampleInsights.length
+  })
+
+  await copyInto('faqs', 'Questions', 'copied and published', async (req) => {
+    for (const [i, f] of sampleFaqs.entries()) {
+      const words = (locale: 'en' | 'ar' | 'fr') => ({ question: say(f.question, locale), answer: say(f.answer, locale) })
+      const doc = await payload.create({ collection: 'faqs', locale: 'en', req, data: { ...words('en'), category: f.category, order: (i + 1) * 10, _status: 'published' } })
+      for (const locale of ['ar', 'fr'] as const) await payload.update({ collection: 'faqs', id: doc.id, locale, req, data: { ...words(locale), _status: 'published' } })
+    }
+    return sampleFaqs.length
+  })
+
+  // Drafts: the website keeps the text marked for review until KEM approves and publishes each page.
+  await copyInto('legal-pages', 'Legal pages', 'copied as drafts, to publish after KEM approves them', async (req) => {
+    const email = (await payload.findGlobal({ slug: 'site-settings', depth: 0 })).email || site.email
+    const fill = (value: string) => value.replaceAll('{email}', email)
+    const texts = { en: legalEn, ar: legalAr, fr: legalFr }
+    for (const page of legalPages) {
+      const words = (locale: 'en' | 'ar' | 'fr') => {
+        const { title, summary, blocks } = texts[locale][page]
+        return { title, summary, body: blocksToRichText(blocks.map((b): ArticleBlock => (b.type === 'ul' ? { ...b, items: b.items.map(fill) } : { ...b, text: fill(b.text) }))) }
+      }
+      const doc = await payload.create({ collection: 'legal-pages', locale: 'en', req, data: { ...words('en'), page, _status: 'draft' } })
+      for (const locale of ['ar', 'fr'] as const) await payload.update({ collection: 'legal-pages', id: doc.id, locale, req, data: { ...words(locale), _status: 'draft' } })
+    }
+    return legalPages.length
+  })
+
+  step('7. First administrator')
   const staff = await payload.count({ collection: 'users' })
   if (staff.totalDocs) ok(`${staff.totalDocs} staff ${staff.totalDocs === 1 ? 'account' : 'accounts'} already created`)
   else if (!process.stdin.isTTY) fix('No administrator yet. Run this command in a terminal to create one.')
