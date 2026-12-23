@@ -10,6 +10,8 @@
     "lint": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
     "payload": "payload",
+    "supabase:setup": "node scripts/supabase.mjs setup",
+    "supabase:start": "node scripts/supabase.mjs start",
     "generate:types": "payload generate:types",
     "generate:importmap": "payload generate:importmap"
   },

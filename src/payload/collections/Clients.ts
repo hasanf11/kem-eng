@@ -8,7 +8,7 @@ export const Clients: CollectionConfig = {
     group: 'Client portal',
     useAsTitle: 'name',
     defaultColumns: ['name', 'contactName', 'updatedAt'],
-    description: 'A person signs in to the portal with an email listed here. Create their sign-in from the Supabase dashboard (Authentication › Invite user).',
+    description: 'A person signs in to the portal with an email listed here. Save the client, then use the invitation button to send them their sign-in.',
   },
   access: crud(['manager'], ['engineer']),
 

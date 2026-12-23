@@ -51,6 +51,18 @@ Never copy keys or data from one environment to the other.
 
    In development, Payload creates and updates the database tables automatically.
 
+## Preparing KEM's Supabase project
+
+```bash
+npm run supabase:setup
+```
+
+The first run creates `.env.supabase` (never committed); fill in its values and run the command again. It creates the tables, closes them to the public web API, creates the storage buckets, checks the sign-in settings, copies the built-in projects and their pictures into the admin, and asks for the first administrator. It says what is left to fix and is safe to run again.
+
+`npm run supabase:start` runs the website and the admin locally on that same database. It is the live data: changes made there are kept. `npm run dev` never uses `.env.supabase`.
+
+Once projects are in the admin, the website shows the admin's list, and the built-in list in `src/content/kemProjects.ts` is no longer used.
+
 ## File storage (Supabase)
 
 Each environment's Supabase project needs two Storage buckets:
@@ -61,7 +73,7 @@ Each environment's Supabase project needs two Storage buckets:
 | `media` (or the name in `S3_BUCKET`) | Public | Images managed in the admin (projects, pages). |
 
 Set the private bucket's file size limit to at least **500 MB** (Storage › Bucket settings, and the project-wide upload limit under Storage settings), since design review uploads accept files up to that size.
-The S3 keys for the media bucket are created under Project settings › Storage › S3 access keys.
+The S3 keys are created under Storage › S3 › Access keys.
 
 ## Client portal (Supabase Auth)
 
@@ -69,7 +81,8 @@ Clients sign in at `/portal` with the Supabase Auth of the same environment. In 
 
 1. **Authentication › Sign In / Providers**: keep Email enabled and turn **off** "Allow new users to sign up" (KEM creates every account).
 2. **Authentication › URL Configuration**: set the Site URL to the site address and add `https://<site>/**` to the redirect URLs (for Development, also the Vercel preview domain, e.g. `https://*-<team>.vercel.app/**`).
-3. To give a client access: in the admin, add the person's email to the client under **Client portal › Clients › Portal users**, then invite the same email from Supabase (**Authentication › Users › Invite user**). The invitation opens `/portal/auth`, where they choose a password.
+3. **Authentication › Emails › SMTP Settings**: connect Resend. Without it Supabase only sends a few emails an hour, and only to members of the Supabase team, so client invitations do not arrive.
+4. To give a client access: in the admin, add the person's email under **Client portal › Clients › Portal users**, save, then press **Send invitation**. The email opens `/portal/auth`, where they choose a password.
 
 ## Database migrations
 
@@ -98,7 +111,7 @@ The `stage` branch is a preview of the website for review. It opens only the hom
 
 Every production account is opened in KEM's name with KEM's work email, and the developer is added as an administrator. Production keys go only into KEM's Vercel project.
 
-1. **Supabase** (KEM, Pro plan): create the production project in a region close to KEM's clients (for example Frankfurt). Create the two storage buckets and the Auth settings described above, with `https://kem-eng.com` as the Site URL.
+1. **Supabase** (KEM, Pro plan): create the production project in a region close to KEM's clients (for example Frankfurt). Run `npm run supabase:setup` (see above) and make the Auth settings described above, with `https://kem-eng.com` as the Site URL. On Vercel, use the Transaction pooler address for `DATABASE_URI` and choose the function region nearest to the database (Dublin for `eu-west-1`).
 2. **Vercel** (KEM, Pro plan): import the repository with `main` as the production branch (allow `main` in `vercel.json`, see Preview build), add every variable from `.env.example` with production values (`NEXT_PUBLIC_SITE_URL=https://kem-eng.com`), and switch on Analytics and Speed Insights.
 3. **Domain**: in Vercel › Settings › Domains, add `kem-eng.com` and `www.kem-eng.com` (redirect `www` to the main domain), then create the DNS records Vercel shows at the domain registrar. HTTPS certificates are issued automatically.
 4. **Resend**: add and verify the `kem-eng.com` domain (DNS records shown by Resend), then set `EMAIL_FROM` and `KEM_INBOX_EMAIL`.
@@ -107,7 +120,7 @@ Every production account is opened in KEM's name with KEM's work email, and the 
 7. **Google Analytics 4**: create a web property for `kem-eng.com`, set `NEXT_PUBLIC_GA_MEASUREMENT_ID`, and mark `generate_lead` as a key event.
 8. **Sentry**: create a Next.js project, set the DSN (and the optional source map variables), and turn on "Prevent Storing of IP Addresses".
 9. **Deploy**: merge the release branches into `main` in order. The first production start creates the database tables from the migrations.
-10. **Admin**: open `https://kem-eng.com/admin`, create the first administrator with KEM's email, then add staff accounts. Fill in Site settings, review and confirm the calculator rates, and set the assistant's monthly limit.
+10. **Admin**: open `https://kem-eng.com/admin`, sign in with the administrator made during the Supabase setup, then add staff accounts. Fill in Site settings, review and confirm the calculator rates, and set the assistant's monthly limit.
 11. **Content**: replace the sample projects, articles, FAQ and academy topics, and publish KEM's reviewed wording of the legal pages.
 12. **Checks**: send each form once, invite a test client to the portal, download a calculator PDF, ask the assistant a question and accept and refuse cookies.
 13. **Search**: verify the domain in Google Search Console and submit `https://kem-eng.com/sitemap.xml`.

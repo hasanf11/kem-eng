@@ -1,6 +1,6 @@
 import 'server-only'
 import type { DisciplineCode } from '@/content/disciplines'
-import { kemProjects } from '@/content/kemProjects'
+import { FOUNDED, kemProjects } from '@/content/kemProjects'
 import { type Project, type ProjectImage, sampleProjects } from '@/content/projects'
 import type { Locale } from '@/i18n/routing'
 import { getPayloadClient } from '@/lib/server/payload'
@@ -14,6 +14,8 @@ function media(m: number | Media | null | undefined): ProjectImage | null {
 /** Maps an admin portfolio entry (already in the requested language) to the site's project shape. */
 function fromCms(doc: Portfolio, locale: Locale): Project {
   const text = (v: string | null | undefined) => ({ en: v ?? '', [locale]: v ?? '' })
+  // Site-hosted videos keep the poster and shape they have in the built-in portfolio.
+  const own = doc.videoUrl ? kemProjects.find((p) => p.slug === doc.slug && p.videoUrl === doc.videoUrl) : undefined
   return {
     slug: doc.slug,
     title: text(doc.title),
@@ -33,6 +35,9 @@ function fromCms(doc: Portfolio, locale: Locale): Project {
     cover: media(doc.cover),
     gallery: (doc.gallery ?? []).map(media).filter((x): x is ProjectImage => !!x),
     videoUrl: doc.videoUrl,
+    videoPoster: own?.videoPoster,
+    videoPortrait: own?.videoPortrait,
+    earlier: !!doc.year && doc.year < FOUNDED,
     featured: doc.featured ?? false,
     caseStudy: doc.caseStudy ?? null,
   }

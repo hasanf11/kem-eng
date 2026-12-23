@@ -242,7 +242,7 @@ export interface User {
   collection: 'users';
 }
 /**
- * A person signs in to the portal with an email listed here. Create their sign-in from the Supabase dashboard (Authentication › Invite user).
+ * A person signs in to the portal with an email listed here. Save the client, then use the invitation button to send them their sign-in.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "clients".
@@ -397,6 +397,8 @@ export interface ClientFile {
    * Untick to keep the file internal. Portal users are emailed when a file is shared.
    */
   visibleToClient?: boolean | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -471,6 +473,8 @@ export interface Portfolio {
 export interface Media {
   id: number;
   alt?: string | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -906,6 +910,8 @@ export interface ClientFilesSelect<T extends boolean = true> {
   phase?: T;
   revision?: T;
   visibleToClient?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -1054,6 +1060,8 @@ export interface UsersSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

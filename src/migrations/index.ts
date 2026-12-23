@@ -9,6 +9,8 @@ import * as migration_008_academy from './008_academy';
 import * as migration_009_insights_faq from './009_insights_faq';
 import * as migration_010_legal_pages from './010_legal_pages';
 import * as migration_011_office_details from './011_office_details';
+import * as migration_012_private_tables from './012_private_tables';
+import * as migration_013_upload_locations from './013_upload_locations';
 
 export const migrations = [
   {
@@ -64,6 +66,16 @@ export const migrations = [
   {
     up: migration_011_office_details.up,
     down: migration_011_office_details.down,
-    name: '011_office_details'
+    name: '011_office_details',
+  },
+  {
+    up: migration_012_private_tables.up,
+    down: migration_012_private_tables.down,
+    name: '012_private_tables',
+  },
+  {
+    up: migration_013_upload_locations.up,
+    down: migration_013_upload_locations.down,
+    name: '013_upload_locations'
   },
 ];

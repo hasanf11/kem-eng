@@ -29,6 +29,9 @@ import { SiteSettings } from './payload/globals/SiteSettings'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
+// Supabase accepts plain connections too: always encrypt, unless the address sets its own SSL options.
+const hostedDatabase = /\.supabase\.(co|com)[:/]/.test(process.env.DATABASE_URI || '') && !/[?&]ssl/.test(process.env.DATABASE_URI || '')
+
 export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SITE_URL || '',
   admin: {
@@ -60,7 +63,7 @@ export default buildConfig({
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({
-    pool: { connectionString: process.env.DATABASE_URI || '' },
+    pool: { connectionString: process.env.DATABASE_URI || '', ...(hostedDatabase && { ssl: { rejectUnauthorized: false } }) },
     // Development pushes schema changes directly; production applies the committed migrations on start.
     prodMigrations: migrations,
     migrationDir: path.resolve(dirname, 'migrations'),
@@ -70,6 +73,8 @@ export default buildConfig({
     // Client documents live in the private uploads bucket; the portal hands out short-lived links.
     s3Storage({
       enabled: Boolean(process.env.S3_BUCKET),
+      // Same database columns with and without storage, so the migrations fit every environment.
+      alwaysInsertFields: true,
       bucket: process.env.SUPABASE_UPLOADS_BUCKET || 'uploads',
       clientUploads: true,
       collections: { 'client-files': { prefix: 'portal', signedDownloads: { shouldUseSignedURL: () => true } } },
@@ -86,13 +91,14 @@ export default buildConfig({
     // Media files live in a public Supabase Storage bucket (S3 protocol) so they survive deployments.
     s3Storage({
       enabled: Boolean(process.env.S3_BUCKET),
+      alwaysInsertFields: true,
       bucket: process.env.S3_BUCKET || '',
       clientUploads: true,
       collections: {
         media: {
           disablePayloadAccessControl: true,
           generateFileURL: ({ filename, prefix }) =>
-            `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/${process.env.S3_BUCKET}/${prefix ? `${prefix}/` : ''}${filename}`,
+            `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/${process.env.S3_BUCKET}/${prefix ? `${prefix}/` : ''}${encodeURIComponent(filename)}`,
         },
       },
       config: {
