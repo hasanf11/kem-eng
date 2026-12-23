@@ -11,12 +11,15 @@ import { projectLinksLive } from '@/lib/nav'
 import { ProjectCard } from './ProjectCard'
 
 type Filters = { sector: string; region: string; discipline: string; status: string }
+/** Projects listed before "Show all" is pressed. */
+const FIRST = 9
 const empty: Filters = { sector: '', region: '', discipline: '', status: '' }
 
 export function ProjectsGallery({ projects }: { projects: Project[] }) {
   const t = useTranslations()
   const locale = useLocale()
   const [f, setF] = useState<Filters>(empty)
+  const [all, setAll] = useState(false)
 
   const shown = useMemo(
     () =>
@@ -33,6 +36,7 @@ export function ProjectsGallery({ projects }: { projects: Project[] }) {
   const sectors = projectTypes.filter((s) => projects.some((p) => p.sector === s))
   const select = 'w-full min-w-0 rounded-full border border-line bg-ink px-4 py-2.5 text-sm text-white focus:border-teal-bright sm:w-auto'
   const active = Object.values(f).some(Boolean)
+  const folded = !all && !active && shown.length > FIRST
 
   return (
     <div>
@@ -61,7 +65,7 @@ export function ProjectsGallery({ projects }: { projects: Project[] }) {
             </option>
           ))}
         </select>
-        <div className="col-span-2 flex gap-1 rounded-full border border-line p-1 sm:col-span-1">
+        <div className="order-last col-span-2 flex gap-1 rounded-full border border-line p-1 sm:order-none sm:col-span-1">
           {(['', ...locations] as const).map((r) => (
             <button
               key={r || 'all'}
@@ -86,14 +90,21 @@ export function ProjectsGallery({ projects }: { projects: Project[] }) {
 
       {shown.length ? (
         <ul className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-          {shown.map((p) => (
-            <li key={p.slug}>
+          {shown.map((p, i) => (
+            <li key={p.slug} className={cn(folded && i >= FIRST && 'hidden')}>
               <ProjectCard project={p} href={projectLinksLive ? `/projects/${p.slug}` : undefined} />
             </li>
           ))}
         </ul>
       ) : (
         <p className="mt-16 text-center text-mist">{t('projects.none')}</p>
+      )}
+      {folded && (
+        <div className="mt-10 text-center">
+          <button type="button" onClick={() => setAll(true)} className="rounded-full border border-line bg-ink px-7 py-3.5 text-sm font-semibold text-white transition hover:border-teal-bright">
+            {t('projects.showAll', { count: shown.length })}
+          </button>
+        </div>
       )}
     </div>
   )

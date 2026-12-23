@@ -195,7 +195,8 @@
       "eyebrow": "Our work",
       "title": "Buildings engineered with KEM",
       "lead": "A selection of towers, homes and mixed-use projects. Tap a project to see all its pictures.",
-      "all": "See all projects"
+      "all": "See all projects",
+      "leadProjects": "A selection of towers, homes and mixed-use projects. Choose one to see its details and pictures."
     }
   },
   "notFound": {
@@ -805,28 +806,32 @@
       "ctaText": "Tell us about the building, its location and its stage. KEM will reply with a proposal for the MEP scope.",
       "allProjects": "All projects",
       "related": "Related projects",
-      "earlierText": "This project dates from before KEM Engineering was founded in 2018. It is shown as earlier experience of KEM’s engineers."
+      "earlierText": "This project dates from before KEM Engineering was founded in 2018. It is shown as earlier experience of KEM’s engineers.",
+      "pauseVideo": "Pause video"
     },
     "showcase": {
       "eyebrow": "Gallery",
-      "title": "Project pictures",
-      "lead": "Design images and photos from KEM projects. Tap a project to browse its pictures.",
+      "title": "Projects in pictures",
+      "lead": "Views of KEM's projects. Choose a picture to open its project.",
       "built": "Built",
       "photos": "{count, plural, one {# picture} other {# pictures}}",
       "open": "See the pictures of {name}",
       "view": "{name}, picture {n}",
-      "videoTitle": "Iris from the air",
-      "videoLead": "Drone footage of the finished Iris tower.",
       "kinds": {
         "residentialTower": "Residential tower",
         "residential": "Residential building",
         "mixedUse": "Mixed-use",
         "education": "University",
         "estate": "Private estate"
-      }
+      },
+      "viewProject": "View project",
+      "viewPictures": "{count, plural, one {# picture} other {# pictures}}",
+      "previous": "Previous pictures",
+      "next": "More pictures"
     },
     "earlier": "Earlier experience",
-    "earlierNote": "Projects from before 2018 are earlier experience of KEM’s engineers, before the firm was founded."
+    "earlierNote": "Projects from before 2018 are earlier experience of KEM’s engineers, before the firm was founded.",
+    "showAll": "Show all {count} projects"
   },
   "serviceForms": {
     "sections": {

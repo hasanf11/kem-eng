@@ -4,8 +4,9 @@ import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { useState } from 'react'
 import { Icon } from '@/components/ui/Icon'
+import { AutoVideo } from './AutoVideo'
 
-/** YouTube or Vimeo links become a privacy-friendly embed; other links play as a video file. */
+/** YouTube or Vimeo links become a privacy-friendly embed that loads on request; other links play as a video file. */
 export function toEmbed(url: string): { kind: 'iframe' | 'file'; src: string } | null {
   // Videos stored with the site.
   if (/^\/(?!\/)/.test(url)) return { kind: 'file', src: url }
@@ -28,14 +29,12 @@ export function ProjectVideo({ url, title, poster, portrait }: { url: string; ti
   const [play, setPlay] = useState(false)
   const embed = toEmbed(url)
   if (!embed) return null
+  const frame = `${portrait ? 'aspect-[9/16] w-full max-w-sm' : 'aspect-video'} rounded-[var(--radius-card)] border border-line`
+  if (embed.kind === 'file') return <AutoVideo src={embed.src} poster={poster} title={title} controls className={frame} />
   return (
-    <div className={`relative overflow-hidden ${portrait ? 'aspect-[9/16] w-full max-w-sm' : 'aspect-video'} rounded-[var(--radius-card)] border border-line bg-ink`}>
+    <div className={`relative overflow-hidden bg-ink ${frame}`}>
       {play ? (
-        embed.kind === 'iframe' ? (
-          <iframe src={`${embed.src}${embed.src.includes('?') ? '&' : '?'}autoplay=1`} title={title} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen className="absolute inset-0 h-full w-full" />
-        ) : (
-          <video src={embed.src} poster={poster ?? undefined} controls autoPlay playsInline className="absolute inset-0 h-full w-full" />
-        )
+        <iframe src={`${embed.src}${embed.src.includes('?') ? '&' : '?'}autoplay=1`} title={title} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen className="absolute inset-0 h-full w-full" />
       ) : (
         <button type="button" onClick={() => setPlay(true)} className="group absolute inset-0 flex flex-col items-center justify-center gap-3 text-white">
           {poster && (

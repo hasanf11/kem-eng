@@ -195,7 +195,8 @@
       "eyebrow": "Nos réalisations",
       "title": "Des bâtiments conçus avec KEM",
       "lead": "Une sélection de tours, de logements et de projets mixtes. Touchez un projet pour voir toutes ses images.",
-      "all": "Voir tous les projets"
+      "all": "Voir tous les projets",
+      "leadProjects": "Une sélection de tours, de logements et de projets mixtes. Choisissez-en un pour voir ses détails et ses images."
     }
   },
   "notFound": {
@@ -805,28 +806,32 @@
       "ctaText": "Parlez-nous du bâtiment, de sa localisation et de son avancement. KEM vous répondra avec une proposition pour la mission MEP.",
       "allProjects": "Tous les projets",
       "related": "Projets similaires",
-      "earlierText": "Ce projet date d’avant la création de KEM Engineering en 2018. Il est présenté comme expérience antérieure des ingénieurs de KEM."
+      "earlierText": "Ce projet date d’avant la création de KEM Engineering en 2018. Il est présenté comme expérience antérieure des ingénieurs de KEM.",
+      "pauseVideo": "Mettre la vidéo en pause"
     },
     "showcase": {
       "eyebrow": "Galerie",
-      "title": "Images des projets",
-      "lead": "Images de conception et photos des projets KEM. Touchez un projet pour parcourir ses images.",
+      "title": "Les projets en images",
+      "lead": "Vues des projets KEM. Choisissez une image pour ouvrir son projet.",
       "built": "Livré",
       "photos": "{count, plural, one {# image} other {# images}}",
       "open": "Voir les images de {name}",
       "view": "{name}, image {n}",
-      "videoTitle": "Iris vue du ciel",
-      "videoLead": "Images de drone de la tour Iris achevée.",
       "kinds": {
         "residentialTower": "Tour résidentielle",
         "residential": "Immeuble résidentiel",
         "mixedUse": "Usage mixte",
         "education": "Université",
         "estate": "Domaine privé"
-      }
+      },
+      "viewProject": "Voir le projet",
+      "viewPictures": "{count, plural, one {# image} other {# images}}",
+      "previous": "Images précédentes",
+      "next": "Plus d’images"
     },
     "earlier": "Expérience antérieure",
-    "earlierNote": "Les projets antérieurs à 2018 sont l’expérience des ingénieurs de KEM avant la création du bureau."
+    "earlierNote": "Les projets antérieurs à 2018 sont l’expérience des ingénieurs de KEM avant la création du bureau.",
+    "showAll": "Afficher les {count} projets"
   },
   "serviceForms": {
     "sections": {

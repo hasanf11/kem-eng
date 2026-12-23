@@ -13,6 +13,7 @@ const paths = {
   file: 'M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5',
   lock: 'M6 11h12v10H6zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11',
   play: 'M8 5v14l11-7z',
+  pause: 'M6 5h4v14H6zM14 5h4v14h-4z',
   x: 'M6 6l12 12M18 6 6 18',
   sparkle: 'M12 3v4m0 10v4M3 12h4m10 0h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6',
   download: 'M12 4v12m0 0-5-5m5 5 5-5M4 20h16',
@@ -29,7 +30,7 @@ const paths = {
 
 export type IconName = keyof typeof paths
 
-const filled: IconName[] = ['whatsapp', 'play', 'linkedin']
+const filled: IconName[] = ['whatsapp', 'play', 'pause', 'linkedin']
 
 export function Icon({ name, className, ...props }: { name: IconName } & SVGProps<SVGSVGElement>) {
   const isFilled = filled.includes(name)

@@ -122,6 +122,9 @@ const pictures: Record<string, string> = {
   'fanaka-university': 'woven-facade-building',
 }
 
+/** The portfolio project a picture folder belongs to. */
+export const projectOfPictures = (folder: string) => Object.keys(pictures).find((slug) => pictures[slug] === folder)
+
 const slugify = (s: string) =>
   s
     .toLowerCase()
