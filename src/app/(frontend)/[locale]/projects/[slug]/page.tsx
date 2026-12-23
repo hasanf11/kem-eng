@@ -56,89 +56,96 @@ export default async function ProjectPage({ params }: Props) {
     .slice(0, 3)
     .map((r) => r.x)
 
+  const cover = p.cover
+  const ratio = cover?.width && cover.height ? cover.width / cover.height : 4 / 3
+  const summary = tr(p.summary, locale)
+  // The overview only appears when it says more than the introduction above it.
+  const story = p.description.map((para) => tr(para, locale)).filter((text) => text !== summary)
+  const role = p.services.length === 1 ? tr(p.services[0], locale) : null
+  const cells = [...facts, ...(role ? [{ label: t('projects.detail.services'), value: role }] : []), { label: t('projects.status.label'), value: t(`projects.status.${p.status}`) }]
+  const hasOverview = story.length > 0 || p.highlights.length > 0 || p.services.length > 1
+  const besideVideo = !!p.videoUrl && !!p.videoPortrait && p.gallery.length > 0
+
   return (
     <>
-      <section className="relative isolate overflow-hidden pb-12 pt-32 sm:pt-40">
+      <section className="relative isolate overflow-hidden pb-10 pt-32 sm:pt-36">
         <div className="grid-bg absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
         <div className="container-kem">
           <nav aria-label={t('services.breadcrumb')} className="flex items-center gap-2 text-xs text-mist">
-            <Link href="/projects" className="hover:text-white">
+            <Link href="/projects" className="py-1 hover:text-white">
               {t('nav.projects')}
             </Link>
             <span>/</span>
             <span className="truncate text-white">{title}</span>
           </nav>
-          <div className="mt-8 flex flex-wrap items-center gap-2">
-            <span className={cn('rounded-full px-3 py-1 text-xs font-semibold', statusStyles[p.status])}>{t(`projects.status.${p.status}`)}</span>
-            {p.sample && <span className="sample-badge">{t('common.sample')}</span>}
-            {p.earlier && <span className="rounded-full border border-line px-2.5 py-1 text-[11px] font-semibold text-mist">{t('projects.earlier')}</span>}
+          <div className="mt-8 grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className={cn('rounded-full px-3 py-1 text-xs font-semibold', statusStyles[p.status])}>{t(`projects.status.${p.status}`)}</span>
+                {p.sample && <span className="sample-badge">{t('common.sample')}</span>}
+                {p.earlier && <span className="rounded-full border border-line px-2.5 py-1 text-[11px] font-semibold text-mist">{t('projects.earlier')}</span>}
+              </div>
+              <h1 className="heading-xl mt-5 break-words text-white lg:text-[clamp(2.5rem,4vw,3.75rem)]">{title}</h1>
+              <p className="lead mt-6 max-w-xl">{summary}</p>
+              {p.earlier && <p className="mt-4 max-w-xl text-sm text-mist">{t('projects.detail.earlierText')}</p>}
+              {caseStudyLive(p.caseStudy) && (
+                <ButtonLink href={`/projects/${p.slug}/3d`} className="mt-8">
+                  {t('projects.detail.explore3d')}
+                </ButtonLink>
+              )}
+            </div>
+            {cover ? (
+              // The frame takes the picture's own shape, so the whole building is always visible.
+              <div
+                className="relative mx-auto w-full overflow-hidden rounded-[var(--radius-card)] border border-line lg:me-0"
+                style={{ aspectRatio: ratio, maxWidth: `calc(min(68svh, 38rem) * ${ratio.toFixed(4)})` }}
+              >
+                <Image src={cover.url} alt={cover.alt || title} fill priority sizes="(min-width: 1024px) 600px, 100vw" className={cover.width ? 'object-cover' : 'object-contain'} />
+              </div>
+            ) : (
+              <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] border border-line">
+                <ProjectCover seed={p.slug} sector={p.sector} disciplines={p.disciplines} className="h-full w-full" />
+              </div>
+            )}
           </div>
-          <h1 className="heading-xl mt-5 max-w-4xl text-white">{title}</h1>
-          <p className="lead mt-6 max-w-3xl">{tr(p.summary, locale)}</p>
         </div>
       </section>
 
       <section className="container-kem">
-        <div className="relative aspect-[16/9] overflow-hidden rounded-[var(--radius-card)] border border-line sm:aspect-[21/9]">
-          {p.cover ? (
-            <Image src={p.cover.url} alt={p.cover.alt || title} fill priority sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover" />
-          ) : (
-            <ProjectCover seed={p.slug} sector={p.sector} disciplines={p.disciplines} className="h-full w-full" />
-          )}
-        </div>
-        <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line sm:grid-cols-3 lg:grid-cols-5">
-          {facts.map((f) => (
-            <div key={f.label} className="bg-ink p-5">
+        <dl className="flex flex-wrap gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line">
+          {cells.map((f) => (
+            <div key={f.label} className="min-w-0 flex-[1_1_9rem] bg-ink p-5 sm:flex-[1_1_11rem]">
               <dt className="text-xs uppercase tracking-[0.15em] text-mist">{f.label}</dt>
-              <dd className="mt-2 font-display text-lg font-semibold text-white">{f.value}</dd>
+              <dd className="mt-2 font-display text-base font-semibold text-white sm:text-lg">{f.value}</dd>
             </div>
           ))}
         </dl>
       </section>
 
-      <section className="container-kem mt-16 grid gap-12 lg:grid-cols-[1.6fr_1fr]">
-        <div>
-          <h2 className="heading-md">{t('projects.detail.overview')}</h2>
-          <div className="mt-6 grid gap-5 text-lg leading-relaxed text-paper/90">
-            {p.description.map((para, i) => (
-              <p key={i}>{tr(para, locale)}</p>
-            ))}
-            {p.earlier && <p className="text-base text-mist">{t('projects.detail.earlierText')}</p>}
-          </div>
-          {p.highlights.length > 0 && (
-            <ul className="mt-10 grid gap-3 sm:grid-cols-3">
-              {p.highlights.map((h) => (
-                <li key={h.label.en} className="card p-5">
-                  <p className="font-display text-2xl font-semibold text-teal-bright" dir="ltr">
-                    {h.value}
-                  </p>
-                  <p className="mt-1 text-sm text-mist">{tr(h.label, locale)}</p>
-                </li>
+      {hasOverview && (
+        <section className={cn('container-kem mt-16 grid gap-12', p.services.length > 1 && 'lg:grid-cols-[1.6fr_1fr]')}>
+          <div>
+            <h2 className="heading-md">{t('projects.detail.overview')}</h2>
+            <div className="mt-6 grid max-w-3xl gap-5 text-lg leading-relaxed text-paper/90">
+              {(story.length ? story : [summary]).map((text, i) => (
+                <p key={i}>{text}</p>
               ))}
-            </ul>
-          )}
-        </div>
-        <aside className="grid content-start gap-6">
-          <div className="card p-6">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-mist">{t('projects.detail.disciplines')}</h2>
-            <ul className="mt-4 grid gap-2">
-              {p.disciplines.map((c) => {
-                const d = disciplineByCode[c]
-                return (
-                  <li key={c}>
-                    <Link href={`/services/${d.slug}`} className="flex items-center gap-3 rounded-lg px-2 py-1.5 text-sm text-white transition hover:bg-white/5">
-                      <span className="disc-text w-9 rounded px-1.5 py-0.5 text-center font-mono text-[11px] font-bold" style={{ color: d.color, background: `${d.color}1f` }} dir="ltr">
-                        {c}
-                      </span>
-                      {tr(d.name, locale)}
-                    </Link>
+            </div>
+            {p.highlights.length > 0 && (
+              <ul className="mt-10 grid gap-3 sm:grid-cols-3">
+                {p.highlights.map((h) => (
+                  <li key={h.label.en} className="card p-5">
+                    <p className="font-display text-2xl font-semibold text-teal-bright" dir="ltr">
+                      {h.value}
+                    </p>
+                    <p className="mt-1 text-sm text-mist">{tr(h.label, locale)}</p>
                   </li>
-                )
-              })}
-            </ul>
+                ))}
+              </ul>
+            )}
           </div>
-          {p.services.length > 0 && (
-            <div className="card p-6">
+          {p.services.length > 1 && (
+            <aside className="card self-start p-6">
               <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-mist">{t('projects.detail.services')}</h2>
               <ul className="mt-4 grid gap-2 text-sm text-white">
                 {p.services.map((s) => (
@@ -147,32 +154,51 @@ export default async function ProjectPage({ params }: Props) {
                   </li>
                 ))}
               </ul>
-            </div>
+            </aside>
           )}
-          {caseStudyLive(p.caseStudy) && (
-            <ButtonLink href={`/projects/${p.slug}/3d`} className="justify-center">
-              {t('projects.detail.explore3d')}
-            </ButtonLink>
-          )}
-        </aside>
-      </section>
-
-      {p.videoUrl && (
-        <section className="container-kem mt-16">
-          <h2 className="heading-md">{t('projects.detail.video')}</h2>
-          <div className="mt-6">
-            <ProjectVideo url={p.videoUrl} title={title} poster={p.videoPoster} portrait={p.videoPortrait} />
-          </div>
         </section>
       )}
 
-      {p.gallery.length > 0 && (
-        <section className="container-kem mt-16">
-          <h2 className="heading-md">{t('projects.detail.gallery')}</h2>
-          <div className="mt-6">
-            <ProjectGallery images={p.gallery} title={title} />
-          </div>
+      {p.disciplines.length > 0 && (
+        <section className="container-kem mt-14">
+          <h2 className="heading-md">{t('projects.detail.disciplines')}</h2>
+          <ul className="mt-6 flex flex-wrap gap-3">
+            {p.disciplines.map((c) => {
+              const d = disciplineByCode[c]
+              return (
+                <li key={c} className="min-w-0 flex-[1_1_9.5rem] sm:flex-[1_1_12.5rem]">
+                  <Link href={`/services/${d.slug}`} className="card flex h-full items-center gap-3 p-4 text-sm font-medium text-white transition hover:border-white/20 hover:bg-white/5">
+                    <span className="disc-text w-9 shrink-0 rounded px-1.5 py-1 text-center font-mono text-[11px] font-bold" style={{ color: d.color, background: `${d.color}1f` }} dir="ltr">
+                      {c}
+                    </span>
+                    {tr(d.name, locale)}
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
         </section>
+      )}
+
+      {(p.videoUrl || p.gallery.length > 0) && (
+        <div className={cn('container-kem mt-16 grid gap-16', besideVideo && 'md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] md:gap-8 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-10')}>
+          {p.videoUrl && (
+            <section>
+              <h2 className="heading-md">{t('projects.detail.video')}</h2>
+              <div className="mt-6">
+                <ProjectVideo url={p.videoUrl} title={title} poster={p.videoPoster} portrait={p.videoPortrait} />
+              </div>
+            </section>
+          )}
+          {p.gallery.length > 0 && (
+            <section>
+              <h2 className="heading-md">{t('projects.detail.gallery')}</h2>
+              <div className="mt-6">
+                <ProjectGallery images={p.gallery} title={title} narrow={besideVideo} />
+              </div>
+            </section>
+          )}
+        </div>
       )}
 
       <section className="container-kem mt-20">

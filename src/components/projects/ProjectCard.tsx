@@ -18,7 +18,7 @@ export function ProjectCard({ project, href }: { project: Project; href?: string
     <>
       <div data-theme="dark" className={cn('relative overflow-hidden bg-night', project.cover ? 'aspect-[16/10]' : 'aspect-[16/7] sm:aspect-[16/10]')}>
         {project.cover ? (
-          <Image src={project.cover.url} alt={project.cover.alt || tr(project.title, locale)} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
+          <Image src={project.cover.url} alt={project.cover.alt || tr(project.title, locale)} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className={cn('object-cover transition duration-700 group-hover:scale-105', (project.cover.height ?? 0) > (project.cover.width ?? 0) && 'object-[50%_18%]')} />
         ) : (
           <ProjectCover seed={project.slug} sector={project.sector} disciplines={project.disciplines} className="h-full w-full transition duration-700 group-hover:scale-105" />
         )}

@@ -4,6 +4,8 @@ import type { LocationKey, ProjectType } from '@/lib/calculators/rates'
 
 export type ProjectStatus = 'completed' | 'construction' | 'design'
 
+export type ProjectImage = { url: string; alt: string; width?: number; height?: number }
+
 export type Project = {
   slug: string
   title: LocalizedText
@@ -20,8 +22,8 @@ export type Project = {
   summary: LocalizedText
   description: LocalizedText[]
   highlights: { label: LocalizedText; value: string }[]
-  cover?: { url: string; alt: string } | null
-  gallery: { url: string; alt: string }[]
+  cover?: ProjectImage | null
+  gallery: ProjectImage[]
   videoUrl?: string | null
   videoPoster?: string | null
   /** True for videos taller than they are wide. */

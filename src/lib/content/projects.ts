@@ -1,14 +1,14 @@
 import 'server-only'
 import type { DisciplineCode } from '@/content/disciplines'
 import { kemProjects } from '@/content/kemProjects'
-import { type Project, sampleProjects } from '@/content/projects'
+import { type Project, type ProjectImage, sampleProjects } from '@/content/projects'
 import type { Locale } from '@/i18n/routing'
 import { getPayloadClient } from '@/lib/server/payload'
 import type { Media, Portfolio } from '@/payload-types'
 
-function media(m: number | Media | null | undefined): { url: string; alt: string } | null {
+function media(m: number | Media | null | undefined): ProjectImage | null {
   if (!m || typeof m === 'number' || !m.url) return null
-  return { url: m.url, alt: m.alt || '' }
+  return { url: m.url, alt: m.alt || '', width: m.width ?? undefined, height: m.height ?? undefined }
 }
 
 /** Maps an admin portfolio entry (already in the requested language) to the site's project shape. */
@@ -31,7 +31,7 @@ function fromCms(doc: Portfolio, locale: Locale): Project {
     description: (doc.description ?? []).map((p) => text(p.text)),
     highlights: (doc.highlights ?? []).map((h) => ({ label: text(h.label), value: h.value })),
     cover: media(doc.cover),
-    gallery: (doc.gallery ?? []).map(media).filter((x): x is { url: string; alt: string } => !!x),
+    gallery: (doc.gallery ?? []).map(media).filter((x): x is ProjectImage => !!x),
     videoUrl: doc.videoUrl,
     featured: doc.featured ?? false,
     caseStudy: doc.caseStudy ?? null,

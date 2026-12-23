@@ -1,6 +1,7 @@
 import type { DisciplineCode } from './disciplines'
 import type { Project, ProjectStatus } from './projects'
 import { showcase, showcaseImages } from './showcase'
+import { showcaseSizes } from './showcaseSizes'
 import type { LocalizedText } from './types'
 import type { LocationKey, ProjectType } from '@/lib/calculators/rates'
 
@@ -140,7 +141,10 @@ export const kemProjects: Project[] = rows.map((r) => {
   const slug = slugify(r.name)
   const summary = summaryOf(r)
   const shots = pictures[slug] ? showcase.find((s) => s.slug === pictures[slug]) : undefined
-  const images = shots ? showcaseImages(shots).map((url, i) => ({ url, alt: `${r.name} ${i + 1}` })) : []
+  const images = shots ? showcaseImages(shots).map((url, i) => {
+        const size = showcaseSizes[shots.slug]?.[i]
+        return { url, alt: `${r.name} ${i + 1}`, width: size?.[0], height: size?.[1] }
+      }) : []
   const earlier = !!r.year && r.year < FOUNDED
   return {
     slug,
