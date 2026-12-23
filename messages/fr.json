@@ -4,6 +4,7 @@
     "description": "KEM Engineering conçoit, vérifie et réalise les installations techniques (CVC, électricité, plomberie) des bâtiments au Liban, en Afrique et dans le Golfe. Plus de 18 ans, 32 projets, 8 disciplines, 49 systèmes."
   },
   "common": {
+    "loadingPictures": "Chargement des images",
     "skipToContent": "Aller au contenu",
     "menu": "Menu",
     "close": "Fermer",

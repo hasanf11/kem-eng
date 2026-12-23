@@ -212,8 +212,18 @@
   .disc-text {
     filter: var(--disc-filter);
   }
+  /* If the page's scripts never start, the loading screen still goes away. */
+  .picture-loader {
+    animation: picture-loader-off 1ms linear 15s forwards;
+  }
   .sample-badge {
     @apply inline-flex items-center gap-1 rounded-full border border-amber-400/40 bg-amber-400/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-300;
+  }
+}
+
+@keyframes picture-loader-off {
+  to {
+    visibility: hidden;
   }
 }
 

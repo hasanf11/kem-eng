@@ -7,6 +7,7 @@ import { InsightCard } from '@/components/insights/InsightCard'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { ButtonLink } from '@/components/ui/Button'
 import { Icon } from '@/components/ui/Icon'
+import { PictureLoader } from '@/components/ui/PictureLoader'
 import { disciplineByCode } from '@/content/disciplines'
 import { tr } from '@/content/types'
 import { getPathname, Link } from '@/i18n/navigation'
@@ -44,6 +45,7 @@ export default async function InsightPage({ params }: Props) {
 
   return (
     <>
+      {(a.cover || related.some((r) => r.cover)) && <PictureLoader />}
       {!a.sample && (
         <JsonLd
           data={{

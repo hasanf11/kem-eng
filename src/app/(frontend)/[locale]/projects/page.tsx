@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server'
 import { PictureStrip } from '@/components/projects/PictureStrip'
 import { ProjectsGallery } from '@/components/projects/ProjectsGallery'
 import { PageHero } from '@/components/ui/PageHero'
+import { PictureLoader } from '@/components/ui/PictureLoader'
 import { resolveLocale, type LocaleParams } from '@/i18n/params'
 import type { Locale } from '@/i18n/routing'
 import { getProjects } from '@/lib/content/projects'
@@ -29,6 +30,7 @@ export default async function ProjectsPage({ params }: LocaleParams) {
   const slides = pictureSlides(locale, (name, n) => s('view', { name, n }), all)
   return (
     <>
+      {(slides.length > 0 || all.some((p) => p.cover)) && <PictureLoader />}
       <PageHero eyebrow={t('eyebrow')} title={t('title', { count: site.projectsCount })} lead={t('lead')} className="!pb-10 !pt-32 sm:!pb-12 sm:!pt-36" />
       <section className="container-kem">
         <ProjectsGallery projects={projects} />

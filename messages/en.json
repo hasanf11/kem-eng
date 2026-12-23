@@ -4,6 +4,7 @@
     "description": "KEM Engineering designs, reviews and delivers mechanical, electrical and plumbing systems for buildings in Lebanon, Africa and the Gulf. 18+ years, 32 projects, 8 disciplines, 49 systems."
   },
   "common": {
+    "loadingPictures": "Loading the pictures",
     "skipToContent": "Skip to content",
     "menu": "Menu",
     "close": "Close",

@@ -53,6 +53,13 @@ export function HomeExperience({ fallback, finale }: Props) {
     const id = window.setTimeout(() => setLoaded(true), 25000)
     return () => window.clearTimeout(id)
   }, [])
+  // Once the city is on screen, load the page's pictures ahead of the scroll.
+  useEffect(() => {
+    if (!loaded) return
+    document.querySelectorAll<HTMLImageElement>('main img[loading="lazy"]').forEach((img) => {
+      if (img.getClientRects().length > 0) img.loading = 'eager'
+    })
+  }, [loaded])
   const stateRef = useRef<ExperienceState>({ progress: 0, phases: getPhases(0), lite: false })
 
   useEffect(() => {

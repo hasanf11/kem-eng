@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server'
 import { AcademyLibrary } from '@/components/academy/AcademyLibrary'
 import { Icon } from '@/components/ui/Icon'
 import { PageHero } from '@/components/ui/PageHero'
+import { PictureLoader } from '@/components/ui/PictureLoader'
 import { resolveLocale, type LocaleParams } from '@/i18n/params'
 import type { Locale } from '@/i18n/routing'
 import { getReels } from '@/lib/content/academy'
@@ -22,6 +23,7 @@ export default async function AcademyPage({ params }: LocaleParams) {
   const [t, reels, site] = await Promise.all([getTranslations('academy'), getReels(locale), getSite()])
   return (
     <>
+      {reels.some((r) => r.cover) && <PictureLoader />}
       <PageHero eyebrow={t('eyebrow')} title={t('title')} lead={t('lead')} />
       <section className="container-kem pb-24">
         <AcademyLibrary reels={reels} />

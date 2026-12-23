@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server'
 import { InsightsList } from '@/components/insights/InsightsList'
 import { ButtonLink } from '@/components/ui/Button'
 import { PageHero } from '@/components/ui/PageHero'
+import { PictureLoader } from '@/components/ui/PictureLoader'
 import { resolveLocale, type LocaleParams } from '@/i18n/params'
 import type { Locale } from '@/i18n/routing'
 import { getInsights, summarize } from '@/lib/content/insights'
@@ -21,6 +22,7 @@ export default async function InsightsPage({ params }: LocaleParams) {
   const [t, insights] = await Promise.all([getTranslations('insights'), getInsights(locale)])
   return (
     <>
+      {insights.some((a) => a.cover) && <PictureLoader />}
       <PageHero eyebrow={t('eyebrow')} title={t('title')} lead={t('lead')} />
       <section className="container-kem pb-24">
         <InsightsList insights={insights.map(summarize)} />

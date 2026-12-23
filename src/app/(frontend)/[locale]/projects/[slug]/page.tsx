@@ -9,6 +9,7 @@ import { ProjectVideo } from '@/components/projects/ProjectVideo'
 import { statusStyles } from '@/components/projects/statusStyles'
 import { ButtonLink } from '@/components/ui/Button'
 import { Icon } from '@/components/ui/Icon'
+import { PictureLoader } from '@/components/ui/PictureLoader'
 import { disciplineByCode } from '@/content/disciplines'
 import { tr } from '@/content/types'
 import { Link } from '@/i18n/navigation'
@@ -68,6 +69,7 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <>
+      {(p.cover || p.gallery.length > 0 || p.videoPoster || related.some((r) => r.cover)) && <PictureLoader />}
       <section className="relative isolate overflow-hidden pb-10 pt-32 sm:pt-36">
         <div className="grid-bg absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
         <div className="container-kem">
