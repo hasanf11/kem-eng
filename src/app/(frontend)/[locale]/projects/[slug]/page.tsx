@@ -67,7 +67,7 @@ export default async function ProjectPage({ params }: Props) {
   const role = p.services.length === 1 ? tr(p.services[0], locale) : null
   const cells = [...facts, ...(role ? [{ label: t('projects.detail.services'), value: role }] : []), { label: t('projects.status.label'), value: t(`projects.status.${p.status}`) }]
   const hasOverview = story.length > 0 || p.highlights.length > 0 || p.services.length > 1
-  const besideVideo = !!p.videoUrl && !!p.videoPortrait && gallery.length > 0
+  const besideVideo = !!p.videoUrl && !!p.videoRatio && gallery.length > 0
 
   return (
     <>
@@ -190,7 +190,7 @@ export default async function ProjectPage({ params }: Props) {
             <section>
               <h2 className="heading-md">{t('projects.detail.video')}</h2>
               <div className="mt-6">
-                <ProjectVideo url={p.videoUrl} title={title} poster={p.videoPoster} portrait={p.videoPortrait} />
+                <ProjectVideo url={p.videoUrl} title={title} poster={p.videoPoster} ratio={p.videoRatio} />
               </div>
             </section>
           )}

@@ -24,15 +24,16 @@ export function toEmbed(url: string): { kind: 'iframe' | 'file'; src: string } |
   return null
 }
 
-export function ProjectVideo({ url, title, poster, portrait }: { url: string; title: string; poster?: string | null; portrait?: boolean }) {
+export function ProjectVideo({ url, title, poster, ratio }: { url: string; title: string; poster?: string | null; ratio?: number }) {
   const t = useTranslations('projects.detail')
   const [play, setPlay] = useState(false)
   const embed = toEmbed(url)
   if (!embed) return null
-  const frame = `${portrait ? 'aspect-[9/16] w-full max-w-sm' : 'aspect-video'} rounded-[var(--radius-card)] border border-line`
-  if (embed.kind === 'file') return <AutoVideo src={embed.src} poster={poster} title={title} controls className={frame} />
+  const frame = `${ratio ? 'w-full max-w-sm' : 'aspect-video'} rounded-[var(--radius-card)] border border-line`
+  const shape = ratio ? { aspectRatio: ratio } : undefined
+  if (embed.kind === 'file') return <AutoVideo src={embed.src} poster={poster} title={title} controls className={frame} style={shape} />
   return (
-    <div className={`relative overflow-hidden bg-ink ${frame}`}>
+    <div className={`relative overflow-hidden bg-ink ${frame}`} style={shape}>
       {play ? (
         <iframe src={`${embed.src}${embed.src.includes('?') ? '&' : '?'}autoplay=1`} title={title} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen className="absolute inset-0 h-full w-full" />
       ) : (

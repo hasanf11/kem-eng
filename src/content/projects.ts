@@ -27,7 +27,8 @@ export type Project = {
   videoUrl?: string | null
   videoPoster?: string | null
   /** True for videos taller than they are wide. */
-  videoPortrait?: boolean
+  /** Width divided by height, for portrait videos. */
+  videoRatio?: number
   featured?: boolean
   /** Which interactive 3D case study, if any, belongs to this project. */
   caseStudy?: 'tower' | 'hospital' | 'resort' | null

@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { useEffect, useRef, useState } from 'react'
+import { type CSSProperties, useEffect, useRef, useState } from 'react'
 import { Icon } from '@/components/ui/Icon'
 import { cn } from '@/lib/cn'
 
@@ -9,7 +9,7 @@ import { cn } from '@/lib/cn'
  * Site video that starts by itself, without sound, when it comes into view and pauses when it leaves.
  * Once the visitor pauses it, it stays paused. It never starts alone for visitors who ask for less motion or less data.
  */
-export function AutoVideo({ src, poster, title, controls, className }: { src: string; poster?: string | null; title: string; controls?: boolean; className?: string }) {
+export function AutoVideo({ src, poster, title, controls, className, style }: { src: string; poster?: string | null; title: string; controls?: boolean; className?: string; style?: CSSProperties }) {
   const t = useTranslations('projects.detail')
   const ref = useRef<HTMLVideoElement>(null)
   const stopped = useRef(false)
@@ -46,7 +46,7 @@ export function AutoVideo({ src, poster, title, controls, className }: { src: st
   }
 
   return (
-    <div className={cn('relative overflow-hidden bg-night', className)}>
+    <div className={cn('relative overflow-hidden bg-night', className)} style={style}>
       <video
         ref={ref}
         src={src}

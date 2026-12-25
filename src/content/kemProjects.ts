@@ -120,6 +120,7 @@ const pictures: Record<string, string> = {
   'trivium-residential-building': 'curved-balcony-tower',
   'gkl-residence': 'copper-tower',
   'fanaka-university': 'woven-facade-building',
+  'kama-mixed-use-project': 'kama',
   'fayyad-villa': 'fayyad',
   'mk-residence': 'mk',
   'safa-villa': 'safa',
@@ -180,7 +181,7 @@ export const kemProjects: Project[] = rows.map((r) => {
     gallery: images,
     videoUrl: shots?.video?.src ?? null,
     videoPoster: shots?.video?.poster ?? null,
-    videoPortrait: shots?.video?.portrait,
+    videoRatio: shots?.video?.ratio,
     featured: !!r.featured,
     earlier,
   }

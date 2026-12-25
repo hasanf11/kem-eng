@@ -14,10 +14,11 @@ function media(m: number | Media | null | undefined): ProjectImage | null {
 /** Maps an admin portfolio entry (already in the requested language) to the site's project shape. */
 function fromCms(doc: Portfolio, locale: Locale): Project {
   const text = (v: string | null | undefined) => ({ en: v ?? '', [locale]: v ?? '' })
-  // Site-hosted videos keep the poster and shape they have in the built-in portfolio.
-  const own = doc.videoUrl ? kemProjects.find((p) => p.slug === doc.slug && p.videoUrl === doc.videoUrl) : undefined
   // A project without pictures in the admin shows the ones stored with the site.
   const stored = !doc.cover && !doc.gallery?.length ? kemProjects.find((p) => p.slug === doc.slug) : undefined
+  const videoUrl = doc.videoUrl || stored?.videoUrl
+  // Site-hosted videos keep the poster and shape they have in the built-in portfolio.
+  const own = videoUrl ? kemProjects.find((p) => p.slug === doc.slug && p.videoUrl === videoUrl) : undefined
   return {
     slug: doc.slug,
     title: text(doc.title),
@@ -36,9 +37,9 @@ function fromCms(doc: Portfolio, locale: Locale): Project {
     highlights: (doc.highlights ?? []).map((h) => ({ label: text(h.label), value: h.value })),
     cover: stored?.cover ?? media(doc.cover),
     gallery: stored?.gallery ?? (doc.gallery ?? []).map(media).filter((x): x is ProjectImage => !!x),
-    videoUrl: doc.videoUrl,
+    videoUrl,
     videoPoster: own?.videoPoster,
-    videoPortrait: own?.videoPortrait,
+    videoRatio: own?.videoRatio,
     earlier: !!doc.year && doc.year < FOUNDED,
     featured: doc.featured ?? false,
     caseStudy: doc.caseStudy ?? null,

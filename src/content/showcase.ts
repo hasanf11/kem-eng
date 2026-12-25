@@ -10,7 +10,8 @@ export type ShowcaseProject = {
   built?: boolean
   /** Number of pictures in public/projects/<slug>/, named 01.webp, 02.webp and so on. */
   count: number
-  video?: { src: string; poster: string; portrait?: boolean }
+  /** `ratio` is the width of a portrait video divided by its height; landscape videos leave it out. */
+  video?: { src: string; poster: string; ratio?: number }
 }
 
 /**
@@ -25,14 +26,21 @@ export const showcase: ShowcaseProject[] = [
     kind: 'residentialTower',
     built: true,
     count: 4,
-    video: { src: '/projects/iris/flyover.mp4', poster: '/projects/iris/flyover-poster.webp', portrait: true },
+    video: { src: '/projects/iris/flyover.mp4', poster: '/projects/iris/flyover-poster.webp', ratio: 9 / 16 },
   },
   {
     slug: 'euphoria',
     name: { en: 'Euphoria' },
     kind: 'mixedUse',
     count: 2,
-    video: { src: '/projects/euphoria/film.mp4', poster: '/projects/euphoria/film-poster.webp', portrait: true },
+    video: { src: '/projects/euphoria/film.mp4', poster: '/projects/euphoria/film-poster.webp', ratio: 9 / 16 },
+  },
+  {
+    slug: 'kama',
+    name: { en: 'Kama Mixed-Use Project' },
+    kind: 'mixedUse',
+    count: 11,
+    video: { src: '/projects/kama/film.mp4', poster: '/projects/kama/film-poster.webp', ratio: 3 / 4 },
   },
   { slug: 'fayyad', name: { en: 'Fayyad Villa' }, kind: 'villa', built: true, count: 2 },
   { slug: 'mk', name: { en: 'MK Residence' }, kind: 'villa', count: 4 },
