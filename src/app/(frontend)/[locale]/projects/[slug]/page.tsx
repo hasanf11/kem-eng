@@ -58,6 +58,8 @@ export default async function ProjectPage({ params }: Props) {
     .map((r) => r.x)
 
   const cover = p.cover
+  // One picture, already shown at the top, needs no gallery.
+  const gallery = p.gallery.length === 1 && p.gallery[0].url === cover?.url ? [] : p.gallery
   const ratio = cover?.width && cover.height ? cover.width / cover.height : 4 / 3
   const summary = tr(p.summary, locale)
   // The overview only appears when it says more than the introduction above it.
@@ -65,11 +67,11 @@ export default async function ProjectPage({ params }: Props) {
   const role = p.services.length === 1 ? tr(p.services[0], locale) : null
   const cells = [...facts, ...(role ? [{ label: t('projects.detail.services'), value: role }] : []), { label: t('projects.status.label'), value: t(`projects.status.${p.status}`) }]
   const hasOverview = story.length > 0 || p.highlights.length > 0 || p.services.length > 1
-  const besideVideo = !!p.videoUrl && !!p.videoPortrait && p.gallery.length > 0
+  const besideVideo = !!p.videoUrl && !!p.videoPortrait && gallery.length > 0
 
   return (
     <>
-      {(p.cover || p.gallery.length > 0 || p.videoPoster || related.some((r) => r.cover)) && <PictureLoader />}
+      {(p.cover || gallery.length > 0 || p.videoPoster || related.some((r) => r.cover)) && <PictureLoader />}
       <section className="relative isolate overflow-hidden pb-10 pt-32 sm:pt-36">
         <div className="grid-bg absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
         <div className="container-kem">
@@ -182,7 +184,7 @@ export default async function ProjectPage({ params }: Props) {
         </section>
       )}
 
-      {(p.videoUrl || p.gallery.length > 0) && (
+      {(p.videoUrl || gallery.length > 0) && (
         <div className={cn('container-kem mt-16 grid gap-16', besideVideo && 'md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] md:gap-8 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:gap-10')}>
           {p.videoUrl && (
             <section>
@@ -192,11 +194,11 @@ export default async function ProjectPage({ params }: Props) {
               </div>
             </section>
           )}
-          {p.gallery.length > 0 && (
+          {gallery.length > 0 && (
             <section>
               <h2 className="heading-md">{t('projects.detail.gallery')}</h2>
               <div className="mt-6">
-                <ProjectGallery images={p.gallery} title={title} narrow={besideVideo} />
+                <ProjectGallery images={gallery} title={title} narrow={besideVideo} />
               </div>
             </section>
           )}

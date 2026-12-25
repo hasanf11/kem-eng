@@ -141,7 +141,7 @@ Pages refresh straight away after either is saved.
 
 ## Project pictures
 
-KEM's project pictures live in `public/projects/<project>/`, one folder per building, named `01.webp`, `02.webp` and so on; `01` is the cover. The list of projects, their names and building types is in `src/content/showcase.ts`. The home page shows a selection under "Our work", and the Projects page lists the projects first, then a row of pictures with the Iris drone video. A picture leads to its project page; sets without a page open full screen. The link between a folder and its project is the `pictures` list in `src/content/kemProjects.ts`.
+KEM's project pictures live in `public/projects/<project>/`, one folder per building, named `01.webp`, `02.webp` and so on; `01` is the cover. The list of projects, their names and building types is in `src/content/showcase.ts`. The home page shows a selection under "Our work", and the Projects page lists the projects first (those with pictures lead, and projects in Lebanon and abroad take turns), then a row of pictures with the Iris drone video. A picture leads to its project page; sets without a page open full screen. The link between a folder and its project is the `pictures` list in `src/content/kemProjects.ts`. A project without pictures in the admin shows the ones stored here.
 
 To add a project: save its pictures as WebP (about 2000 px on the long side) in a new folder, then add an entry to `showcase.ts` with the folder name and the number of pictures. Projects entered in the admin portfolio (Content › Portfolio) keep their own cover and gallery uploads.
 

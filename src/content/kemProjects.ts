@@ -120,6 +120,10 @@ const pictures: Record<string, string> = {
   'trivium-residential-building': 'curved-balcony-tower',
   'gkl-residence': 'copper-tower',
   'fanaka-university': 'woven-facade-building',
+  'fayyad-villa': 'fayyad',
+  'mk-residence': 'mk',
+  'safa-villa': 'safa',
+  'sbeity-residence': 'sbeity',
 }
 
 /** The portfolio project a picture folder belongs to. */

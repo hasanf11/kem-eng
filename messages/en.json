@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "KEM Engineering · MEP Engineering Consultants",
-    "description": "KEM Engineering designs, reviews and delivers mechanical, electrical and plumbing systems for buildings in Lebanon, Africa and the Gulf. 18+ years, 32 projects, 8 disciplines, 49 systems."
+    "title": "KEM Engineering · MEP Engineers",
+    "description": "KEM Engineering designs, executes and reviews mechanical, electrical and plumbing systems for buildings in Lebanon, Africa and the Gulf. 18+ years, 32 projects, 8 disciplines, 49 systems."
   },
   "common": {
     "loadingPictures": "Loading the pictures",
@@ -40,7 +40,7 @@
     "tools": "Tools"
   },
   "footer": {
-    "tagline": "MEP engineering for buildings that work: designed, coordinated and commissioned by one team.",
+    "tagline": "MEP engineering for buildings that work: designed, executed and commissioned by one team.",
     "company": "Company",
     "services": "Services",
     "tools": "Client tools",
@@ -50,7 +50,7 @@
     "builtFor": "Beirut · Accra"
   },
   "home": {
-    "eyebrow": "MEP engineering consultants · Beirut",
+    "eyebrow": "KEM Engineering · MEP Engineers",
     "title": "Engineering the systems that bring buildings to life.",
     "lead": "HVAC, plumbing, firefighting, electrical, low current, BMS and special systems, designed and coordinated by one team across Lebanon, Africa and the Gulf.",
     "ctaPrimary": "Start a project",
@@ -70,9 +70,9 @@
       "chapters": {
         "dusk": {
           "short": "The city",
-          "eyebrow": "MEP engineering consultants · Beirut",
+          "eyebrow": "KEM Engineering · MEP Engineers",
           "title": "Every skyline runs on systems you never see.",
-          "lead": "Air, water, power, safety and data: KEM Engineering designs the networks that bring buildings to life, across Lebanon, Africa and the Gulf."
+          "lead": "Air, water, power, safety and data: KEM Engineering designs and builds the networks that bring buildings to life, across Lebanon, Africa and the Gulf."
         },
         "night": {
           "short": "Night falls",
@@ -823,7 +823,8 @@
         "residential": "Residential building",
         "mixedUse": "Mixed-use",
         "education": "University",
-        "estate": "Private estate"
+        "estate": "Private estate",
+        "villa": "Private villa"
       },
       "viewProject": "View project",
       "viewPictures": "{count, plural, one {# picture} other {# pictures}}",

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "KEM Engineering · Bureau d’études MEP",
+    "title": "KEM Engineering · Ingénieurs MEP",
     "description": "KEM Engineering conçoit, vérifie et réalise les installations techniques (CVC, électricité, plomberie) des bâtiments au Liban, en Afrique et dans le Golfe. Plus de 18 ans, 32 projets, 8 disciplines, 49 systèmes."
   },
   "common": {
@@ -40,7 +40,7 @@
     "tools": "Outils"
   },
   "footer": {
-    "tagline": "L’ingénierie MEP de bâtiments qui fonctionnent : conçus, coordonnés et mis en service par une seule équipe.",
+    "tagline": "L’ingénierie MEP de bâtiments qui fonctionnent : conçus, réalisés et mis en service par une seule équipe.",
     "company": "Entreprise",
     "services": "Services",
     "tools": "Outils clients",
@@ -50,7 +50,7 @@
     "builtFor": "Beyrouth · Accra"
   },
   "home": {
-    "eyebrow": "Bureau d’études MEP · Beyrouth",
+    "eyebrow": "KEM Engineering · Ingénieurs MEP",
     "title": "Nous concevons les systèmes qui donnent vie aux bâtiments.",
     "lead": "CVC, plomberie, protection incendie, électricité, courants faibles, GTB et systèmes spéciaux, conçus et coordonnés par une seule équipe au Liban, en Afrique et dans le Golfe.",
     "ctaPrimary": "Lancer un projet",
@@ -70,9 +70,9 @@
       "chapters": {
         "dusk": {
           "short": "La ville",
-          "eyebrow": "Bureau d’études MEP · Beyrouth",
+          "eyebrow": "KEM Engineering · Ingénieurs MEP",
           "title": "Chaque skyline repose sur des systèmes invisibles.",
-          "lead": "Air, eau, énergie, sécurité et données : KEM Engineering conçoit les réseaux qui donnent vie aux bâtiments, au Liban, en Afrique et dans le Golfe."
+          "lead": "Air, eau, énergie, sécurité et données : KEM Engineering conçoit et réalise les réseaux qui donnent vie aux bâtiments, au Liban, en Afrique et dans le Golfe."
         },
         "night": {
           "short": "La nuit tombe",
@@ -505,11 +505,11 @@
   "about": {
     "meta": {
       "title": "À propos de KEM",
-      "description": "KEM Engineering est un bureau d’études MEP libanais dirigé par Eng. Wael Kassir, avec des bureaux à Beyrouth et à Accra et des projets au Liban, en Afrique et dans le Golfe."
+      "description": "KEM Engineering est une société d’ingénierie MEP libanaise dirigée par Eng. Wael Kassir, avec des bureaux à Beyrouth et à Accra et des projets au Liban, en Afrique et dans le Golfe."
     },
     "eyebrow": "À propos de KEM Engineering",
     "title": "Une seule équipe MEP, du premier croquis au dernier essai.",
-    "lead": "KEM Engineering est un bureau d’études MEP libanais dirigé par Eng. Wael Kassir, fondé en 2018, avec des bureaux à Beyrouth et à Accra. Nous accompagnons nos clients au Liban, au Ghana, en Afrique de l’Ouest et dans le Golfe, des premières études jusqu’aux documents coordonnés et au chantier.",
+    "lead": "KEM Engineering est une société d’ingénierie MEP libanaise dirigée par Eng. Wael Kassir, fondée en 2018, avec des bureaux à Beyrouth et à Accra. Nous accompagnons nos clients au Liban, au Ghana, en Afrique de l’Ouest et dans le Golfe, des premières études jusqu’aux documents coordonnés et au chantier.",
     "story": {
       "title": "Pourquoi KEM",
       "p1": "Les installations mécaniques, électriques et de plomberie sont le système nerveux d’un bâtiment. C’est aussi là que naissent la plupart des retards de chantier, des dépassements de budget et des problèmes de réception.",
@@ -823,7 +823,8 @@
         "residential": "Immeuble résidentiel",
         "mixedUse": "Usage mixte",
         "education": "Université",
-        "estate": "Domaine privé"
+        "estate": "Domaine privé",
+        "villa": "Villa privée"
       },
       "viewProject": "Voir le projet",
       "viewPictures": "{count, plural, one {# image} other {# images}}",

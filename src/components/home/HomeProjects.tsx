@@ -7,7 +7,7 @@ import type { Locale } from '@/i18n/routing'
 import { getProjects } from '@/lib/content/projects'
 import { showcaseItems } from '@/lib/content/showcase'
 
-const FEATURED = ['euphoria', 'emilian', 'iris', 'beyond', 'mixed-use-development']
+const FEATURED = ['euphoria', 'fayyad', 'iris', 'mk', 'mixed-use-development']
 
 /** Home page section with a selection of KEM's project pictures. */
 export async function HomeProjects() {

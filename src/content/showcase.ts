@@ -1,6 +1,6 @@
 import type { LocalizedText } from './types'
 
-export type ShowcaseKind = 'residentialTower' | 'residential' | 'mixedUse' | 'education' | 'estate'
+export type ShowcaseKind = 'residentialTower' | 'residential' | 'mixedUse' | 'education' | 'estate' | 'villa'
 
 export type ShowcaseProject = {
   slug: string
@@ -34,6 +34,8 @@ export const showcase: ShowcaseProject[] = [
     count: 2,
     video: { src: '/projects/euphoria/film.mp4', poster: '/projects/euphoria/film-poster.webp', portrait: true },
   },
+  { slug: 'fayyad', name: { en: 'Fayyad Villa' }, kind: 'villa', built: true, count: 2 },
+  { slug: 'mk', name: { en: 'MK Residence' }, kind: 'villa', count: 4 },
   { slug: 'beyond', name: { en: 'Beyond Residence' }, kind: 'residential', count: 5 },
   {
     slug: 'mixed-use-development',
@@ -41,6 +43,8 @@ export const showcase: ShowcaseProject[] = [
     kind: 'mixedUse',
     count: 5,
   },
+  { slug: 'safa', name: { en: 'Safa Villa' }, kind: 'villa', count: 1 },
+  { slug: 'sbeity', name: { en: 'Sbeity Residence' }, kind: 'villa', count: 1 },
   { slug: 'aria', name: { en: 'Aria' }, kind: 'residential', count: 3 },
   {
     slug: 'private-estate',

@@ -16,6 +16,8 @@ function fromCms(doc: Portfolio, locale: Locale): Project {
   const text = (v: string | null | undefined) => ({ en: v ?? '', [locale]: v ?? '' })
   // Site-hosted videos keep the poster and shape they have in the built-in portfolio.
   const own = doc.videoUrl ? kemProjects.find((p) => p.slug === doc.slug && p.videoUrl === doc.videoUrl) : undefined
+  // A project without pictures in the admin shows the ones stored with the site.
+  const stored = !doc.cover && !doc.gallery?.length ? kemProjects.find((p) => p.slug === doc.slug) : undefined
   return {
     slug: doc.slug,
     title: text(doc.title),
@@ -32,8 +34,8 @@ function fromCms(doc: Portfolio, locale: Locale): Project {
     summary: text(doc.summary),
     description: (doc.description ?? []).map((p) => text(p.text)),
     highlights: (doc.highlights ?? []).map((h) => ({ label: text(h.label), value: h.value })),
-    cover: media(doc.cover),
-    gallery: (doc.gallery ?? []).map(media).filter((x): x is ProjectImage => !!x),
+    cover: stored?.cover ?? media(doc.cover),
+    gallery: stored?.gallery ?? (doc.gallery ?? []).map(media).filter((x): x is ProjectImage => !!x),
     videoUrl: doc.videoUrl,
     videoPoster: own?.videoPoster,
     videoPortrait: own?.videoPortrait,
@@ -47,6 +49,20 @@ function fromCms(doc: Portfolio, locale: Locale): Project {
 function featuredFirst(list: Project[]) {
   const lead = (p: Project) => !!p.featured && !p.sample
   return [...list.filter(lead), ...list.filter((p) => !lead(p))]
+}
+
+/** Takes projects in Lebanon and abroad in turn, starting with the first of the list; each side keeps its order. */
+function inTurn(list: Project[]) {
+  const home = list.filter((p) => p.region === 'lebanon')
+  const abroad = list.filter((p) => p.region !== 'lebanon')
+  const [a, b] = list[0]?.region === 'lebanon' ? [home, abroad] : [abroad, home]
+  return Array.from({ length: Math.max(a.length, b.length) }, (_, i) => [a[i], b[i]]).flat().filter(Boolean)
+}
+
+/** Order of the projects page: projects with pictures, then the others, samples last. */
+export function listOrder(all: Project[]) {
+  const real = all.filter((p) => !p.sample)
+  return [...inTurn(real.filter((p) => p.cover)), ...inTurn(real.filter((p) => !p.cover)), ...all.filter((p) => p.sample)]
 }
 
 /** Published portfolio from the admin; KEM's built-in portfolio until projects are entered there. */

@@ -19,7 +19,7 @@ export function emailLayout(title: string, bodyHtml: string, dir: 'ltr' | 'rtl' 
   <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fff;border-radius:14px;overflow:hidden">
   <tr><td style="background:${brand.night};padding:22px 28px"><img src="${site.url}/brand/kem-logo-white.png" width="139" height="80" alt="KEM Engineering" style="display:block;border:0;color:#fff;font-weight:700;letter-spacing:3px"></td></tr>
   <tr><td style="padding:28px"><h1 style="margin:0 0 16px;font-size:20px;color:${brand.ink}">${escapeHtml(title)}</h1>${bodyHtml}</td></tr>
-  <tr><td style="padding:18px 28px;background:#f6f8fa;font-size:12px;color:#5b6b7a">KEM Engineering · MEP engineering consultants · Beirut, Lebanon</td></tr>
+  <tr><td style="padding:18px 28px;background:#f6f8fa;font-size:12px;color:#5b6b7a">KEM Engineering · MEP Engineers · Beirut, Lebanon</td></tr>
   </table></td></tr></table></body></html>`
 }
 

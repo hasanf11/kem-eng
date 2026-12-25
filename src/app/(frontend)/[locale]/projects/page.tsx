@@ -6,7 +6,7 @@ import { PageHero } from '@/components/ui/PageHero'
 import { PictureLoader } from '@/components/ui/PictureLoader'
 import { resolveLocale, type LocaleParams } from '@/i18n/params'
 import type { Locale } from '@/i18n/routing'
-import { getProjects } from '@/lib/content/projects'
+import { getProjects, listOrder } from '@/lib/content/projects'
 import { pictureSlides } from '@/lib/content/showcase'
 import { pageMetadata } from '@/lib/metadata'
 import { getSite } from '@/lib/server/siteSettings'
@@ -24,8 +24,7 @@ export default async function ProjectsPage({ params }: LocaleParams) {
   const locale = await resolveLocale(params)
   const t = await getTranslations('projects')
   const all = await getProjects(locale)
-  // Projects with pictures come first.
-  const projects = [...all.filter((p) => p.cover), ...all.filter((p) => !p.cover)]
+  const projects = listOrder(all)
   const s = await getTranslations('projects.showcase')
   const slides = pictureSlides(locale, (name, n) => s('view', { name, n }), all)
   return (
