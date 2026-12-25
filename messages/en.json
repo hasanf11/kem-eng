@@ -50,6 +50,24 @@
     "builtFor": "Beirut · Accra"
   },
   "home": {
+    "film": {
+      "eyebrow": "Example of our work",
+      "title": "Step inside Kama",
+      "text": "A mixed-use project in Bamako, Mali, with MEP design and construction management by KEM. Take the tour, from the street to the pool.",
+      "cta": "See the project",
+      "tour": "Tour of the building",
+      "fullScreen": "Full screen",
+      "chapters": {
+        "building": "The building",
+        "lobby": "Arrival and lobby",
+        "showroom": "Showroom",
+        "offices": "Offices",
+        "apartments": "Apartments",
+        "parking": "Car park",
+        "restaurant": "Restaurant",
+        "pool": "Pool"
+      }
+    },
     "eyebrow": "KEM Engineering · MEP Engineers",
     "title": "Engineering the systems that bring buildings to life.",
     "lead": "HVAC, plumbing, firefighting, electrical, low current, BMS and special systems, designed and coordinated by one team across Lebanon, Africa and the Gulf.",

@@ -50,6 +50,24 @@
     "builtFor": "Beyrouth · Accra"
   },
   "home": {
+    "film": {
+      "eyebrow": "Exemple de nos réalisations",
+      "title": "Entrez dans le projet Kama",
+      "text": "Un projet à usage mixte à Bamako, au Mali, dont KEM assure la conception MEP et la gestion des travaux. Suivez la visite, de la rue à la piscine.",
+      "cta": "Voir le projet",
+      "tour": "Visite du bâtiment",
+      "fullScreen": "Plein écran",
+      "chapters": {
+        "building": "Le bâtiment",
+        "lobby": "Arrivée et hall",
+        "showroom": "Showroom",
+        "offices": "Bureaux",
+        "apartments": "Appartements",
+        "parking": "Parking",
+        "restaurant": "Restaurant",
+        "pool": "Piscine"
+      }
+    },
     "eyebrow": "KEM Engineering · Ingénieurs MEP",
     "title": "Nous concevons les systèmes qui donnent vie aux bâtiments.",
     "lead": "CVC, plomberie, protection incendie, électricité, courants faibles, GTB et systèmes spéciaux, conçus et coordonnés par une seule équipe au Liban, en Afrique et dans le Golfe.",
