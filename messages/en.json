@@ -1365,6 +1365,7 @@
     "allowPlay": "Allow Instagram and play"
   },
   "caseStudy": {
+    "more": "Rest of the page",
     "metaTitle": "{title}: interactive 3D case study",
     "eyebrow": "Interactive 3D case study",
     "illustrative": "Illustrative model: simplified geometry to explain the systems, not construction drawings.",

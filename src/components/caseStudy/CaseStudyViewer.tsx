@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { disciplineByCode, type DisciplineCode } from '@/content/disciplines'
 import { tr } from '@/content/types'
+import { getLenis, scrollToY } from '@/components/providers/SmoothScroll'
 import { Icon } from '@/components/ui/Icon'
 import { Link } from '@/i18n/navigation'
 import { caseStudies } from '@/lib/caseStudies/registry'
@@ -67,30 +68,54 @@ export function CaseStudyViewer({ id, title, backHref }: { id: CaseStudyId; titl
     return () => window.removeEventListener('keydown', onKey)
   }, [go, stop])
 
-  // The mouse wheel zooms the model or scrolls the panel; the page itself stays still.
+  // On large screens the wheel zooms the model or scrolls the panel. At the end of the panel the page goes on to
+  // the footer, and until it is back at the top the wheel moves the page everywhere.
   useEffect(() => {
     const el = root.current
     if (!el) return
+    let pageMoved = 0
     const onWheel = (e: WheelEvent) => {
       const target = e.target as HTMLElement
       const canvas = viewer.current?.querySelector('canvas')
-      if (target === canvas) return // the model's own controls zoom it
       const wide = window.innerWidth >= 1024
+      const take = () => {
+        e.preventDefault()
+        e.stopPropagation()
+      }
+      const dy = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY
+      const movePage = () => {
+        take()
+        pageMoved = e.timeStamp
+        const lenis = getLenis()
+        if (lenis) lenis.scrollTo(lenis.targetScroll + dy)
+        else window.scrollBy(0, dy)
+      }
+      if (wide && !e.ctrlKey) {
+        if (window.scrollY > 1) return movePage()
+        // The end of the same movement must not zoom the model as soon as the page is back at the top.
+        if (dy < 0 && e.timeStamp - pageMoved < 250) {
+          pageMoved = e.timeStamp
+          return take()
+        }
+      }
+      if (target === canvas) return // the model's own controls zoom it
       if (viewer.current?.contains(target)) {
         // Buttons and labels over the model pass the wheel on to it. On narrow screens the settings below it scroll with the page.
         if (!canvas || (!wide && target.closest('[data-model-settings]'))) return
-        e.preventDefault()
+        take()
         canvas.dispatchEvent(new WheelEvent('wheel', e))
         return
       }
       const list = panel.current
       if (!wide || !list || e.ctrlKey) return
-      if (list.contains(target) && list.scrollHeight > list.clientHeight) return
-      e.preventDefault()
-      list.scrollTop += e.deltaY
+      const room = dy > 0 ? list.scrollTop + list.clientHeight < list.scrollHeight - 1 : list.scrollTop > 0
+      if (!room) return dy > 0 ? movePage() : take()
+      if (list.contains(target)) return
+      take()
+      list.scrollTop += dy
     }
-    el.addEventListener('wheel', onWheel, { passive: false })
-    return () => el.removeEventListener('wheel', onWheel)
+    el.addEventListener('wheel', onWheel, { passive: false, capture: true })
+    return () => el.removeEventListener('wheel', onWheel, { capture: true })
   }, [])
 
   // A new step starts with its explanation in view.
@@ -109,7 +134,8 @@ export function CaseStudyViewer({ id, title, backHref }: { id: CaseStudyId; titl
     })
 
   return (
-    <div ref={root} data-lenis-prevent-wheel className="lg:grid lg:h-[calc(100dvh-5rem)] lg:grid-cols-[minmax(0,1fr)_420px] lg:grid-rows-[minmax(0,1fr)]">
+    <>
+    <div ref={root} data-lenis-prevent-wheel className="lg:grid lg:h-[calc(100dvh-8rem)] lg:grid-cols-[minmax(0,1fr)_420px] lg:grid-rows-[minmax(0,1fr)]">
       <div ref={viewer} data-theme="dark" className="relative scroll-mt-20 bg-night text-paper lg:h-full lg:overflow-hidden">
       <div className="relative h-[52svh] min-h-[340px] overflow-hidden lg:absolute lg:inset-0 lg:h-auto">
         {gl === 'yes' ? (
@@ -278,5 +304,14 @@ export function CaseStudyViewer({ id, title, backHref }: { id: CaseStudyId; titl
         </div>
       </aside>
     </div>
+      {/* Leads on to the rest of the page */}
+      <button
+        type="button"
+        onClick={() => scrollToY(window.scrollY + window.innerHeight)}
+        className="hidden h-12 w-full items-center justify-center gap-2 border-t border-line bg-night text-sm text-mist transition hover:text-white lg:flex"
+      >
+        {t('more')} <Icon name="chevron" className="h-4 w-4" />
+      </button>
+    </>
   )
 }
