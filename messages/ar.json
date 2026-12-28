@@ -607,11 +607,11 @@
     "team": {
       "title": "تعرّف إلى فريق KEM",
       "lead": "مهندسون ميكانيكيون وكهربائيون يعملون كفريق واحد في بيروت وأكرا.",
-      "leadership": "الإدارة والتنسيق",
+      "coordination": "التنسيق المكتبي",
       "mechanical": "الفريق الميكانيكي",
       "electrical": "الفريق الكهربائي",
       "principal": "يدير KEM Engineering",
-      "coordinator": "منسّق المكتب"
+      "principalText": "تعمل KEM Engineering بقيادته من بيروت وأكرا، على مشاريع في لبنان وأفريقيا والخليج."
     }
   },
   "contact": {

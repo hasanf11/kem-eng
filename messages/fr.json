@@ -607,11 +607,11 @@
     "team": {
       "title": "L’équipe KEM",
       "lead": "Des ingénieurs mécaniques et électriques qui travaillent en une seule équipe, à Beyrouth et à Accra.",
-      "leadership": "Direction et coordination",
+      "coordination": "Coordination du bureau",
       "mechanical": "Équipe mécanique",
       "electrical": "Équipe électrique",
       "principal": "Dirige KEM Engineering",
-      "coordinator": "Coordinateur du bureau"
+      "principalText": "Sous sa direction, KEM Engineering travaille depuis Beyrouth et Accra sur des projets au Liban, en Afrique et dans le Golfe."
     }
   },
   "contact": {

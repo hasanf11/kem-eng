@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
+import Image from 'next/image'
 import { StatsBand } from '@/components/home/StatsBand'
 import { TrustStrip } from '@/components/home/TrustStrip'
 import { ButtonLink } from '@/components/ui/Button'
+import { PictureLoader } from '@/components/ui/PictureLoader'
 import { PageHero } from '@/components/ui/PageHero'
 import { disciplines, systemsOf } from '@/content/disciplines'
 import { team } from '@/content/team'
@@ -29,6 +31,7 @@ export default async function AboutPage({ params }: LocaleParams) {
 
   return (
     <>
+      <PictureLoader />
       <PageHero eyebrow={t('eyebrow')} title={t('title')} lead={t('lead')} />
 
       <section className="container-kem">
@@ -123,21 +126,23 @@ export default async function AboutPage({ params }: LocaleParams) {
       <section className="container-kem mt-28">
         <RevealHeading text={t('team.title')} className="heading-lg" />
         <p className="lead mt-4 max-w-2xl">{t('team.lead')}</p>
-        <div className="mt-10 grid gap-6 lg:grid-cols-3">
-          <div className="card p-8">
-            <h3 className="eyebrow">{t('team.leadership')}</h3>
-            <ul className="mt-5 space-y-4">
-              {team.leadership.map((m) => (
-                <li key={m.name}>
-                  <p className="font-display text-lg font-semibold text-white">
-                    <bdi>{m.name}</bdi>
-                  </p>
-                  <p className="text-sm text-mist">{t(`team.${m.role}`)}</p>
-                </li>
-              ))}
-            </ul>
+        <div className="card mt-10 grid overflow-hidden sm:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
+          <Image src={team.lead.photo} alt={team.lead.name} width={640} height={640} sizes="(min-width: 1024px) 22rem, (min-width: 640px) 17rem, 100vw" className="aspect-square h-full w-full object-cover" />
+          <div className="flex flex-col justify-center p-8 lg:p-12">
+            <p className="eyebrow">{t('team.principal')}</p>
+            <h3 className="mt-4 font-display text-3xl font-semibold text-white lg:text-4xl">
+              <bdi>{team.lead.name}</bdi>
+            </h3>
+            <p className="mt-4 max-w-xl leading-relaxed text-paper/85">{t('team.principalText')}</p>
+            <div className="mt-7">
+              <ButtonLink href="/contact" variant="outline">
+                {t('cta.button')}
+              </ButtonLink>
+            </div>
           </div>
-          {(['mechanical', 'electrical'] as const).map((g) => (
+        </div>
+        <div className="mt-6 grid gap-6 lg:grid-cols-3">
+          {(['coordination', 'mechanical', 'electrical'] as const).map((g) => (
             <div key={g} className="card p-8">
               <h3 className="eyebrow">{t(`team.${g}`)}</h3>
               <ul className="mt-5 space-y-3">

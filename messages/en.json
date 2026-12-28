@@ -600,11 +600,11 @@
     "team": {
       "title": "Meet the KEM team",
       "lead": "Mechanical and electrical engineers working as one team, in Beirut and Accra.",
-      "leadership": "Leadership and coordination",
+      "coordination": "Office coordination",
       "mechanical": "Mechanical team",
       "electrical": "Electrical team",
       "principal": "Leads KEM Engineering",
-      "coordinator": "Office coordinator"
+      "principalText": "KEM Engineering works from Beirut and Accra under his lead, on projects across Lebanon, Africa and the Gulf."
     }
   },
   "contact": {
