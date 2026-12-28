@@ -4,7 +4,7 @@ import { tr } from '@/content/types'
 import { Link } from '@/i18n/navigation'
 import { footerNav, legalNav } from '@/lib/nav'
 import { CookieSettingsButton } from '../consent/CookieBanner'
-import { whatsappUrl } from '@/lib/site'
+import { creditUrl, whatsappUrl } from '@/lib/site'
 import { getSite } from '@/lib/server/siteSettings'
 import { Icon } from '../ui/Icon'
 import { Logo } from './Logo'
@@ -91,7 +91,18 @@ export async function Footer() {
       </div>
       <div className="border-t border-white/5">
         <div className="container-kem flex flex-col items-start gap-3 py-6 text-xs text-mist [[data-assistant]_&]:pb-24">
-          <p>{t('footer.rights', { year })}</p>
+          <div className="flex w-full flex-col gap-1 sm:flex-row sm:justify-between sm:gap-4">
+            <p>{t('footer.rights', { year })}</p>
+            <p>
+              {t.rich('footer.credit', {
+                link: (name) => (
+                  <a href={creditUrl} target="_blank" rel="noopener" className="tap font-semibold text-paper underline-offset-4 transition hover:text-teal-bright hover:underline">
+                    {name}
+                  </a>
+                ),
+              })}
+            </p>
+          </div>
           <nav aria-label={t('legal.nav')} className="flex flex-wrap gap-x-4 gap-y-1 [&>*]:py-1">
             {legalNav.map((item) => (
               <Link key={item.key} href={item.href} className="hover:text-white">

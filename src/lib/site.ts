@@ -64,3 +64,6 @@ export function whatsappUrl(text?: string, whatsapp: string = site.whatsapp) {
   const number = whatsapp.replace(/[^0-9]/g, '')
   return `https://wa.me/${number}${text ? `?text=${encodeURIComponent(text)}` : ''}`
 }
+
+/** Address behind the designer's name in the footer. */
+export const creditUrl = 'https://www.instagram.com/shabaka.lb/'
