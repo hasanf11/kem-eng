@@ -19,8 +19,8 @@ export async function Footer() {
     <footer data-theme="dark" className="relative mt-24 border-t border-white/5 bg-[#0a1118] text-paper">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_20rem_at_15%_0%,rgb(23_126_141/0.16),transparent_70%)]" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-teal-bright/60 to-transparent" />
-      <div className="container-kem grid grid-cols-2 gap-x-6 gap-y-10 py-14 sm:gap-12 sm:py-16 lg:gap-x-8 lg:grid-cols-12">
-        <div className="col-span-2 lg:col-span-3">
+      <div className="mx-auto w-full max-w-[100rem] px-5 sm:px-8 lg:px-12 xl:px-16 grid grid-cols-2 gap-x-6 gap-y-10 py-14 sm:gap-12 sm:py-16 lg:grid-cols-[repeat(4,auto)] lg:justify-between xl:grid-cols-[minmax(0,20rem)_repeat(4,auto)] lg:gap-x-10 lg:py-20 xl:gap-x-16">
+        <div className="col-span-2 lg:col-span-4 xl:col-span-1">
           <Link href="/" aria-label="KEM Engineering" className="inline-block">
             <Logo variant="stacked" />
           </Link>
@@ -29,9 +29,9 @@ export async function Footer() {
         </div>
 
         {footerNav.map((group) => (
-          <nav key={group.group} aria-label={t(`footer.${group.group}`)} className="lg:col-span-2">
+          <nav key={group.group} aria-label={t(`footer.${group.group}`)}>
             <h2 className="text-sm font-semibold text-white">{t(`footer.${group.group}`)}</h2>
-            <ul className="mt-3 space-y-0.5 sm:mt-4">
+            <ul className="mt-3 space-y-0.5 sm:mt-4 lg:mt-5 lg:space-y-1.5">
               {group.group === 'services'
                 ? disciplines.map((d) => (
                     <li key={d.code}>
@@ -52,9 +52,9 @@ export async function Footer() {
           </nav>
         ))}
 
-        <div className="lg:col-span-3 xl:ps-8">
+        <div>
           <h2 className="text-sm font-semibold text-white">{t('footer.reach')}</h2>
-          <ul className="mt-3 space-y-0.5 text-sm text-mist sm:mt-4">
+          <ul className="mt-3 space-y-0.5 text-sm text-mist sm:mt-4 lg:mt-5 lg:space-y-1.5">
             <li>
               <a href={`mailto:${site.email}`} className="flex items-center gap-3 py-2 hover:text-white">
                 <Icon name="mail" className="h-4 w-4 text-teal-bright" /> {site.email}
@@ -90,7 +90,7 @@ export async function Footer() {
         </div>
       </div>
       <div className="border-t border-white/5">
-        <div className="container-kem flex flex-col items-start gap-3 py-6 text-xs text-mist [[data-assistant]_&]:pb-24">
+        <div className="mx-auto w-full max-w-[100rem] px-5 sm:px-8 lg:px-12 xl:px-16 flex flex-col items-start gap-3 py-6 lg:gap-4 lg:py-8 text-xs text-mist [[data-assistant]_&]:pb-24">
           <div className="flex w-full flex-col gap-1 sm:flex-row sm:justify-between sm:gap-4">
             <p>{t('footer.rights', { year })}</p>
             <p>
@@ -103,7 +103,7 @@ export async function Footer() {
               })}
             </p>
           </div>
-          <nav aria-label={t('legal.nav')} className="flex flex-wrap gap-x-4 gap-y-1 [&>*]:py-1">
+          <nav aria-label={t('legal.nav')} className="flex flex-wrap gap-x-4 gap-y-1 lg:gap-x-7 [&>*]:py-1">
             {legalNav.map((item) => (
               <Link key={item.key} href={item.href} className="hover:text-white">
                 {t(`legal.short.${item.key}`)}
@@ -111,7 +111,7 @@ export async function Footer() {
             ))}
             <CookieSettingsButton className="hover:text-white" />
           </nav>
-          <p className="flex flex-wrap gap-x-4 gap-y-1">
+          <p className="flex flex-wrap gap-x-4 gap-y-1 lg:gap-x-7">
             {site.standards.map((s) => (
               <span key={s}>{s}</span>
             ))}
