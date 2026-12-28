@@ -19,13 +19,13 @@ export async function Footer() {
     <footer data-theme="dark" className="relative mt-24 border-t border-white/5 bg-[#0a1118] text-paper">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_20rem_at_15%_0%,rgb(23_126_141/0.16),transparent_70%)]" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-teal-bright/60 to-transparent" />
-      <div className="container-kem grid grid-cols-2 gap-x-6 gap-y-10 py-14 sm:gap-12 sm:py-16 lg:grid-cols-12">
-        <div className="col-span-2 lg:col-span-4">
+      <div className="container-kem grid grid-cols-2 gap-x-6 gap-y-10 py-14 sm:gap-12 sm:py-16 lg:gap-x-8 lg:grid-cols-12">
+        <div className="col-span-2 lg:col-span-3">
           <Link href="/" aria-label="KEM Engineering" className="inline-block">
             <Logo variant="stacked" />
           </Link>
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-mist">{t('footer.tagline')}</p>
-          <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-teal-bright">{t('footer.regions')}</p>
+          <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-teal-bright lg:tracking-[0.1em]">{t('footer.regions')}</p>
         </div>
 
         {footerNav.map((group) => (
@@ -52,7 +52,7 @@ export async function Footer() {
           </nav>
         ))}
 
-        <div className="lg:col-span-2">
+        <div className="lg:col-span-3 xl:ps-8">
           <h2 className="text-sm font-semibold text-white">{t('footer.reach')}</h2>
           <ul className="mt-3 space-y-0.5 text-sm text-mist sm:mt-4">
             <li>

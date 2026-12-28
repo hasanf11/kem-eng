@@ -32,7 +32,7 @@ export function DesignFeeCalculator({ rates, initial, sampleRates }: { rates: Ra
 
   return (
     <div className="grid gap-8 lg:grid-cols-12">
-      <div className="card grid content-start gap-8 p-6 sm:p-8 lg:col-span-7">
+      <div className="card grid content-start gap-8 p-6 sm:p-8 lg:col-span-7 lg:self-start">
         <TypeSelect value={input.type} onChange={(v) => set('type', v)} />
         <AreaInput value={input.area} onChange={(v) => set('area', v)} />
         <LocationPicker value={input.location} onChange={(v) => set('location', v)} />

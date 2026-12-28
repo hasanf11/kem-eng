@@ -88,6 +88,7 @@ export function ProjectsGallery({ projects }: { projects: Project[] }) {
         </p>
       </div>
 
+      <h2 className="sr-only">{t('nav.projects')}</h2>
       {shown.length ? (
         <ul className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
           {shown.map((p, i) => (

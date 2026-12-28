@@ -39,9 +39,9 @@ export default async function FaqPage({ params }: LocaleParams) {
       )}
       <PageHero eyebrow={t('eyebrow')} title={t('title')} lead={t('lead')} />
       <section className="container-kem pb-24">
-        <div className="max-w-3xl">
+        <div className="grid gap-16 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12 xl:grid-cols-[minmax(0,1fr)_24rem] xl:gap-16">
           <FaqList faqs={faqs} />
-          <div className="mt-16 rounded-3xl border border-line bg-ink p-8">
+          <aside className="rounded-3xl border border-line bg-ink p-8 lg:sticky lg:top-28 lg:self-start">
             <h2 className="font-display text-xl font-semibold text-white">{t('more.title')}</h2>
             <p className="mt-1 text-sm text-mist">{t('more.text')}</p>
             <div className="mt-6 flex flex-wrap gap-3">
@@ -52,7 +52,7 @@ export default async function FaqPage({ params }: LocaleParams) {
               <ButtonLink href="/contact" variant="outline">{t('more.contact')}</ButtonLink>
               <AskAssistantButton label={t('more.assistant')} />
             </div>
-          </div>
+          </aside>
         </div>
       </section>
     </>

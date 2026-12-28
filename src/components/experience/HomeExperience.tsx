@@ -154,7 +154,7 @@ export function HomeExperience({ fallback, finale }: Props) {
                   className={cn(
                     'absolute inset-x-5 bottom-20 max-w-2xl transition-all duration-700 sm:inset-x-auto sm:bottom-24 short:bottom-16 short:max-w-[55vw]',
                     chapter === c.id ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-6 opacity-0',
-                    c.id === 'final' && 'pointer-events-auto',
+                    c.id === 'final' && 'pointer-events-auto min-[2000px]:max-w-lg',
                   )}
                 >
                   <p className="mb-2 flex items-center gap-2 text-xs font-semibold text-paper/70 max-sm:mb-1.5 max-sm:text-[11px]">

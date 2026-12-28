@@ -235,6 +235,23 @@
   }
 }
 
+/* Very wide screens: the whole page grows a little, so text and pictures do not look small in the middle. */
+@media (min-width: 2000px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+@media (min-width: 2400px) {
+  html {
+    font-size: 125%;
+  }
+}
+@media (min-width: 3200px) {
+  html {
+    font-size: 150%;
+  }
+}
+
 /* Touch screens: text fields use 16px text, so the page does not zoom in when one is tapped. */
 @media (pointer: coarse) {
   :is(input, select, textarea).text-sm {

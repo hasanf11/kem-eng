@@ -11,6 +11,8 @@ export function InsightsList({ insights }: { insights: InsightSummary[] }) {
   const [category, setCategory] = useState('')
   const used = insightCategories.filter((c) => insights.some((a) => a.category === c))
   const shown = useMemo(() => insights.filter((a) => !category || a.category === category), [insights, category])
+  // One article left alone on the last row: the first one takes a full row instead.
+  const wide = shown.length % 3 === 1
   const chip = (on: boolean) => cn('rounded-full border px-3.5 py-1.5 text-sm transition pointer-coarse:py-2.5', on ? 'border-teal bg-teal text-on-teal' : 'border-line text-mist hover:border-white/30 hover:text-white')
   return (
     <div>
@@ -26,10 +28,11 @@ export function InsightsList({ insights }: { insights: InsightSummary[] }) {
           ))}
         </div>
       )}
+      <h2 className="sr-only">{t('eyebrow')}</h2>
       <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {shown.map((a) => (
-          <li key={a.id}>
-            <InsightCard insight={a} />
+        {shown.map((a, i) => (
+          <li key={a.id} className={cn(wide && i === 0 && 'lg:col-span-3')}>
+            <InsightCard insight={a} wide={wide && i === 0} />
           </li>
         ))}
       </ul>
