@@ -66,4 +66,4 @@ export function whatsappUrl(text?: string, whatsapp: string = site.whatsapp) {
 }
 
 /** Address behind the designer's name in the footer. */
-export const creditUrl = 'https://www.instagram.com/shabaka.lb/'
+export const creditUrl = 'https://shabaka-lb.com'
