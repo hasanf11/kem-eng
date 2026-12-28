@@ -89,7 +89,7 @@ export function Annotations() {
               className="pointer-events-none flex -translate-x-1/2 -translate-y-full flex-col items-center transition-opacity duration-500"
               style={{ opacity: 0 }}
             >
-              <span className="whitespace-nowrap rounded-full border border-teal-bright/50 bg-night/85 px-3 py-1 text-[11px] font-semibold text-white shadow-lg backdrop-blur">
+              <span className="whitespace-nowrap rounded-full border border-teal-bright/50 bg-night/85 px-3 py-1 text-xs font-semibold text-white shadow-lg backdrop-blur">
                 {k === 'floor' ? <span ref={floorText}>{floorNames[0]}</span> : t(k)}
               </span>
               <span className="h-5 w-px bg-gradient-to-b from-teal-bright to-transparent" />

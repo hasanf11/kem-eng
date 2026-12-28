@@ -47,7 +47,7 @@ export function ProjectsShowcase({ items }: { items: ShowcaseItem[] }) {
               {p.built && <span className="absolute start-2.5 top-2.5 rounded-full bg-emerald-700 px-2.5 py-1 text-xs font-semibold text-white sm:start-3 sm:top-3">{t('built')}</span>}
               <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-3 sm:p-5">
                 <span>
-                  <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-white/75 sm:text-[11px] sm:tracking-[0.18em] rtl:tracking-normal">{p.kind}</span>
+                  <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-white/75 sm:text-xs sm:tracking-[0.18em] rtl:tracking-normal">{p.kind}</span>
                   <span className={cn('mt-1 block font-display font-semibold text-white', big ? 'text-2xl sm:text-3xl' : 'text-base leading-snug sm:text-lg')}>{p.name}</span>
                 </span>
                 <span className={cn('shrink-0 items-center gap-1.5 rounded-full bg-black/45 text-xs text-white/90 backdrop-blur', p.href && !big ? 'p-2' : 'px-2.5 py-1', big ? 'flex' : 'hidden sm:flex')}>

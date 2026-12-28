@@ -14,8 +14,8 @@ export async function StatsBand() {
   return (
     <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line md:grid-cols-4">
       {stats.map((s) => (
-        <div key={s.label} className="bg-night/90 p-6 sm:p-8">
-          <dt className="text-xs uppercase tracking-[0.18em] text-mist">{s.label}</dt>
+        <div key={s.label} className="flex flex-col justify-between bg-night/90 p-6 sm:p-8">
+          <dt className="text-xs uppercase tracking-[0.08em] text-mist lg:tracking-[0.18em] rtl:tracking-normal">{s.label}</dt>
           <dd className="mt-3 font-display text-4xl font-semibold text-white sm:text-5xl">
             <span dir="ltr" className="inline-block">
               <StatValue value={Number(s.value)} suffix={s.suffix} />

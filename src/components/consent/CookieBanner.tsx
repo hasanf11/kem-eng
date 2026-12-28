@@ -51,10 +51,10 @@ export function CookieBanner() {
       tabIndex={-1}
       role="region"
       aria-labelledby="cookie-title"
-      className="fixed inset-x-2 bottom-2 z-[62] max-h-[calc(100dvh-1rem)] overflow-y-auto rounded-2xl border border-white/10 bg-ink/95 p-5 shadow-2xl shadow-black/60 outline-none backdrop-blur-xl sm:inset-x-auto sm:bottom-6 sm:start-6 sm:w-[420px]"
+      className="fixed inset-x-2 bottom-2 z-[62] max-h-[calc(100dvh-1rem)] overflow-y-auto rounded-2xl border border-white/10 bg-ink/95 p-4 shadow-2xl shadow-black/60 outline-none backdrop-blur-xl sm:inset-x-auto sm:bottom-6 sm:start-6 sm:w-[420px] sm:p-5"
     >
       <h2 id="cookie-title" className="font-display text-base font-semibold text-white">{t('title')}</h2>
-      <p className="mt-2 text-sm leading-relaxed text-mist">
+      <p className="mt-1.5 text-xs leading-relaxed text-mist sm:mt-2 sm:text-sm">
         {t('text')}{' '}
         <Link href="/legal/cookies" className="text-teal-soft underline hover:text-white">{t('policy')}</Link>
       </p>
@@ -85,7 +85,7 @@ export function CookieBanner() {
         </fieldset>
       )}
 
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="mt-3 grid grid-cols-2 gap-x-2 sm:mt-4 sm:flex sm:flex-wrap sm:gap-2">
         <button type="button" className={cn(btn, 'bg-teal text-on-teal hover:bg-teal-bright')} onClick={() => choose({ analytics: true, media: true })}>
           {t('acceptAll')}
         </button>
@@ -93,11 +93,11 @@ export function CookieBanner() {
           {t('necessaryOnly')}
         </button>
         {details ? (
-          <button type="button" className={cn(btn, 'text-white underline-offset-4 hover:underline')} onClick={() => choose(draft)}>
+          <button type="button" className={cn(btn, 'col-span-2 text-white underline-offset-4 hover:underline max-sm:pb-0')} onClick={() => choose(draft)}>
             {t('save')}
           </button>
         ) : (
-          <button type="button" className={cn(btn, 'text-white underline-offset-4 hover:underline')} aria-expanded={false} onClick={() => setDetails(true)}>
+          <button type="button" className={cn(btn, 'col-span-2 text-white underline-offset-4 hover:underline max-sm:pb-0')} aria-expanded={false} onClick={() => setDetails(true)}>
             {t('customize')}
           </button>
         )}

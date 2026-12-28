@@ -64,9 +64,9 @@ export default async function AboutPage({ params }: LocaleParams) {
 
       <section className="container-kem mt-28">
         <RevealHeading text={t('approach.title')} className="heading-lg" />
-        <ol className="mt-12 grid gap-4 md:grid-cols-5">
+        <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {steps.map((s, i) => (
-            <li key={s}>
+            <li key={s} className="sm:max-lg:last:col-span-2">
               <SpotlightCard className="h-full p-6">
                 <span aria-hidden className="font-display text-4xl font-semibold text-teal-bright/30">{String(i + 1).padStart(2, '0')}</span>
                 <h3 className="mt-4 font-display text-lg font-semibold text-white">{t(`approach.steps.${s}.title`)}</h3>
@@ -141,7 +141,7 @@ export default async function AboutPage({ params }: LocaleParams) {
             </div>
           </div>
         </div>
-        <div className="mt-6 grid gap-6 lg:grid-cols-3">
+        <div className="mt-6 grid gap-6 md:grid-cols-3">
           {(['coordination', 'mechanical', 'electrical'] as const).map((g) => (
             <div key={g} className="card p-8">
               <h3 className="eyebrow">{t(`team.${g}`)}</h3>

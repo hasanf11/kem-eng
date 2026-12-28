@@ -38,11 +38,11 @@ export function ChoiceChips<T extends string>({
               aria-pressed={on}
               onClick={() => onChange(on ? value.filter((v) => v !== o.value) : [...value, o.value])}
               className={cn(
-                'flex items-center gap-2 rounded-full border px-3.5 py-2 text-sm transition',
+                'flex items-center gap-2 rounded-full border px-3.5 py-2 text-start text-sm transition pointer-coarse:py-2.5',
                 on ? 'border-teal-bright bg-teal/20 text-white' : 'border-line text-mist hover:border-white/30 hover:text-white',
               )}
             >
-              {o.color && <span className="h-2 w-2 rounded-full" style={{ background: o.color }} />}
+              {o.color && <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: o.color }} />}
               {o.label}
             </button>
           )

@@ -55,11 +55,11 @@ export default async function SystemPage({ params }: Props) {
         />
         <div className="container-kem">
           <nav aria-label={t('services.breadcrumb')} className="flex flex-wrap items-center gap-2 text-xs text-mist">
-            <Link href="/services" className="hover:text-white">
+            <Link href="/services" className="tap hover:text-white">
               {t('nav.services')}
             </Link>
             <span>/</span>
-            <Link href={`/services/${d.slug}`} className="hover:text-white">
+            <Link href={`/services/${d.slug}`} className="tap hover:text-white">
               {tr(d.name, locale)}
             </Link>
             <span>/</span>
@@ -127,10 +127,10 @@ export default async function SystemPage({ params }: Props) {
               <Link
                 href={`/services/${d.slug}/${x.slug}`}
                 aria-current={x.code === s.code ? 'page' : undefined}
-                className={cn('flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition', x.code === s.code ? 'text-white' : 'border-line text-mist hover:text-white')}
+                className={cn('flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition pointer-coarse:py-2.5', x.code === s.code ? 'text-white' : 'border-line text-mist hover:text-white')}
                 style={x.code === s.code ? { borderColor: c, background: `${c}22` } : undefined}
               >
-                <span className="disc-text font-mono text-[11px] font-bold" style={{ color: c }} dir="ltr">
+                <span className="disc-text font-mono text-xs font-bold" style={{ color: c }} dir="ltr">
                   {x.code}
                 </span>
                 {tr(x.name, locale)}

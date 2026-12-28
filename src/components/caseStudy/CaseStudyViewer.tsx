@@ -261,7 +261,7 @@ export function CaseStudyViewer({ id, title, backHref }: { id: CaseStudyId; titl
               <dl className="mt-4 grid grid-cols-2 gap-3">
                 {current.facts.map((f) => (
                   <div key={f.label.en} className="rounded-xl bg-white/[0.04] p-3">
-                    <dt className="text-[11px] text-mist">{tr(f.label, locale)}</dt>
+                    <dt className="text-xs text-mist">{tr(f.label, locale)}</dt>
                     <dd className="mt-1 text-start font-display text-base font-semibold text-white" dir={/^[\d\s.,+%×–-]+$/.test(f.value) ? 'ltr' : 'auto'}>{tr({ en: f.value }, locale)}</dd>
                   </div>
                 ))}
@@ -283,7 +283,7 @@ export function CaseStudyViewer({ id, title, backHref }: { id: CaseStudyId; titl
                   className={cn('flex w-full items-center gap-3 rounded-xl px-3 py-2 text-start text-sm transition', i === stop ? 'bg-white/[0.07] text-white' : 'text-mist hover:bg-white/[0.04] hover:text-white')}
                 >
                   <span
-                    className={cn("grid h-6 w-6 shrink-0 place-items-center rounded-full border text-[11px] font-bold", i === stop && "text-on-color")}
+                    className={cn("grid h-6 w-6 shrink-0 place-items-center rounded-full border text-xs font-bold", i === stop && "text-on-color")}
                     style={{ borderColor: s.d ? disciplineByCode[s.d].color : '#1fa3b3', background: i === stop ? (s.d ? disciplineByCode[s.d].color : '#1fa3b3') : 'transparent' }}
                   >
                     {i}

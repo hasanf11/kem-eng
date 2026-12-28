@@ -76,7 +76,7 @@ export default async function ProjectPage({ params }: Props) {
         <div className="grid-bg absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
         <div className="container-kem">
           <nav aria-label={t('services.breadcrumb')} className="flex items-center gap-2 text-xs text-mist">
-            <Link href="/projects" className="py-1 hover:text-white">
+            <Link href="/projects" className="tap py-1 hover:text-white">
               {t('nav.projects')}
             </Link>
             <span>/</span>
@@ -87,7 +87,7 @@ export default async function ProjectPage({ params }: Props) {
               <div className="flex flex-wrap items-center gap-2">
                 <span className={cn('rounded-full px-3 py-1 text-xs font-semibold', statusStyles[p.status])}>{t(`projects.status.${p.status}`)}</span>
                 {p.sample && <span className="sample-badge">{t('common.sample')}</span>}
-                {p.earlier && <span className="rounded-full border border-line px-2.5 py-1 text-[11px] font-semibold text-mist">{t('projects.earlier')}</span>}
+                {p.earlier && <span className="rounded-full border border-line px-2.5 py-1 text-xs font-semibold text-mist">{t('projects.earlier')}</span>}
               </div>
               <h1 className="heading-xl mt-5 break-words text-white lg:text-[clamp(2.5rem,4vw,3.75rem)]">{title}</h1>
               <p className="lead mt-6 max-w-xl">{summary}</p>
@@ -172,7 +172,7 @@ export default async function ProjectPage({ params }: Props) {
               return (
                 <li key={c} className="min-w-0 flex-[1_1_9.5rem] sm:flex-[1_1_12.5rem]">
                   <Link href={`/services/${d.slug}`} className="card flex h-full items-center gap-3 p-4 text-sm font-medium text-white transition hover:border-white/20 hover:bg-white/5">
-                    <span className="disc-text w-9 shrink-0 rounded px-1.5 py-1 text-center font-mono text-[11px] font-bold" style={{ color: d.color, background: `${d.color}1f` }} dir="ltr">
+                    <span className="disc-text w-9 shrink-0 rounded px-1.5 py-1 text-center font-mono text-xs font-bold" style={{ color: d.color, background: `${d.color}1f` }} dir="ltr">
                       {c}
                     </span>
                     {tr(d.name, locale)}

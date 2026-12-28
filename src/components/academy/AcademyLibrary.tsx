@@ -19,7 +19,7 @@ export function AcademyLibrary({ reels }: { reels: Reel[] }) {
   const shown = useMemo(() => reels.filter((r) => (!discipline || r.discipline === discipline) && (!topic || r.topic === topic)), [reels, discipline, topic])
   const usedDisciplines = disciplines.filter((d) => reels.some((r) => r.discipline === d.code))
   const usedTopics = academyTopics.filter((k) => reels.some((r) => r.topic === k))
-  const chip = (on: boolean) => cn('rounded-full border px-3.5 py-1.5 text-sm transition', on ? 'border-teal bg-teal text-on-teal' : 'border-line text-mist hover:border-white/30 hover:text-white')
+  const chip = (on: boolean) => cn('rounded-full border px-3.5 py-1.5 text-sm transition pointer-coarse:py-2.5', on ? 'border-teal bg-teal text-on-teal' : 'border-line text-mist hover:border-white/30 hover:text-white')
 
   return (
     <div>
@@ -93,7 +93,7 @@ function ReelCard({ reel, onPlay }: { reel: Reel; onPlay: () => void }) {
           </span>
         </span>
         <span className="absolute top-3 start-3 flex flex-wrap gap-1.5">
-          <span className="rounded-full bg-night/70 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur">{d ? tr(d.name, locale) : reel.discipline}</span>
+          <span className="rounded-full bg-night/70 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur">{d ? tr(d.name, locale) : reel.discipline}</span>
           {reel.sample && <span className="sample-badge bg-night/70">{t('sample')}</span>}
         </span>
       </button>

@@ -54,7 +54,7 @@ export default async function DisciplinePage({ params }: Props) {
         />
         <div className="container-kem">
           <nav aria-label={t('services.breadcrumb')} className="flex items-center gap-2 text-xs text-mist">
-            <Link href="/services" className="hover:text-white">
+            <Link href="/services" className="tap hover:text-white">
               {t('nav.services')}
             </Link>
             <span>/</span>

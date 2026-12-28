@@ -48,7 +48,7 @@ export default async function ContactPage({ params }: LocaleParams) {
             <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-mist">{t('contact.direct')}</h2>
             <ul className="mt-4 space-y-4 text-sm">
               <li>
-                <a href={`mailto:${site.email}`} className="flex items-center gap-3 text-white hover:text-teal-soft">
+                <a href={`mailto:${site.email}`} className="tap flex items-center gap-3 text-white hover:text-teal-soft">
                   <Icon name="mail" className="h-5 w-5 text-teal-bright" /> {site.email}
                 </a>
               </li>
@@ -63,7 +63,7 @@ export default async function ContactPage({ params }: LocaleParams) {
                   <p className="mt-2 flex items-start gap-2 text-mist">
                     <Icon name="pin" className="mt-0.5 h-4 w-4 shrink-0 text-teal-bright" /> <span><bdi>{o.address}</bdi>{locale === 'ar' ? '، ' : ', '}{countryName(o.country)}</span>
                   </p>
-                  <a href={`tel:${o.phone.replace(/\s/g, '')}`} className="mt-2 flex items-center gap-2 text-white hover:text-teal-soft">
+                  <a href={`tel:${o.phone.replace(/\s/g, '')}`} className="tap mt-2 flex items-center gap-2 text-white hover:text-teal-soft">
                     <Icon name="phone" className="h-4 w-4 shrink-0 text-teal-bright" /> <bdi dir="ltr">{o.phone}</bdi>
                   </a>
                 </div>

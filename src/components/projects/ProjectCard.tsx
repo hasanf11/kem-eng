@@ -23,12 +23,12 @@ export function ProjectCard({ project, href }: { project: Project; href?: string
           <ProjectCover seed={project.slug} sector={project.sector} disciplines={project.disciplines} className="h-full w-full transition duration-700 group-hover:scale-105" />
         )}
         <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-3 sm:p-4">
-          <span className={cn('rounded-full px-2.5 py-1 text-[11px] font-semibold backdrop-blur', project.cover ? 'bg-black/60 text-white' : statusStyles[project.status])}>{t(`projects.status.${project.status}`)}</span>
+          <span className={cn('rounded-full px-2.5 py-1 text-xs font-semibold backdrop-blur', project.cover ? 'bg-black/60 text-white' : statusStyles[project.status])}>{t(`projects.status.${project.status}`)}</span>
           {project.sample && <span className="sample-badge backdrop-blur">{t('common.sample')}</span>}
-          {project.earlier && <span className="rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur">{t('projects.earlier')}</span>}
+          {project.earlier && <span className="rounded-full bg-black/55 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur">{t('projects.earlier')}</span>}
         </div>
         {caseStudyLive(project.caseStudy) && (
-          <span className="absolute bottom-3 end-3 rounded-full bg-teal px-2.5 py-1 text-[11px] font-semibold text-on-teal">{t('projects.has3d')}</span>
+          <span className="absolute bottom-3 end-3 rounded-full bg-teal px-2.5 py-1 text-xs font-semibold text-on-teal">{t('projects.has3d')}</span>
         )}
       </div>
       <div className="flex flex-1 flex-col p-4 sm:p-5">
@@ -39,7 +39,7 @@ export function ProjectCard({ project, href }: { project: Project; href?: string
         <p className="mt-1.5 line-clamp-2 flex-1 text-sm leading-relaxed text-mist sm:mt-2 sm:line-clamp-3">{tr(project.summary, locale)}</p>
         <ul className="mt-3 flex flex-wrap gap-1.5 sm:mt-4" aria-label={t('calc.disciplines')}>
           {project.disciplines.map((c) => (
-            <li key={c} className="disc-text rounded px-1.5 py-0.5 font-mono text-[10px] font-bold" style={{ color: disciplineByCode[c].color, background: `${disciplineByCode[c].color}1f` }} dir="ltr">
+            <li key={c} className="disc-text rounded px-1.5 py-0.5 font-mono text-[11px] font-bold" style={{ color: disciplineByCode[c].color, background: `${disciplineByCode[c].color}1f` }} dir="ltr">
               {c}
             </li>
           ))}

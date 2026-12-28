@@ -52,8 +52,8 @@ export async function SubmittalsTable({ submittals, locale }: { submittals: Subm
                   </span>
                   <span className="min-w-0">
                     <span className="block truncate text-sm text-white">
-                      <span className="me-2 font-mono text-xs text-mist" dir="ltr">
-                        {s.number}
+                      <span className="me-2 font-mono text-xs text-mist">
+                        <bdi dir="ltr">{s.number}</bdi>
                       </span>
                       {s.title}
                     </span>

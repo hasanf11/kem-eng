@@ -88,7 +88,7 @@ export function SearchPalette({
       </button>
       {open &&
         createPortal(
-          <div className="fixed inset-0 z-[90] flex items-start justify-center bg-night/70 p-4 pt-[12vh] backdrop-blur-sm" onMouseDown={() => setOpen(false)}>
+          <div className="fixed inset-0 z-[90] flex items-start justify-center bg-night/70 p-4 pt-[12vh] backdrop-blur-sm short:pt-4" onMouseDown={() => setOpen(false)}>
             <div
               role="dialog"
               aria-modal="true"
@@ -109,16 +109,16 @@ export function SearchPalette({
                   value={q}
                   onChange={(e) => (setQ(e.target.value), setActive(0))}
                   placeholder={t('placeholder')}
-                  className="h-14 flex-1 bg-transparent text-base text-white placeholder:text-mist/70 focus:outline-none"
+                  className="h-14 min-w-0 flex-1 text-ellipsis bg-transparent text-base text-white placeholder:text-mist/70 focus:outline-none"
                   role="combobox"
                   aria-expanded="true"
                   aria-controls="search-results"
                   aria-activedescendant={list[active] ? `sr-${active}` : undefined}
                 />
-                <kbd className="hidden rounded border border-line px-1.5 py-0.5 text-[10px] text-mist sm:block">Esc</kbd>
+                <kbd className="hidden rounded border border-line px-1.5 py-0.5 text-[11px] text-mist sm:block">Esc</kbd>
               </div>
               <ul id="search-results" role="listbox" className="max-h-[55vh] overflow-y-auto p-2">
-                {!q && <li className="px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-mist">{t('disciplines')}</li>}
+                {!q && <li className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-mist">{t('disciplines')}</li>}
                 {list.map((it, i) => (
                   <li key={it.href} id={`sr-${i}`} role="option" aria-selected={i === active}>
                     <button
@@ -128,7 +128,7 @@ export function SearchPalette({
                       className={cn('flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-start', i === active ? 'bg-white/[0.06]' : '')}
                     >
                       {it.code ? (
-                        <span className="disc-text w-14 shrink-0 rounded-md py-0.5 text-center font-mono text-[11px] font-bold" style={{ background: `${it.color}22`, color: it.color }} dir="ltr">
+                        <span className="disc-text w-14 shrink-0 rounded-md py-0.5 text-center font-mono text-xs font-bold" style={{ background: `${it.color}22`, color: it.color }} dir="ltr">
                           {it.code}
                         </span>
                       ) : (
@@ -145,7 +145,7 @@ export function SearchPalette({
                 ))}
                 {q && !results.length && <li className="px-3 py-8 text-center text-sm text-mist">{t('empty', { q })}</li>}
               </ul>
-              <p className="border-t border-line px-4 py-2 text-[11px] text-mist">{t('hint')}</p>
+              <p className="border-t border-line px-4 py-2 pointer-coarse:hidden text-xs text-mist">{t('hint')}</p>
             </div>
           </div>,
           document.body,

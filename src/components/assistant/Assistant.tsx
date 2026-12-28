@@ -229,7 +229,7 @@ export function Assistant() {
                 <Icon name="arrow" className="h-5 w-5 rtl:-scale-x-100" />
               </button>
             </div>
-            <p className="mt-2 text-[11px] leading-snug text-mist">
+            <p className="mt-2 text-xs leading-snug text-mist">
               {t('disclaimer')}{' '}
               <Link href="/legal/disclaimer" className="underline hover:text-white">{t('disclaimerMore')}</Link>
             </p>

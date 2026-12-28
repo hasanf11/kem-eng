@@ -113,7 +113,7 @@ export function Header({ searchIndex }: { searchIndex: SearchItem[] }) {
               ))}
             </div>
             <div>
-              <p className="pb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-mist">{t('toolsMenu.title')}</p>
+              <p className="pb-2 text-xs font-semibold uppercase tracking-[0.2em] text-mist">{t('toolsMenu.title')}</p>
               <div className="grid gap-1">
                 {toolGroups.flatMap((g) => g.items).map((item) => (
                   <Link

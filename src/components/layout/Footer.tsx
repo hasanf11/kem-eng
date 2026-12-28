@@ -61,13 +61,13 @@ export async function Footer() {
               </a>
             </li>
             <li>
-              <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="flex items-center gap-3 py-2 hover:text-white" dir="ltr">
-                <Icon name="phone" className="h-4 w-4 text-teal-bright" /> {site.phone}
+              <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="flex items-center gap-3 py-2 hover:text-white">
+                <Icon name="phone" className="h-4 w-4 text-teal-bright" /> <bdi dir="ltr">{site.phone}</bdi>
               </a>
             </li>
             <li>
-              <a href={`tel:${site.secondOffice.phone.replace(/\s/g, '')}`} className="flex items-center gap-3 py-2 hover:text-white" dir="ltr">
-                <Icon name="phone" className="h-4 w-4 text-teal-bright" /> {site.secondOffice.phone}
+              <a href={`tel:${site.secondOffice.phone.replace(/\s/g, '')}`} className="flex items-center gap-3 py-2 hover:text-white">
+                <Icon name="phone" className="h-4 w-4 text-teal-bright" /> <bdi dir="ltr">{site.secondOffice.phone}</bdi>
               </a>
             </li>
             <li>

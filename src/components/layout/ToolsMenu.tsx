@@ -65,7 +65,7 @@ export function ToolsMenu() {
         hidden={!open}
         className="glass-panel absolute start-1/2 top-full mt-3 w-[min(640px,calc(100vw-2rem))] -translate-x-1/2 rounded-2xl p-3 rtl:translate-x-1/2"
       >
-        <p className="px-3 pb-2 pt-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-mist">{t('toolsMenu.title')}</p>
+        <p className="px-3 pb-2 pt-1 text-xs font-semibold uppercase tracking-[0.2em] text-mist">{t('toolsMenu.title')}</p>
         <div className="grid gap-1 sm:grid-cols-2">
           {toolGroups.flatMap((g) => g.items).map((item) => (
             <Link

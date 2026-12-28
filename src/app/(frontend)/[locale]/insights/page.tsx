@@ -31,7 +31,7 @@ export default async function InsightsPage({ params }: LocaleParams) {
             <h2 className="font-display text-xl font-semibold text-white">{t('faqCta.title')}</h2>
             <p className="mt-1 text-sm text-mist">{t('faqCta.text')}</p>
           </div>
-          <ButtonLink href="/faq" variant="outline">{t('faqCta.cta')}</ButtonLink>
+          <ButtonLink href="/faq" variant="outline" className="shrink-0">{t('faqCta.cta')}</ButtonLink>
         </div>
       </section>
     </>

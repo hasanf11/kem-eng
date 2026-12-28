@@ -47,6 +47,9 @@
 /* The site's colour palette. */
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
+/* A phone held sideways: very little height. */
+@custom-variant short (@media (max-height: 540px));
+
 @layer base {
   [data-theme='dark'] {
     color-scheme: dark;
@@ -161,6 +164,17 @@
   .text-gradient {
     @apply bg-gradient-to-r from-white via-teal-soft to-teal-bright bg-clip-text text-transparent;
   }
+  /* A larger touch area around small links and buttons, without changing how they look. */
+  @media (pointer: coarse) {
+    .tap {
+      position: relative;
+    }
+    .tap::after {
+      content: '';
+      position: absolute;
+      inset: -0.75rem -0.25rem;
+    }
+  }
   /* Long-form article text (Insights). */
   .article {
     @apply max-w-none text-[1.0625rem] leading-[1.8] text-paper/85;
@@ -217,7 +231,17 @@
     animation: picture-loader-off 1ms linear 15s forwards;
   }
   .sample-badge {
-    @apply inline-flex items-center gap-1 rounded-full border border-amber-400/40 bg-amber-400/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-300;
+    @apply inline-flex items-center gap-1 rounded-full border border-amber-400/40 bg-amber-400/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-amber-300;
+  }
+}
+
+/* Touch screens: text fields use 16px text, so the page does not zoom in when one is tapped. */
+@media (pointer: coarse) {
+  :is(input, select, textarea).text-sm {
+    font-size: 1rem;
+  }
+  input[type='range'] {
+    height: 2rem;
   }
 }
 

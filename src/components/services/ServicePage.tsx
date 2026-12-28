@@ -26,8 +26,8 @@ export async function ServicePage({ service }: { service: ServiceKey }) {
       <PageHero
         eyebrow={
           <>
-            <span className="me-3 rounded-full bg-teal px-2.5 py-1 font-mono text-[11px] text-on-teal" dir="ltr">
-              {entry.code}
+            <span className="me-3 rounded-full bg-teal px-2.5 py-1 font-mono text-xs text-on-teal">
+              <bdi dir="ltr">{entry.code}</bdi>
             </span>
             {t(page('eyebrow'))}
           </>
@@ -129,11 +129,11 @@ export async function ServicePage({ service }: { service: ServiceKey }) {
                 <li key={o.key}>
                   {o.href ? (
                     <Link href={o.href} className="flex items-center gap-3 text-sm text-white hover:text-teal-soft">
-                      <span className="font-mono text-[11px] text-teal-bright">{o.code}</span> {t(`hub.services.${o.key}.title`)}
+                      <span className="font-mono text-xs text-teal-bright">{o.code}</span> {t(`hub.services.${o.key}.title`)}
                     </Link>
                   ) : (
                     <a href={whatsappUrl(t(`hub.services.${o.key}.title`), site.whatsapp)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-white hover:text-teal-soft">
-                      <span className="font-mono text-[11px] text-teal-bright">{o.code}</span> {t(`hub.services.${o.key}.title`)}
+                      <span className="font-mono text-xs text-teal-bright">{o.code}</span> {t(`hub.services.${o.key}.title`)}
                     </a>
                   )}
                 </li>

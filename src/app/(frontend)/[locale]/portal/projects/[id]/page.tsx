@@ -62,14 +62,14 @@ export default async function PortalProjectPage({ params }: Props) {
               >
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs text-mist">{String(i + 1).padStart(2, '0')}</span>
-                  <span className={cn('text-[11px] font-semibold', p.status === 'done' ? 'text-emerald-300' : p.status === 'active' ? 'text-teal-soft' : 'text-mist')}>{t(`phaseStatus.${p.status}`)}</span>
+                  <span className={cn('text-xs font-semibold', p.status === 'done' ? 'text-emerald-300' : p.status === 'active' ? 'text-teal-soft' : 'text-mist')}>{t(`phaseStatus.${p.status}`)}</span>
                 </div>
                 <p className="mt-2 font-semibold text-white">{t(`phases.${p.phase}`)}</p>
                 <div className="mt-3">
                   <ProgressBar value={pct} color={p.status === 'done' ? '#22c55e' : '#1fa3b3'} label={t(`phases.${p.phase}`)} />
                 </div>
                 {(p.start || p.end) && (
-                  <p className="mt-2 text-[11px] text-mist" dir="ltr">
+                  <p className="mt-2 text-xs text-mist" dir="ltr">
                     {date(p.start) ?? '…'} → {date(p.end) ?? '…'}
                   </p>
                 )}
@@ -90,8 +90,8 @@ export default async function PortalProjectPage({ params }: Props) {
                   <li key={d.code}>
                     <p className="mb-1.5 flex justify-between text-sm">
                       <span className="text-paper">
-                        <span className="disc-text me-2 font-mono text-[11px] font-bold" style={{ color: disc.color }} dir="ltr">
-                          {d.code}
+                        <span className="disc-text me-2 font-mono text-xs font-bold" style={{ color: disc.color }}>
+                          <bdi dir="ltr">{d.code}</bdi>
                         </span>
                         {tr(disc.name, locale)}
                       </span>
@@ -165,13 +165,13 @@ export default async function PortalProjectPage({ params }: Props) {
             <h2 className="font-display text-xl font-semibold text-white">{t('project.contact')}</h2>
             {project.managerName && <p className="mt-4 font-semibold text-white">{project.managerName}</p>}
             {project.managerEmail && (
-              <a href={`mailto:${project.managerEmail}`} className="mt-3 flex items-center gap-2 text-sm text-paper hover:text-teal-soft" dir="ltr">
-                <Icon name="mail" className="h-4 w-4 text-teal-bright" /> {project.managerEmail}
+              <a href={`mailto:${project.managerEmail}`} className="mt-3 flex items-center gap-2 text-sm text-paper hover:text-teal-soft">
+                <Icon name="mail" className="h-4 w-4 text-teal-bright" /> <bdi dir="ltr">{project.managerEmail}</bdi>
               </a>
             )}
             {project.managerPhone && (
-              <a href={`tel:${project.managerPhone.replace(/\s/g, '')}`} className="mt-2 flex items-center gap-2 text-sm text-paper hover:text-teal-soft" dir="ltr">
-                <Icon name="phone" className="h-4 w-4 text-teal-bright" /> {project.managerPhone}
+              <a href={`tel:${project.managerPhone.replace(/\s/g, '')}`} className="mt-2 flex items-center gap-2 text-sm text-paper hover:text-teal-soft">
+                <Icon name="phone" className="h-4 w-4 text-teal-bright" /> <bdi dir="ltr">{project.managerPhone}</bdi>
               </a>
             )}
           </section>

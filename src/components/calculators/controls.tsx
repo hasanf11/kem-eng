@@ -140,7 +140,7 @@ export function DisciplineToggles<T extends string>({
       <legend className="mb-2 w-full">
         <Label
           aside={
-            <button type="button" onClick={() => onChange(all ? [options[0].value] : options.map((o) => o.value))} className="text-xs font-semibold normal-case tracking-normal text-teal-soft hover:text-white">
+            <button type="button" onClick={() => onChange(all ? [options[0].value] : options.map((o) => o.value))} className="tap text-xs font-semibold normal-case tracking-normal text-teal-soft hover:text-white">
               {all ? t('selectOne') : t('selectAll')}
             </button>
           }
@@ -160,7 +160,7 @@ export function DisciplineToggles<T extends string>({
                 const next = on ? value.filter((v) => v !== o.value) : [...value, o.value]
                 if (next.length) onChange(options.map((x) => x.value).filter((x) => next.includes(x)))
               }}
-              className={cn('flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition', on ? 'border-white/25 bg-white/10 text-white' : 'border-line text-mist hover:text-white')}
+              className={cn('flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition pointer-coarse:py-2.5', on ? 'border-white/25 bg-white/10 text-white' : 'border-line text-mist hover:text-white')}
             >
               <span className="h-2 w-2 rounded-full" style={{ background: on ? o.color : 'transparent', boxShadow: `inset 0 0 0 1.5px ${o.color}` }} />
               {o.label}
@@ -181,7 +181,7 @@ export function Breakdown({ rows }: { rows: { key: string; label: ReactNode; col
         <li key={r.key} className="grid gap-1.5">
           <div className="flex items-baseline justify-between gap-3 text-sm">
             <span className="flex items-center gap-2 text-paper">
-              <span className="disc-text font-mono text-[11px] font-bold" style={{ color: r.color }} dir="ltr">
+              <span className="disc-text font-mono text-xs font-bold" style={{ color: r.color }} dir="ltr">
                 {r.key}
               </span>
               {r.label}

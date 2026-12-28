@@ -67,7 +67,7 @@ export default async function InsightPage({ params }: Props) {
           <div className="grid-bg absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
           <div className="container-kem max-w-3xl">
             <nav aria-label={t('breadcrumb')} className="flex items-center gap-2 text-xs text-mist">
-              <Link href="/insights" className="hover:text-white">{t('eyebrow')}</Link>
+              <Link href="/insights" className="tap hover:text-white">{t('eyebrow')}</Link>
               <span aria-hidden="true">/</span>
               <span className="text-white">{t(`categories.${a.category}`)}</span>
             </nav>

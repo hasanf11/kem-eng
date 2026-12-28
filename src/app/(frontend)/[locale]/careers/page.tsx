@@ -52,7 +52,7 @@ export default async function CareersPage({ params }: LocaleParams) {
                 <li key={j.slug} className="card flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full px-2 py-0.5 font-mono text-[10px] font-bold text-on-color" style={{ background: d.color }} dir="ltr">
+                      <span className="rounded-full px-2 py-0.5 font-mono text-[11px] font-bold text-on-color" style={{ background: d.color }} dir="ltr">
                         {d.code}
                       </span>
                       <span className="text-xs text-mist">
@@ -63,7 +63,7 @@ export default async function CareersPage({ params }: LocaleParams) {
                     <h3 className="mt-3 font-display text-xl font-semibold text-white">{tr(j.title, locale)}</h3>
                     <p className="mt-1 max-w-2xl text-sm text-mist">{tr(j.summary, locale)}</p>
                   </div>
-                  <a href="#apply" className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-teal-soft hover:text-white">
+                  <a href="#apply" className="tap inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-teal-soft hover:text-white">
                     {t('careers.apply')} <Icon name="arrow" className="h-4 w-4 rtl:rotate-180" />
                   </a>
                 </li>
