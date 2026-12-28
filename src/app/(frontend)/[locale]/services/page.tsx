@@ -52,7 +52,7 @@ export default async function ServicesPage({ params }: LocaleParams) {
                     code={d.code}
                     color={d.color}
                     backdrop={false}
-                    className="pointer-events-none absolute -bottom-3 -end-3 -z-10 h-32 w-32 opacity-40 transition duration-500 group-hover:opacity-80"
+                    className="pointer-events-none absolute bottom-2 end-2 -z-10 h-20 w-20 sm:h-28 sm:w-28 opacity-40 transition duration-500 group-hover:opacity-80"
                   />
                   <span className="flex items-center justify-between">
                     <span className="disc-text font-mono text-sm font-bold text-[var(--c)]" dir="ltr">

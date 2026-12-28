@@ -31,11 +31,11 @@ export function Logo({ className, variant = 'inline' }: { className?: string; va
     )
   }
   return (
-    <span className={cn('inline-flex items-center gap-3', className)} dir="ltr">
-      <Monogram className="h-7 w-auto" />
-      <span className="flex flex-col border-s border-line ps-3 leading-none">
+    <span className={cn('inline-flex items-center gap-3 max-[359px]:gap-2', className)} dir="ltr">
+      <Monogram className="h-7 w-auto max-[359px]:h-6" />
+      <span className="flex flex-col border-s border-line ps-3 leading-none max-[359px]:ps-2">
         <span className="font-display text-[15px] font-bold tracking-[0.2em] text-white">KEM</span>
-        <span className="mt-1 text-[8.5px] font-semibold tracking-[0.3em] text-mist">ENGINEERING</span>
+        <span className="mt-1 text-[8.5px] font-semibold tracking-[0.3em] max-[359px]:tracking-[0.12em] text-mist">ENGINEERING</span>
       </span>
     </span>
   )

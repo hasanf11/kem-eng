@@ -4,6 +4,7 @@ import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { CAR_TYPES, useCityModel } from './cityModel'
+import { glowTexture } from './glow'
 import type { SharedUniforms } from './materials'
 import { CITY_EXTENT, rng, streetLines } from './world'
 
@@ -14,19 +15,6 @@ const HERO_STREET = 60
 
 const PAINT = ['#f1f2f3', '#0c0d10', '#9aa1a8', '#4b5158', '#1f2f4a', '#7a1414', '#e9e6dc', '#1d3b31', '#2b2e33', '#c4c9ce']
 const BUS_PAINT = ['#e8e8e4', '#d8a520', '#1f5f8b']
-
-function beamTexture(red: boolean) {
-  const c = document.createElement('canvas')
-  c.width = 64
-  c.height = 128
-  const g = c.getContext('2d')!
-  const grad = g.createRadialGradient(32, red ? 64 : 120, 0, 32, red ? 64 : 120, red ? 40 : 120)
-  grad.addColorStop(0, 'rgba(255,255,255,0.9)')
-  grad.addColorStop(1, 'rgba(255,255,255,0)')
-  g.fillStyle = grad
-  g.fillRect(0, 0, 64, 128)
-  return new THREE.CanvasTexture(c)
-}
 
 /** Cars and buses modelled in Blender, driving on the right with lamps that light the wet road. */
 export function Traffic({ uniforms, count }: { uniforms: SharedUniforms; count: number }) {
@@ -41,7 +29,7 @@ export function Traffic({ uniforms, count }: { uniforms: SharedUniforms; count: 
   const tailMat = useRef<THREE.MeshBasicMaterial>(null)
   const beamMat = useRef<THREE.MeshBasicMaterial>(null)
   const glowMat = useRef<THREE.MeshBasicMaterial>(null)
-  const textures = useMemo(() => ({ beam: beamTexture(false), glow: beamTexture(true) }), [])
+  const textures = useMemo(() => ({ beam: glowTexture(64, 128, 32, 8, 120, 0.9), glow: glowTexture(64, 128, 32, 64, 40, 0.9) }), [])
 
   const { cars, perType } = useMemo(() => {
     const rand = rng(42)

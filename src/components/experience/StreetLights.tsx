@@ -4,6 +4,7 @@ import { useFrame } from '@react-three/fiber'
 import { useLayoutEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { useCityModel } from './cityModel'
+import { glowTexture } from './glow'
 import type { SharedUniforms } from './materials'
 import { lampPoints } from './Streets'
 
@@ -38,17 +39,7 @@ export function StreetLights({ uniforms, reach }: { uniforms: SharedUniforms; re
     for (const r of [poles, heads, pools]) if (r.current) r.current.instanceMatrix.needsUpdate = true
   }, [points])
 
-  const poolTexture = useMemo(() => {
-    const c = document.createElement('canvas')
-    c.width = c.height = 64
-    const g = c.getContext('2d')!
-    const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32)
-    grad.addColorStop(0, 'rgba(255,255,255,1)')
-    grad.addColorStop(1, 'rgba(255,255,255,0)')
-    g.fillStyle = grad
-    g.fillRect(0, 0, 64, 64)
-    return new THREE.CanvasTexture(c)
-  }, [])
+  const poolTexture = useMemo(() => glowTexture(64, 64, 32, 32, 32), [])
 
   useFrame(() => {
     const n = uniforms.uNight.value

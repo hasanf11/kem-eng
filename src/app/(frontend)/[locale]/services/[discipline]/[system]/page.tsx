@@ -51,7 +51,7 @@ export default async function SystemPage({ params }: Props) {
         <ServiceArt
           code={d.code}
           color={c}
-          className="pointer-events-none absolute end-[-3rem] top-24 -z-10 h-52 w-52 opacity-25 sm:end-0 sm:h-64 sm:w-64 sm:opacity-35 lg:end-[max(2rem,calc(50%-38rem))] lg:top-32 lg:h-[22rem] lg:w-[22rem] lg:opacity-90"
+          className="pointer-events-none absolute end-3 top-24 -z-10 h-40 w-40 opacity-50 sm:end-0 sm:h-64 sm:w-64 sm:opacity-35 lg:end-[max(2rem,calc(50%-38rem))] lg:top-32 lg:h-[22rem] lg:w-[22rem] lg:opacity-90"
         />
         <div className="container-kem">
           <nav aria-label={t('services.breadcrumb')} className="flex flex-wrap items-center gap-2 text-xs text-mist">

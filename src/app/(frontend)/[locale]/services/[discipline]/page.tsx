@@ -50,7 +50,7 @@ export default async function DisciplinePage({ params }: Props) {
         <ServiceArt
           code={d.code}
           color={d.color}
-          className="pointer-events-none absolute end-[-3rem] top-24 -z-10 h-56 w-56 opacity-30 sm:end-0 sm:h-72 sm:w-72 sm:opacity-40 lg:end-[max(2rem,calc(50%-38rem))] lg:top-32 lg:h-[26rem] lg:w-[26rem] lg:opacity-100"
+          className="pointer-events-none absolute end-3 top-24 -z-10 h-40 w-40 opacity-60 sm:end-0 sm:h-72 sm:w-72 sm:opacity-40 lg:end-[max(2rem,calc(50%-38rem))] lg:top-32 lg:h-[26rem] lg:w-[26rem] lg:opacity-100"
         />
         <div className="container-kem">
           <nav aria-label={t('services.breadcrumb')} className="flex items-center gap-2 text-xs text-mist">
