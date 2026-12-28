@@ -6,9 +6,8 @@ import { useAutoPlay } from '@/components/projects/useAutoPlay'
 import { ButtonLink } from '@/components/ui/Button'
 import { Icon } from '@/components/ui/Icon'
 import { cn } from '@/lib/cn'
+import { downloadFilm, filmAddress, savesData } from '@/lib/filmFile'
 
-const FILM = '/projects/kama/tour.mp4'
-const FILM_SMALL = '/projects/kama/tour-small.mp4'
 const POSTER = '/projects/kama/film-poster.webp'
 const LENGTH = 335
 
@@ -36,12 +35,37 @@ export function FilmStage({ eyebrow, title, text, cta, href }: Props) {
   const video = useRef<HTMLVideoElement>(null)
   const glow = useRef<HTMLCanvasElement>(null)
   const list = useRef<HTMLOListElement>(null)
-  const [src, setSrc] = useState<string>()
+  const [src, setSrc] = useState<string | null>(null)
+  const whole = useRef<string | null>(null)
+  const jump = useRef<number | null>(null)
   const [time, setTime] = useState(0)
-  const { playing, toggle, events } = useAutoPlay(video)
+  const [waiting, setWaiting] = useState(false)
+  const { playing, toggle, events } = useAutoPlay(video, src)
   const active = CHAPTERS.findLastIndex((c) => time >= c.at)
 
-  useEffect(() => setSrc(matchMedia('(max-width: 767px)').matches ? FILM_SMALL : FILM), [])
+  // Play the downloaded film. If the visitor gets here before it is complete, start from its normal address.
+  useEffect(() => {
+    let here = true
+    const direct = () => filmAddress().then((a) => here && setSrc((s) => s ?? a))
+    if (savesData()) {
+      direct()
+      return () => {
+        here = false
+      }
+    }
+    downloadFilm().then((file) => {
+      if (!here) return
+      whole.current = file
+      if (file) setSrc((s) => s ?? file)
+      else direct()
+    })
+    const near = new IntersectionObserver(([entry]) => entry.isIntersecting && direct(), { rootMargin: '25%' })
+    if (video.current) near.observe(video.current)
+    return () => {
+      here = false
+      near.disconnect()
+    }
+  }, [])
 
   // Paint a tiny copy of the picture behind the film; the blur hides its size.
   useEffect(() => {
@@ -67,8 +91,13 @@ export function FilmStage({ eyebrow, title, text, cta, href }: Props) {
   const goTo = (at: number) => {
     const v = video.current
     if (!v) return
-    v.currentTime = at + 0.05
     setTime(at + 0.05)
+    if (whole.current && src !== whole.current) {
+      jump.current = at + 0.05
+      setSrc(whole.current)
+      return
+    }
+    v.currentTime = at + 0.05
     v.play().catch(() => {})
   }
   const fullScreen = () => {
@@ -79,7 +108,7 @@ export function FilmStage({ eyebrow, title, text, cta, href }: Props) {
   const round = 'grid h-11 w-11 place-items-center rounded-full bg-black/60 text-white backdrop-blur transition hover:bg-black/80'
 
   return (
-    <section aria-labelledby="home-film" data-theme="dark" className="relative isolate overflow-hidden bg-night text-paper">
+    <section aria-labelledby="home-film" data-home-film data-theme="dark" className="relative isolate overflow-hidden bg-night text-paper">
       <div className="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
         <div className="absolute -inset-16 bg-cover bg-center opacity-60 blur-3xl" style={{ backgroundImage: `url(${POSTER})` }} />
         <canvas ref={glow} width={48} height={27} className="absolute -inset-16 h-[calc(100%+8rem)] w-[calc(100%+8rem)] opacity-90 blur-3xl" />
@@ -103,16 +132,36 @@ export function FilmStage({ eyebrow, title, text, cta, href }: Props) {
         <div className="relative mx-auto aspect-[3/4] w-full max-w-lg lg:h-[clamp(38rem,56vw,min(96svh,64rem))] lg:w-auto lg:max-w-none">
           <video
             ref={video}
-            src={src}
+            src={src ?? undefined}
             poster={POSTER}
             aria-label={title}
             muted
             loop
             playsInline
-            preload="none"
-            onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
+            preload={src?.startsWith('blob:') ? 'auto' : 'none'}
+            onLoadedMetadata={(e) => {
+              if (jump.current === null) return
+              e.currentTarget.currentTime = jump.current
+              jump.current = null
+              e.currentTarget.play().catch(() => {})
+            }}
+            onTimeUpdate={(e) => {
+              if (jump.current === null) setTime(e.currentTarget.currentTime)
+            }}
+            onWaiting={() => setWaiting(true)}
+            onSeeking={() => setWaiting(true)}
+            onSeeked={() => setWaiting(false)}
+            onPlaying={() => setWaiting(false)}
+            onCanPlay={() => setWaiting(false)}
             {...events}
             className="h-full w-full rounded-2xl object-cover lg:rounded-none lg:[&:not(:fullscreen)]:[mask-image:linear-gradient(to_right,transparent,black_9%,black_91%,transparent)] [&:fullscreen]:object-contain"
+          />
+          <span
+            aria-hidden="true"
+            className={cn(
+              'pointer-events-none absolute left-1/2 top-1/2 -ml-6 -mt-6 h-12 w-12 animate-spin rounded-full border-2 border-white/25 border-t-white transition-opacity',
+              waiting ? 'opacity-100 delay-300' : 'opacity-0',
+            )}
           />
           <div className="absolute right-4 top-4 flex gap-2 lg:bottom-8 lg:right-[12%] lg:top-auto">
             <button type="button" onClick={toggle} aria-label={p(playing ? 'pauseVideo' : 'playVideo')} className={round}>

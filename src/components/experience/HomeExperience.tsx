@@ -7,6 +7,7 @@ import dynamic from 'next/dynamic'
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 import { scrollToY } from '@/components/providers/SmoothScroll'
 import { cn } from '@/lib/cn'
+import { downloadFilm, savesData } from '@/lib/filmFile'
 import { disciplines } from '@/content/disciplines'
 import { tr } from '@/content/types'
 import { ExperienceLoader } from './ExperienceLoader'
@@ -46,12 +47,25 @@ export function HomeExperience({ fallback, finale }: Props) {
   const [visible, setVisible] = useState(true)
   const [dpr, setDpr] = useState(1.5)
   const [loadPct, setLoadPct] = useState(0)
-  const [loaded, setLoaded] = useState(false)
-  const onReady = useCallback(() => setLoaded(true), [])
+  const [cityReady, setCityReady] = useState(false)
+  const [filmPart, setFilmPart] = useState(0)
+  const [filmReady, setFilmReady] = useState(false)
+  const [stalled, setStalled] = useState(false)
+  const onReady = useCallback(() => setCityReady(true), [])
+  const loaded = stalled || (cityReady && filmReady)
   // never keep the page waiting: show it anyway if loading stalls
   useEffect(() => {
-    const id = window.setTimeout(() => setLoaded(true), 25000)
+    const id = window.setTimeout(() => setStalled(true), 40000)
     return () => window.clearTimeout(id)
+  }, [])
+  // The film further down is downloaded whole here, so every part of it opens at once.
+  useEffect(() => {
+    if (!document.querySelector('[data-home-film]') || savesData()) return setFilmReady(true)
+    let here = true
+    downloadFilm((p) => here && setFilmPart(p)).then(() => here && setFilmReady(true))
+    return () => {
+      here = false
+    }
   }, [])
   // Once the city is on screen, load the page's pictures ahead of the scroll.
   useEffect(() => {
@@ -118,7 +132,7 @@ export function HomeExperience({ fallback, finale }: Props) {
 
   return (
     <section ref={section} aria-label={t('label')} data-theme="dark" className="relative bg-night text-paper" style={{ height: `${lite ? SCROLL_LENGTH_VH * 0.75 : SCROLL_LENGTH_VH}vh` }}>
-      <ExperienceLoader progress={loadPct} done={loaded} />
+      <ExperienceLoader progress={filmReady ? loadPct : Math.min(99, Math.round(loadPct * 0.5 + filmPart * 50))} done={loaded} />
       <div className="sticky top-0 h-dvh w-full overflow-hidden">
         <ExperienceContext.Provider value={stateRef}>
           {ready === 'webgl' && <ExperienceCanvas target={target} dpr={dpr} setDpr={setDpr} lite={lite} visible={visible} onProgress={setLoadPct} onReady={onReady} />}
@@ -149,7 +163,7 @@ export function HomeExperience({ fallback, finale }: Props) {
                   </p>
                   <p className="eyebrow max-sm:text-[10px]">{t(`chapters.${c.id}.eyebrow`)}</p>
                   {c.id === 'dusk' ? (
-                    <h1 className="heading-xl mt-2 text-gradient max-sm:text-3xl sm:mt-4">{t(`chapters.${c.id}.title`)}</h1>
+                    <h1 className="heading-xl mt-2 text-white max-sm:text-3xl sm:mt-4">{t(`chapters.${c.id}.title`)}</h1>
                   ) : (
                     <h2 className="heading-lg mt-2 text-white max-sm:text-2xl sm:mt-4">{t(`chapters.${c.id}.title`)}</h2>
                   )}

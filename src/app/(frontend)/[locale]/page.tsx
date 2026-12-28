@@ -33,7 +33,7 @@ export default async function HomePage({ params }: LocaleParams) {
       <div className="absolute -top-40 left-1/2 -z-10 h-[40rem] w-[40rem] -translate-x-1/2 rounded-full bg-teal/25 blur-[140px]" />
       <div className="container-kem">
         <p className="eyebrow">{t('eyebrow')}</p>
-        <h1 className="heading-xl mt-6 max-w-4xl text-gradient">{t('title')}</h1>
+        <h1 className="heading-xl mt-6 max-w-4xl text-white">{t('title')}</h1>
         <p className="lead mt-6 max-w-2xl">{t('lead')}</p>
         <div className="mt-10">{actions}</div>
       </div>
@@ -58,8 +58,8 @@ export default async function HomePage({ params }: LocaleParams) {
     <>
       <JsonLd data={organization} />
       <HomeExperience fallback={staticHero} finale={actions} />
-      <HomeFilm />
       <HomeProjects />
+      <HomeFilm />
       <ToolsHub />
     </>
   )

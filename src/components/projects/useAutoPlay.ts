@@ -3,15 +3,16 @@ import { type RefObject, useEffect, useRef, useState } from 'react'
 /**
  * Starts a silent video when it comes into view and pauses it when it leaves.
  * Once the visitor pauses it, it stays paused. It never starts alone for visitors who ask for less motion or less data.
+ * Pass the address when it is only known later, or can change.
  */
-export function useAutoPlay(ref: RefObject<HTMLVideoElement | null>) {
+export function useAutoPlay(ref: RefObject<HTMLVideoElement | null>, src: string | null = '') {
   const stopped = useRef(false)
   const leaving = useRef(false)
   const [playing, setPlaying] = useState(false)
 
   useEffect(() => {
     const v = ref.current
-    if (!v) return
+    if (!v || src === null) return
     v.muted = true
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
     if (saveData || matchMedia('(prefers-reduced-motion: reduce)').matches) stopped.current = true
@@ -29,7 +30,7 @@ export function useAutoPlay(ref: RefObject<HTMLVideoElement | null>) {
     )
     seen.observe(v)
     return () => seen.disconnect()
-  }, [ref])
+  }, [ref, src])
 
   const toggle = () => {
     const v = ref.current
