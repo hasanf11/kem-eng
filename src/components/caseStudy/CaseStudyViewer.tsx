@@ -37,6 +37,8 @@ export function CaseStudyViewer({ id, title, backHref }: { id: CaseStudyId; titl
   const [dpr, setDpr] = useState(1.5)
   const markers = useRef<(HTMLElement | null)[]>([])
   const viewer = useRef<HTMLDivElement>(null)
+  const root = useRef<HTMLDivElement>(null)
+  const panel = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     setGl(supportsWebGL() ? 'yes' : 'no')
@@ -65,6 +67,37 @@ export function CaseStudyViewer({ id, title, backHref }: { id: CaseStudyId; titl
     return () => window.removeEventListener('keydown', onKey)
   }, [go, stop])
 
+  // The mouse wheel zooms the model or scrolls the panel; the page itself stays still.
+  useEffect(() => {
+    const el = root.current
+    if (!el) return
+    const onWheel = (e: WheelEvent) => {
+      const target = e.target as HTMLElement
+      const canvas = viewer.current?.querySelector('canvas')
+      if (target === canvas) return // the model's own controls zoom it
+      const wide = window.innerWidth >= 1024
+      if (viewer.current?.contains(target)) {
+        // Buttons and labels over the model pass the wheel on to it. On narrow screens the settings below it scroll with the page.
+        if (!canvas || (!wide && target.closest('[data-model-settings]'))) return
+        e.preventDefault()
+        canvas.dispatchEvent(new WheelEvent('wheel', e))
+        return
+      }
+      const list = panel.current
+      if (!wide || !list || e.ctrlKey) return
+      if (list.contains(target) && list.scrollHeight > list.clientHeight) return
+      e.preventDefault()
+      list.scrollTop += e.deltaY
+    }
+    el.addEventListener('wheel', onWheel, { passive: false })
+    return () => el.removeEventListener('wheel', onWheel)
+  }, [])
+
+  // A new step starts with its explanation in view.
+  useEffect(() => {
+    if (panel.current) panel.current.scrollTop = 0
+  }, [stop])
+
   const current = spec.stops[stop]
   const labels = spec.stops.map((s, i) => `${i}. ${tr(s.title, locale)}`)
   const toggle = (d: DisciplineCode) =>
@@ -76,7 +109,7 @@ export function CaseStudyViewer({ id, title, backHref }: { id: CaseStudyId; titl
     })
 
   return (
-    <div className="lg:grid lg:h-[calc(100dvh-5rem)] lg:grid-cols-[minmax(0,1fr)_420px]">
+    <div ref={root} data-lenis-prevent-wheel className="lg:grid lg:h-[calc(100dvh-5rem)] lg:grid-cols-[minmax(0,1fr)_420px] lg:grid-rows-[minmax(0,1fr)]">
       <div ref={viewer} data-theme="dark" className="relative scroll-mt-20 bg-night text-paper lg:h-full lg:overflow-hidden">
       <div className="relative h-[52svh] min-h-[340px] overflow-hidden lg:absolute lg:inset-0 lg:h-auto">
         {gl === 'yes' ? (
@@ -132,7 +165,7 @@ export function CaseStudyViewer({ id, title, backHref }: { id: CaseStudyId; titl
       </div>
 
         {/* Layer toggles and view controls: below the model on phones, over it on large screens */}
-        <div className="space-y-3 border-b border-line p-4 lg:absolute lg:inset-x-0 lg:bottom-0 lg:border-0 lg:bg-gradient-to-t lg:from-night lg:via-night/80 lg:to-transparent lg:pt-10">
+        <div data-model-settings className="space-y-3 border-b border-line p-4 lg:absolute lg:inset-x-0 lg:bottom-0 lg:border-0 lg:bg-gradient-to-t lg:from-night lg:via-night/80 lg:to-transparent lg:pt-10">
           <div className="flex flex-wrap gap-1.5" role="group" aria-label={t('layers')}>
             {disciplinesInModel.map((d) => {
               const on = layers.has(d)
@@ -172,11 +205,43 @@ export function CaseStudyViewer({ id, title, backHref }: { id: CaseStudyId; titl
         </div>
       </div>
 
-      <aside className="border-line bg-ink lg:overflow-y-auto lg:border-s">
-        <div className="p-6 pb-24">
+      <aside className="border-line bg-ink lg:flex lg:min-h-0 lg:flex-col lg:border-s">
+        {/* Always in view: the project and the step buttons */}
+        <div className="border-b border-line p-6 pb-5 lg:shrink-0">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-teal-bright">{t('eyebrow')}</p>
           <h1 className="mt-2 font-display text-2xl font-semibold text-white">{title}</h1>
-          <p className="mt-2 text-xs text-mist">{t('illustrative')}</p>
+          <div className="mt-4 flex items-center justify-between gap-3">
+            <button type="button" onClick={() => go(stop - 1)} disabled={stop === 0} className="rounded-full border border-white/15 px-4 py-2 text-sm text-white hover:border-teal-bright disabled:opacity-30">
+              {t('prev')}
+            </button>
+            <span className="text-xs text-mist">{t('stepOf', { n: stop + 1, total: spec.stops.length })}</span>
+            <button type="button" onClick={() => go(stop + 1)} disabled={stop === spec.stops.length - 1} className="rounded-full bg-teal px-4 py-2 text-sm font-semibold text-on-teal hover:bg-teal-bright disabled:opacity-30">
+              {t('next')}
+            </button>
+          </div>
+        </div>
+
+        <div ref={panel} className="p-6 pb-24 [scrollbar-color:rgb(255_255_255/0.25)_transparent] [scrollbar-width:thin] lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain">
+          <section className="rounded-2xl border border-line bg-night/60 p-5" aria-live="polite">
+            {current.d && (
+              <p className="disc-text flex items-center gap-2 text-xs font-semibold" style={{ color: disciplineByCode[current.d].color }}>
+                <span className="h-2 w-2 rounded-full" style={{ background: disciplineByCode[current.d].color }} aria-hidden="true" />
+                {tr(disciplineByCode[current.d].name, locale)}
+              </p>
+            )}
+            <h2 className="mt-2 font-display text-lg font-semibold text-white">{tr(current.title, locale)}</h2>
+            <p className="mt-3 text-sm leading-relaxed text-mist">{tr(current.text, locale)}</p>
+            {current.facts && (
+              <dl className="mt-4 grid grid-cols-2 gap-3">
+                {current.facts.map((f) => (
+                  <div key={f.label.en} className="rounded-xl bg-white/[0.04] p-3">
+                    <dt className="text-[11px] text-mist">{tr(f.label, locale)}</dt>
+                    <dd className="mt-1 text-start font-display text-base font-semibold text-white" dir={/^[\d\s.,+%×–-]+$/.test(f.value) ? 'ltr' : 'auto'}>{tr({ en: f.value }, locale)}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </section>
 
           <ol className="mt-6 space-y-1.5" aria-label={t('steps')}>
             {spec.stops.map((s, i) => (
@@ -203,42 +268,13 @@ export function CaseStudyViewer({ id, title, backHref }: { id: CaseStudyId; titl
             ))}
           </ol>
 
-          <section className="mt-6 rounded-2xl border border-line bg-night/60 p-5" aria-live="polite">
-            {current.d && (
-              <p className="disc-text flex items-center gap-2 text-xs font-semibold" style={{ color: disciplineByCode[current.d].color }}>
-                <span className="h-2 w-2 rounded-full" style={{ background: disciplineByCode[current.d].color }} aria-hidden="true" />
-                {tr(disciplineByCode[current.d].name, locale)}
-              </p>
-            )}
-            <h2 className="mt-2 font-display text-lg font-semibold text-white">{tr(current.title, locale)}</h2>
-            <p className="mt-3 text-sm leading-relaxed text-mist">{tr(current.text, locale)}</p>
-            {current.facts && (
-              <dl className="mt-4 grid grid-cols-2 gap-3">
-                {current.facts.map((f) => (
-                  <div key={f.label.en} className="rounded-xl bg-white/[0.04] p-3">
-                    <dt className="text-[11px] text-mist">{tr(f.label, locale)}</dt>
-                    <dd className="mt-1 font-display text-base font-semibold text-white" dir="ltr">{f.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-            <div className="mt-5 flex items-center justify-between gap-3">
-              <button type="button" onClick={() => go(stop - 1)} disabled={stop === 0} className="rounded-full border border-white/15 px-4 py-2 text-sm text-white hover:border-teal-bright disabled:opacity-30">
-                {t('prev')}
-              </button>
-              <span className="text-xs text-mist">{t('stepOf', { n: stop + 1, total: spec.stops.length })}</span>
-              <button type="button" onClick={() => go(stop + 1)} disabled={stop === spec.stops.length - 1} className="rounded-full bg-teal px-4 py-2 text-sm font-semibold text-on-teal hover:bg-teal-bright disabled:opacity-30">
-                {t('next')}
-              </button>
-            </div>
-          </section>
-
           <div className="mt-6 rounded-2xl border border-teal/30 bg-teal/10 p-5">
             <p className="text-sm text-white">{t('cta.text')}</p>
             <Link href="/start-project" className="mt-3 inline-flex rounded-full bg-teal px-4 py-2 text-sm font-semibold text-on-teal hover:bg-teal-bright">
               {tn('nav.startProject')}
             </Link>
           </div>
+          <p className="mt-6 text-xs text-mist">{t('illustrative')}</p>
         </div>
       </aside>
     </div>
